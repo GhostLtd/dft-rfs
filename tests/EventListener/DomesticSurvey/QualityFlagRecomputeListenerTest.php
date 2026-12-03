@@ -25,6 +25,8 @@ class QualityFlagRecomputeListenerTest extends TestCase
     private EntityManagerInterface&MockObject $em;
     private UnitOfWork&MockObject $uow;
     private QualityFlagRecomputeListener $listener;
+    /** @var list<object> Entities the entity manager no longer contains (e.g. deleted by the flush) */
+    private array $unmanaged = [];
 
     #[\Override]
     protected function setUp(): void
@@ -33,6 +35,7 @@ class QualityFlagRecomputeListenerTest extends TestCase
         $this->em = $this->createMock(EntityManagerInterface::class);
         $this->uow = $this->createMock(UnitOfWork::class);
         $this->em->method('getUnitOfWork')->willReturn($this->uow);
+        $this->em->method('contains')->willReturnCallback(fn(object $entity) => !in_array($entity, $this->unmanaged, true));
         $this->listener = new QualityFlagRecomputeListener($this->engine);
     }
 
@@ -228,6 +231,36 @@ class QualityFlagRecomputeListenerTest extends TestCase
     }
 
     /** Wires a Day/Stop change resolving to the given response into the scheduled updates. */
+    public function testResponseBeingDeletedIsNotRecomputed(): void
+    {
+        // Its days are deleted with it: the flush nulls their ids, which the checks would build flags from
+        $response = $this->createStub(SurveyResponse::class);
+        $day = $this->createMock(Day::class);
+        $day->method('getResponse')->willReturn($response);
+        $this->scheduleDeletions([$day]);
+        $this->uow->method('isScheduledForDelete')->willReturnCallback(fn(object $entity) => $entity === $response);
+
+        // Still managed as far as the mock goes, so this tests onFlush() alone, not postFlush()'s fallback
+        $this->engine->expects($this->never())->method('computeAndPersist');
+        $this->em->expects($this->never())->method('flush');
+
+        $this->listener->onFlush(new OnFlushEventArgs($this->em));
+        $this->listener->postFlush(new PostFlushEventArgs($this->em));
+    }
+
+    public function testQueuedResponseNoLongerManagedIsNotRecomputed(): void
+    {
+        // Not scheduled for deletion when queued, so this tests postFlush()'s fallback alone
+        $response = $this->createStub(SurveyResponse::class);
+        $this->primeResponse($response);
+        $this->unmanaged[] = $response;
+
+        $this->engine->expects($this->never())->method('computeAndPersist');
+
+        $this->listener->onFlush(new OnFlushEventArgs($this->em));
+        $this->listener->postFlush(new PostFlushEventArgs($this->em));
+    }
+
     private function primeResponse(SurveyResponse $response): void
     {
         $day = $this->createMock(Day::class);

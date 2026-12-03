@@ -15,6 +15,9 @@ use Doctrine\ORM\UnitOfWork;
 
 /**
  * Recomputes the QualityCheck on the owning SurveyResponse whenever a Day/DayStop/DaySummary edit lands.
+ *
+ * Not for a response that's being deleted: it needs no flags, and once the flush has deleted its days, Doctrine has
+ * nulled their ids, which the checks would then build flags from (this crashed the survey cleanup cron).
  */
 // Runs after DataConsistencyListener (priority 0), so that the day deletions it schedules are seen
 #[AsDoctrineListener(event: Events::onFlush, priority: -10)]
@@ -42,7 +45,7 @@ class QualityFlagRecomputeListener
         ] as $entities) {
             foreach ($entities as $entity) {
                 $response = $this->resolveResponse($entity, $uow);
-                if ($response !== null) {
+                if ($response !== null && !$uow->isScheduledForDelete($response)) {
                     $this->pendingResponses[spl_object_id($response)] = $response;
                 }
             }
@@ -60,6 +63,10 @@ class QualityFlagRecomputeListener
         $this->recomputing = true;
         try {
             foreach ($responses as $response) {
+                // Fallback for one deleted after it was queued: the entity manager no longer holds it
+                if (!$em->contains($response)) {
+                    continue;
+                }
                 $previousSignature = $response->getQualityFlagSignature();
                 $set = $this->engine->computeAndPersist($response);
                 // An edit that genuinely changes the flags resets the review state back to unseen.

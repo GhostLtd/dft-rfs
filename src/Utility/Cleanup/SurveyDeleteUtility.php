@@ -86,8 +86,18 @@ class SurveyDeleteUtility
                 $this->entityManager->commit();
 
                 $total += $count;
-            } catch (\Exception $e) {
-                $this->entityManager->rollback();
+            } catch (\Throwable $e) {
+                // Whatever was thrown (an \Error too). Only if the transaction is still open: a failed commit() may
+                // already have ended it, and a rollback() then would throw in turn, hiding the cause.
+                if ($this->entityManager->getConnection()->isTransactionActive()) {
+                    try {
+                        $this->entityManager->rollback();
+                    } catch (\Throwable $rollbackFailure) {
+                        $this->logger->error("[{$module}] Rollback failed after a failure deleting surveys of type {$surveyClass}", [
+                            'exception' => $rollbackFailure,
+                        ]);
+                    }
+                }
                 $this->logger->error("[{$module}] Failure whilst trying to delete surveys of type {$surveyClass}");
                 $total > 0 && $this->logger->notice("[{$module}] Deleted a total of {$total} surveys");
                 throw $e;
