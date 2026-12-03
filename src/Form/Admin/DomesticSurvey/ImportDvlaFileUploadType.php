@@ -55,6 +55,7 @@ class ImportDvlaFileUploadType extends AbstractType implements DataMapperInterfa
                 'error_bubbling' => true,
             ])
             ->add('surveyPeriodStart', Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label_attr' => ['class' => 'govuk-label--s'],
                 'error_bubbling' => true,
             ])

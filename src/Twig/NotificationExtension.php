@@ -24,7 +24,7 @@ class NotificationExtension extends AbstractExtension
     /**
      * Returns the latest notification date for this type, or null when none exists.
      */
-    public function latestSentAt(SurveyNotificationsInterface $survey, string $type): ?\DateTime
+    public function latestSentAt(SurveyNotificationsInterface $survey, string $type): ?\DateTimeImmutable
     {
         return $survey->getLatestNotificationSentAt(NotificationType::from($type));
     }

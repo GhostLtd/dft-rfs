@@ -35,8 +35,8 @@ class OnHireStatsProviderTest extends KernelTestCase
             ['Haulier Ltd', null],
         ] as $i => [$companyName, $possession]) {
             $survey = (new Survey())
-                ->setSurveyPeriodStart(new \DateTime('2021-05-03'))
-                ->setSurveyPeriodEnd(new \DateTime('2021-05-09'))
+                ->setSurveyPeriodStart(new \DateTimeImmutable('2021-05-03'))
+                ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-05-09'))
                 ->setIsNorthernIreland(false)
                 ->setRegistrationMark("OH0{$i} ABC")
                 ->setState(SurveyStateInterface::STATE_CLOSED)

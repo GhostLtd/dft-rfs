@@ -16,11 +16,11 @@ class ResponseOnHireFixtures extends AbstractResponseFixtures
             ->setHireeEmail('test@example.com')
             ->setHireeName('Tester')
             ->setHireeTelephone('12345')
-            ->setUnableToCompleteDate(new \DateTime('now - 2 days'));
+            ->setUnableToCompleteDate(new \DateTimeImmutable('now - 2 days'));
 
         $survey = $this->loadSurveyAndVehicle($manager, $response, SurveyStateInterface::STATE_CLOSED);
-        $survey->setSurveyPeriodStart(new \DateTime('next monday'));
-        $survey->setSurveyPeriodEnd(new \DateTime('1 week next monday'));
+        $survey->setSurveyPeriodStart(new \DateTimeImmutable('next monday'));
+        $survey->setSurveyPeriodEnd(new \DateTimeImmutable('1 week next monday'));
         $manager->flush();
     }
 

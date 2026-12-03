@@ -43,7 +43,7 @@ class SeedManifestStore
             ->setEntityClass(self::ENTITY_CLASS)
             ->setEntityId(self::ENTITY_ID)
             ->setUsername('seed')
-            ->setTimestamp(\DateTime::createFromImmutable($manifest->seededAt))
+            ->setTimestamp($manifest->seededAt)
             ->setData($manifest->toArray()));
     }
 }

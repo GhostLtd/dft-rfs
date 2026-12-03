@@ -16,6 +16,7 @@ class SoldDetailsType extends AbstractType
     {
         $builder
             ->add('soldDate', Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => 'domestic.survey-response.sold-details.date.label',
                 'help' => 'domestic.survey-response.sold-details.date.help',
                 'label_attr' => ['class' => 'govuk-fieldset__legend--s'],

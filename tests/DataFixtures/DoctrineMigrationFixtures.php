@@ -35,7 +35,7 @@ class DoctrineMigrationFixtures extends Fixture implements FixtureInterface
                 ])
                 ->setParameters([
                     'version' => 'DoctrineMigrations\\' . $file->getFilenameWithoutExtension(),
-                    'timestamp' => (new \DateTime())->format('Y-m-d H:i:s'),
+                    'timestamp' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
                     'execTime' => 1,
                 ])
                 ->executeQuery();

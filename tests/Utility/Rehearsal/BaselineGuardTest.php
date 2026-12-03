@@ -33,7 +33,7 @@ class BaselineGuardTest extends KernelTestCase
     public function testAnUnseededSurveyFails(): void
     {
         $this->entityManager->persist((new Survey())->setState('in-progress')->setRegistrationMark('AB12CDE')
-            ->setIsNorthernIreland(false)->setSurveyPeriodStart(new \DateTime('2026-08-01'))->setSurveyPeriodEnd(new \DateTime('2026-08-07'))
+            ->setIsNorthernIreland(false)->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-01'))->setSurveyPeriodEnd(new \DateTimeImmutable('2026-08-07'))
             ->setPasscodeUser((new PasscodeUser())->setUsername('x')->setPlainPassword('x')));
         $this->entityManager->flush();
 

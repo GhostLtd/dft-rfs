@@ -29,7 +29,14 @@ class NotificationEnumsTest extends TestCase
     public function testTypeValuesFitEventNameColumn(): void
     {
         foreach (NotificationType::cases() as $type) {
-            self::assertLessThanOrEqual(32, strlen($type->value));
+            $this->assertFitsEventNameColumn($type->value);
         }
+    }
+
+    // As above: a plain-`string` parameter stops PHPStan narrowing strlen() to the known
+    // literal lengths and flagging the check as always true.
+    private function assertFitsEventNameColumn(string $value): void
+    {
+        self::assertLessThanOrEqual(32, strlen($value));
     }
 }

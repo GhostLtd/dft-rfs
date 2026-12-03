@@ -17,8 +17,8 @@ interface SurveyNotificationsInterface
 
     /** @return array<SurveyNotificationInterface> newest first */
     public function getNotificationsOfType(NotificationType $type, ?NotificationChannel $channel = null): array;
-    public function getLatestNotificationSentAt(NotificationType $type, ?NotificationChannel $channel = null): ?\DateTime;
-    public function getFirstNotificationSentAt(NotificationType $type): ?\DateTime;
+    public function getLatestNotificationSentAt(NotificationType $type, ?NotificationChannel $channel = null): ?\DateTimeImmutable;
+    public function getFirstNotificationSentAt(NotificationType $type): ?\DateTimeImmutable;
     public function hasNotification(NotificationType $type): bool;
 
     /** @return class-string<SurveyNotificationInterface> */

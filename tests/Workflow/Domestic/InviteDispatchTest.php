@@ -37,8 +37,8 @@ class InviteDispatchTest extends KernelTestCase
     public function testPersistingANewSurveyInvitesViaTheDispatcherAndRecordsARow(): void
     {
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2026-08-25'))
-            ->setSurveyPeriodEnd(new \DateTime('2026-08-31'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-25'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2026-08-31'))
             ->setIsNorthernIreland(false)
             ->setRegistrationMark('AB01ABC')
             ->setInvitationAddress((new LongAddress())->setLine1('Co')->setLine2('1 Road')->setPostcode('BA1 1HR'))

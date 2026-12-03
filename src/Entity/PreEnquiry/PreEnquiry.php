@@ -60,8 +60,8 @@ class PreEnquiry implements SurveyInterface, SurveyManualReminderInterface, Surv
     #[ORM\OrderBy(['createdAt' => 'ASC'])]
     private Collection $notes;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?\DateTime $dispatchDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $dispatchDate = null;
 
     /**
      * @var Collection<int, PreEnquiryNotification>
@@ -189,12 +189,12 @@ class PreEnquiry implements SurveyInterface, SurveyManualReminderInterface, Surv
         return $this;
     }
 
-    public function getDispatchDate(): ?\DateTime
+    public function getDispatchDate(): ?\DateTimeImmutable
     {
         return $this->dispatchDate;
     }
 
-    public function setDispatchDate(?\DateTime $dispatchDate): self
+    public function setDispatchDate(?\DateTimeImmutable $dispatchDate): self
     {
         $this->dispatchDate = $dispatchDate;
         return $this;

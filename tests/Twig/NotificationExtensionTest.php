@@ -16,10 +16,10 @@ class NotificationExtensionTest extends TestCase
     {
         $survey = new Survey();
         foreach (['2026-01-01', '2026-02-01'] as $d) {
-            $survey->addNotification((new SurveyNotification())->setType(NotificationType::REMINDER_1)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTime($d)));
+            $survey->addNotification((new SurveyNotification())->setType(NotificationType::REMINDER_1)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTimeImmutable($d)));
         }
         $ext = new NotificationExtension();
-        self::assertEquals(new \DateTime('2026-02-01'), $ext->latestSentAt($survey, 'reminder-1'));
+        self::assertEquals(new \DateTimeImmutable('2026-02-01'), $ext->latestSentAt($survey, 'reminder-1'));
         self::assertNull($ext->latestSentAt($survey, 'reminder-2'));
     }
 
@@ -33,7 +33,7 @@ class NotificationExtensionTest extends TestCase
     {
         $survey = new Survey();
         foreach ([['2026-01-01', NotificationChannel::LETTER], ['2026-01-01', NotificationChannel::EMAIL], ['2026-02-01', NotificationChannel::LETTER]] as [$d, $channel]) {
-            $survey->addNotification((new SurveyNotification())->setType(NotificationType::INVITE)->setChannel($channel)->setSentAt(new \DateTime($d)));
+            $survey->addNotification((new SurveyNotification())->setType(NotificationType::INVITE)->setChannel($channel)->setSentAt(new \DateTimeImmutable($d)));
         }
         $ext = new NotificationExtension();
 
@@ -45,7 +45,7 @@ class NotificationExtensionTest extends TestCase
     public function testTypesForLabelsSmsRowsAsSms(): void
     {
         $survey = new Survey();
-        $survey->addNotification((new SurveyNotification())->setType(NotificationType::IN_PROGRESS_REMINDER_1)->setChannel(NotificationChannel::SMS)->setSentAt(new \DateTime('2026-01-01')));
+        $survey->addNotification((new SurveyNotification())->setType(NotificationType::IN_PROGRESS_REMINDER_1)->setChannel(NotificationChannel::SMS)->setSentAt(new \DateTimeImmutable('2026-01-01')));
         $ext = new NotificationExtension();
 
         $group = current(array_filter($ext->groupNotifications($survey), fn(array $g) => $g['type'] === NotificationType::IN_PROGRESS_REMINDER_1));

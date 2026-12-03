@@ -375,7 +375,7 @@ class DataEntryTypeTest extends TypeTestCase
     protected function getSurvey(): Survey
     {
         $operatorRoute = new OperatorRoute('111', '222');
-        $survey = $this->surveyCreationHelper->createSurvey(new \DateTime('now'), $operatorRoute);
+        $survey = $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('now'), $operatorRoute);
         $this->vehicleCountHelper->setVehicleCountLabels($survey->getVehicleCounts());
         return $survey;
     }

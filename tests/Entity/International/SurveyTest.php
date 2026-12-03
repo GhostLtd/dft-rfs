@@ -26,7 +26,7 @@ class SurveyTest extends TestCase
     public function testEstimatePeriodLabel(string $surveyPeriodEnd, string $expected): void
     {
         $survey = (new Survey())
-            ->setSurveyPeriodEnd(new \DateTime($surveyPeriodEnd));
+            ->setSurveyPeriodEnd(new \DateTimeImmutable($surveyPeriodEnd));
 
         $this->assertEquals($expected, $survey->getEstimatePeriodLabel());
     }

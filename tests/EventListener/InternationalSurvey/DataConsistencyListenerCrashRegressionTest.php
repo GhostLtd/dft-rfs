@@ -78,8 +78,8 @@ class DataConsistencyListenerCrashRegressionTest extends KernelTestCase
 
         $newTrip = (new Trip())
             ->setVehicle($newVehicle)
-            ->setOutboundDate(new \DateTime('2021-05-01'))
-            ->setReturnDate(new \DateTime('2021-05-03'))
+            ->setOutboundDate(new \DateTimeImmutable('2021-05-01'))
+            ->setReturnDate(new \DateTimeImmutable('2021-05-03'))
             ->setIsChangedBodyType(false)
             ->setIsSwappedTrailer(false)
             ->setOutboundUkPort('Portfoot')

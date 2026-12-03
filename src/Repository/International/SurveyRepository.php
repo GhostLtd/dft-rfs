@@ -6,7 +6,7 @@ use App\Entity\International\Survey;
 use App\Entity\SurveyStateInterface;
 use App\Repository\DashboardStatsTrait;
 use App\Repository\SurveyDeletionInterface;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Query\Expr;
@@ -48,7 +48,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->select('count(s) AS count')
             ->where('s.surveyPeriodEnd < :now')
             ->andWhere('s.state IN (:activeStates)')
-            ->setParameter('now', new \DateTime())
+            ->setParameter('now', new \DateTimeImmutable())
             ->setParameter('activeStates', SurveyStateInterface::ACTIVE_STATES)
             ->getQuery()
             ->getSingleScalarResult();
@@ -64,7 +64,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->getSingleScalarResult();
     }
 
-    public function getSurveysForExport(DateTime $minDate, DateTime $maxDate): array
+    public function getSurveysForExport(DateTimeImmutable $minDate, DateTimeImmutable $maxDate): array
     {
         return $this->createQueryBuilder('s')
             ->select('s, r, v, t, p')
@@ -93,7 +93,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->execute();
     }
 
-    public function getSurveysForDeletion(\DateTime $before): array
+    public function getSurveysForDeletion(\DateTimeImmutable $before): array
     {
         return $this->createQueryBuilder('survey')
             ->select('survey, response, notes, vehicles, trips')

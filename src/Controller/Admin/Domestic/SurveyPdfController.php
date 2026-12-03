@@ -4,7 +4,7 @@ namespace App\Controller\Admin\Domestic;
 
 use App\Entity\Domestic\Survey;
 use App\Utility\Domestic\PdfHelper;
-use DateTime;
+use DateTimeImmutable;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -30,7 +30,7 @@ class SurveyPdfController extends AbstractController
             throw new NotFoundHttpException();
         }
 
-        return new RedirectResponse($pdf->getStorageObject()->signedUrl(new DateTime('+30 seconds')));
+        return new RedirectResponse($pdf->getStorageObject()->signedUrl(new DateTimeImmutable('+30 seconds')));
     }
 
     /**

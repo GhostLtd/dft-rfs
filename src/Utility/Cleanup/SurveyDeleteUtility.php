@@ -30,7 +30,7 @@ class SurveyDeleteUtility
         RoRoSurvey::class,
     ];
 
-    protected \DateTime $currentDate;
+    protected \DateTimeImmutable $currentDate;
 
     public function __construct(
         protected EntityManagerInterface    $entityManager,
@@ -42,10 +42,10 @@ class SurveyDeleteUtility
         protected PreEnquiryDeleteHelper    $preEnquiryDeleteHelper,
         protected RoRoDeleteHelper          $roroDeleteHelper,
     ) {
-        $this->currentDate = new \DateTime();
+        $this->currentDate = new \DateTimeImmutable();
     }
 
-    public function setCurrentDateForTesting(\DateTime $currentDate): SurveyDeleteUtility
+    public function setCurrentDateForTesting(\DateTimeImmutable $currentDate): SurveyDeleteUtility
     {
         $this->currentDate = $currentDate;
         return $this;

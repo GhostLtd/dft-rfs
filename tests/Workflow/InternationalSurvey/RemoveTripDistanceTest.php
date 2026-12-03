@@ -57,9 +57,9 @@ class RemoveTripDistanceTest extends AbstractWorkflowTestCase
     #[DataProvider('tripDistanceDataProvider')]
     public function testTripDistance(?string $surveyStartDateModifier, bool $editing, string $initialState, array $states): void
     {
-        $surveyStart = new \DateTime(Survey::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . ' midnight');
+        $surveyStart = new \DateTimeImmutable(Survey::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . ' midnight');
         if ($surveyStartDateModifier) {
-            $surveyStart->modify($surveyStartDateModifier);
+            $surveyStart = $surveyStart->modify($surveyStartDateModifier);
         }
         $this->survey->setSurveyPeriodStart($surveyStart);
         $this->setSubjectPersisted($editing);

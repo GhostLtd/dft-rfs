@@ -59,7 +59,7 @@ class ManualReminderHelperTest extends KernelTestCase
         );
     }
 
-    private static function withNotification(SurveyManualReminderInterface $survey, NotificationType $type, ?\DateTime $sentAt): SurveyManualReminderInterface
+    private static function withNotification(SurveyManualReminderInterface $survey, NotificationType $type, ?\DateTimeImmutable $sentAt): SurveyManualReminderInterface
     {
         if ($sentAt === null) {
             return $survey;
@@ -153,14 +153,14 @@ class ManualReminderHelperTest extends KernelTestCase
 
     public static function dataGetInProgressDate(): array
     {
-        $auditLog = fn(\DateTime $timestamp, array $data = [], string $category = SurveyStateLogger::CATEGORY) =>
+        $auditLog = fn(\DateTimeImmutable $timestamp, array $data = [], string $category = SurveyStateLogger::CATEGORY) =>
             (new AuditLog())->setTimestamp($timestamp)->setCategory($category)->setData($data);
 
-        $inProgressDate = new \DateTime('2021-05-06');
+        $inProgressDate = new \DateTimeImmutable('2021-05-06');
 
-        $toRejected = $auditLog(new \DateTime('2021-03-02'), ['to' => SurveyStateInterface::STATE_REJECTED]);
+        $toRejected = $auditLog(new \DateTimeImmutable('2021-03-02'), ['to' => SurveyStateInterface::STATE_REJECTED]);
         $toInProgress = $auditLog($inProgressDate, ['to' => SurveyStateInterface::STATE_IN_PROGRESS]);
-        $badToInProgress = $auditLog(new \DateTime('2021-05-06'), ['to' => SurveyStateInterface::STATE_IN_PROGRESS], 'other-category');
+        $badToInProgress = $auditLog(new \DateTimeImmutable('2021-05-06'), ['to' => SurveyStateInterface::STATE_IN_PROGRESS], 'other-category');
 
         return [
             [
@@ -180,7 +180,7 @@ class ManualReminderHelperTest extends KernelTestCase
     }
 
     #[DataProvider('dataGetInProgressDate')]
-    public function testGetInProgressDate(array $logResults, ?\DateTime $expectedResult): void
+    public function testGetInProgressDate(array $logResults, ?\DateTimeImmutable $expectedResult): void
     {
         $this->auditLogRepositoryMock
             ->method('getLogs')
@@ -198,7 +198,7 @@ class ManualReminderHelperTest extends KernelTestCase
 
     public static function dataGetReasonWhyCannotSendManualReminder(): array
     {
-        $domesticSurvey = function(string $state, ?string $contactEmail = null, ?string $invitationEmails = null, ?\DateTime $latestManualReminderDate = null): SurveyManualReminderInterface {
+        $domesticSurvey = function(string $state, ?string $contactEmail = null, ?string $invitationEmails = null, ?\DateTimeImmutable $latestManualReminderDate = null): SurveyManualReminderInterface {
             $survey = (new DomesticSurvey())
                 ->setResponse(
                     (new DomesticResponse())
@@ -211,7 +211,7 @@ class ManualReminderHelperTest extends KernelTestCase
             return self::withNotification($survey, NotificationType::MANUAL_REMINDER, $latestManualReminderDate);
         };
 
-        $internationalSurvey = function(string $state, ?string $contactEmail = null, ?string $invitationEmails = null, ?\DateTime $latestManualReminderDate = null): SurveyManualReminderInterface {
+        $internationalSurvey = function(string $state, ?string $contactEmail = null, ?string $invitationEmails = null, ?\DateTimeImmutable $latestManualReminderDate = null): SurveyManualReminderInterface {
             $survey = (new InternationalSurvey())
                 ->setResponse(
                     (new InternationalResponse())
@@ -224,7 +224,7 @@ class ManualReminderHelperTest extends KernelTestCase
             return self::withNotification($survey, NotificationType::MANUAL_REMINDER, $latestManualReminderDate);
         };
 
-        $preEnquiry = function(string $state, ?string $contactEmail = null, ?string $invitationEmails = null, ?\DateTime $latestManualReminderDate = null): SurveyManualReminderInterface {
+        $preEnquiry = function(string $state, ?string $contactEmail = null, ?string $invitationEmails = null, ?\DateTimeImmutable $latestManualReminderDate = null): SurveyManualReminderInterface {
             $survey = (new PreEnquiry())
                 ->setResponse(
                     (new PreEnquiryResponse())
@@ -237,8 +237,8 @@ class ManualReminderHelperTest extends KernelTestCase
             return self::withNotification($survey, NotificationType::MANUAL_REMINDER, $latestManualReminderDate);
         };
 
-        $sixDaysAgo = (new \DateTime())->modify('-6 days');
-        $eightDaysAgo = (new \DateTime())->modify('-8 days');
+        $sixDaysAgo = (new \DateTimeImmutable())->modify('-6 days');
+        $eightDaysAgo = (new \DateTimeImmutable())->modify('-8 days');
 
         return [
             [$domesticSurvey(SurveyStateInterface::STATE_NEW), UnavailabilityReason::NOT_IN_PROGRESS],
@@ -291,18 +291,18 @@ class ManualReminderHelperTest extends KernelTestCase
 
     public static function dataGetMostRecentEventDate(): array
     {
-        $one = new \DateTime('2021-01-01');
-        $two = new \DateTime('2021-03-01');
-        $three = new \DateTime('2021-05-01');
-        $four = new \DateTime('2021-07-01');
-        $five = new \DateTime('2021-08-01');
+        $one = new \DateTimeImmutable('2021-01-01');
+        $two = new \DateTimeImmutable('2021-03-01');
+        $three = new \DateTimeImmutable('2021-05-01');
+        $four = new \DateTimeImmutable('2021-07-01');
+        $five = new \DateTimeImmutable('2021-08-01');
 
         $getSurvey = function(
-            ?\DateTime $invitationDate,
-            ?\DateTime $firstReminderDate,
-            ?\DateTime $secondReminderDate,
-            ?\DateTime $manualReminderDate,
-            ?\DateTime $chaseNoteDate,
+            ?\DateTimeImmutable $invitationDate,
+            ?\DateTimeImmutable $firstReminderDate,
+            ?\DateTimeImmutable $secondReminderDate,
+            ?\DateTimeImmutable $manualReminderDate,
+            ?\DateTimeImmutable $chaseNoteDate,
         ) {
             $survey = (new DomesticSurvey())
                 ->setId('abc-123');
@@ -312,7 +312,7 @@ class ManualReminderHelperTest extends KernelTestCase
             self::withNotification($survey, NotificationType::REMINDER_2, $secondReminderDate);
             self::withNotification($survey, NotificationType::MANUAL_REMINDER, $manualReminderDate);
 
-            $addNote = function(\DateTime $date, string $message) use ($survey) {
+            $addNote = function(\DateTimeImmutable $date, string $message) use ($survey) {
                 $note = (new SurveyNote())
                     ->setNote('Manual reminder')
                     ->setWasChased(true)
@@ -332,7 +332,7 @@ class ManualReminderHelperTest extends KernelTestCase
             return $survey;
         };
 
-        $logs = fn(\DateTime $inProgressDate) =>
+        $logs = fn(\DateTimeImmutable $inProgressDate) =>
             [
                 (new AuditLog())
                 ->setTimestamp($inProgressDate)
@@ -359,7 +359,7 @@ class ManualReminderHelperTest extends KernelTestCase
     }
 
     #[DataProvider('dataGetMostRecentEventDate')]
-    public function testGetMostRecentEventDate(SurveyManualReminderInterface $survey, array $logs, ?\DateTime $expectedDate, ?string $expectedEventType): void
+    public function testGetMostRecentEventDate(SurveyManualReminderInterface $survey, array $logs, ?\DateTimeImmutable $expectedDate, ?string $expectedEventType): void
     {
         $this->auditLogRepositoryMock
             ->method('getLogs')
@@ -424,7 +424,7 @@ class ManualReminderHelperTest extends KernelTestCase
                 (new DomesticResponse())
                     ->setContactEmail('blacklisted@example.com')
             );
-        self::withNotification($survey, NotificationType::MANUAL_REMINDER, (new \DateTime())->modify('-8 days'));
+        self::withNotification($survey, NotificationType::MANUAL_REMINDER, (new \DateTimeImmutable())->modify('-8 days'));
 
         $this->senderMock = $this->createMock(NotificationSender::class);
         $this->senderMock
@@ -482,7 +482,7 @@ class ManualReminderHelperTest extends KernelTestCase
                 (new DomesticResponse())
                     ->setContactEmail('valid@example.com')
             );
-        self::withNotification($survey, NotificationType::MANUAL_REMINDER, (new \DateTime())->modify('-8 days'));
+        self::withNotification($survey, NotificationType::MANUAL_REMINDER, (new \DateTimeImmutable())->modify('-8 days'));
 
         $result = $helper->sendManualReminder($survey);
 
@@ -492,7 +492,7 @@ class ManualReminderHelperTest extends KernelTestCase
     public function testAutomatedInProgressReminderMakesManualReminderTooSoon(): void
     {
         $this->auditLogRepositoryMock->method('getLogs')->willReturn([]);
-        $sentAt = new \DateTime('-3 days');
+        $sentAt = new \DateTimeImmutable('-3 days');
         // An id is required: getMostRecentEventDate() passes it to AuditLogRepository::getLogs(string $entityId, …).
         $survey = (new DomesticSurvey())->setId('abc-123')->setState(SurveyStateInterface::STATE_IN_PROGRESS)->setInvitationEmails('one@example.com');
         self::withNotification($survey, NotificationType::IN_PROGRESS_REMINDER_2, $sentAt);

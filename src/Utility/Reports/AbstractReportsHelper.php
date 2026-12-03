@@ -31,8 +31,8 @@ abstract class AbstractReportsHelper
     protected function getStateReportStatsData(
         string $dateField,
         DateSeriesGeneratorInterface $dateSeriesGenerator,
-        \DateTime $minStart = null,
-        \DateTime $maxStart = null,
+        \DateTimeImmutable $minStart = null,
+        \DateTimeImmutable $maxStart = null,
         array $excludeFromTotals = [],
         \Closure $queryBuilderDecorator = null,
     ): array
@@ -88,8 +88,8 @@ abstract class AbstractReportsHelper
     protected function getQualityAssuranceReportStatsData(
         string $dateField,
         DateSeriesGeneratorInterface $dateSeriesGenerator,
-        \DateTime $minStart=null,
-        \DateTime $maxStart=null,
+        \DateTimeImmutable $minStart=null,
+        \DateTimeImmutable $maxStart=null,
         \Closure $queryBuilderDecorator=null
     ): array
     {
@@ -131,7 +131,7 @@ abstract class AbstractReportsHelper
         );
     }
 
-    protected function addTimeBounds(string $dateField, QueryBuilder $qb, ?\DateTime $minStart, ?\DateTime $maxStart): QueryBuilder
+    protected function addTimeBounds(string $dateField, QueryBuilder $qb, ?\DateTimeImmutable $minStart, ?\DateTimeImmutable $maxStart): QueryBuilder
     {
         if ($minStart !== null) {
             $qb
@@ -151,8 +151,8 @@ abstract class AbstractReportsHelper
     public function generateStats(
         string                       $dateField,
         DateSeriesGeneratorInterface $dateSeriesGenerator,
-        ?\DateTime                   $minStart,
-        ?\DateTime                   $maxStart,
+        ?\DateTimeImmutable                   $minStart,
+        ?\DateTimeImmutable                   $maxStart,
         array                        $emptyData,
         array                        $results,
         \Closure                     $recordCallback,

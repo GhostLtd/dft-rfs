@@ -7,7 +7,6 @@ use App\Entity\SimpleVehicleTrait;
 use App\Entity\Vehicle as VehicleLookup;
 use App\Form\Validator as AppAssert;
 use App\Repository\International\TripRepository;
-use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -33,8 +32,8 @@ class Trip
     #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
     private ?string $id = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $exportDate = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $exportDate = null;
 
     #[Assert\NotBlank(message: 'international.trip.origin.not-blank', groups: ['trip_places', 'admin_trip'])]
     #[Assert\Length(max: 255, maxMessage: 'common.string.max-length', groups: ['trip_places', 'admin_trip'])]
@@ -47,8 +46,8 @@ class Trip
     private ?string $destination = null;
 
     #[Assert\NotBlank(message: 'international.trip.outbound.date-not-null', groups: ['trip_dates', 'admin_trip'])]
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTimeInterface $outboundDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $outboundDate = null;
 
     #[Assert\Length(max: 255, maxMessage: 'common.string.max-length', groups: ['trip_outbound_ports', 'admin_trip'])]
     #[ORM\Column(type: Types::STRING, length: 255)]
@@ -68,8 +67,8 @@ class Trip
     private ?bool $outboundWasEmpty = null;
 
     #[Assert\NotBlank(message: 'international.trip.return.date-not-null', groups: ['trip_dates', 'admin_trip'])]
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTimeInterface $returnDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $returnDate = null;
 
     #[Assert\Length(max: 255, maxMessage: 'common.string.max-length', groups: ['trip_return_ports', 'admin_trip'])]
     #[ORM\Column(type: Types::STRING, length: 255)]
@@ -222,12 +221,12 @@ class Trip
         return $this;
     }
 
-    public function getOutboundDate(): ?DateTimeInterface
+    public function getOutboundDate(): ?\DateTimeImmutable
     {
         return $this->outboundDate;
     }
 
-    public function setOutboundDate(?DateTimeInterface $outboundDate): self
+    public function setOutboundDate(?\DateTimeImmutable $outboundDate): self
     {
         $this->outboundDate = $outboundDate;
         return $this;
@@ -288,12 +287,12 @@ class Trip
         return $this;
     }
 
-    public function getReturnDate(): ?DateTimeInterface
+    public function getReturnDate(): ?\DateTimeImmutable
     {
         return $this->returnDate;
     }
 
-    public function setReturnDate(?DateTimeInterface $returnDate): self
+    public function setReturnDate(?\DateTimeImmutable $returnDate): self
     {
         $this->returnDate = $returnDate;
         return $this;
@@ -577,12 +576,12 @@ class Trip
         return $this;
     }
 
-    public function getExportDate(): ?\DateTime
+    public function getExportDate(): ?\DateTimeImmutable
     {
         return $this->exportDate;
     }
 
-    public function setExportDate(?\DateTime $exportDate): self
+    public function setExportDate(?\DateTimeImmutable $exportDate): self
     {
         $this->exportDate = $exportDate;
         return $this;

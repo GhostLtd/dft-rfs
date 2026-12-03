@@ -188,8 +188,8 @@ abstract class AbstractTableExportComparator
     {
         $this->columnWatcher->columnSeen($exportColumnName);
 
-        $exportValue = $exportValue ? (new \DateTime($exportValue))->format('Y-m-d') : '<null>';
-        $dbValue = $dbValue ? (new \DateTime($dbValue))->format('Y-m-d') : '<null>';
+        $exportValue = $exportValue ? (new \DateTimeImmutable($exportValue))->format('Y-m-d') : '<null>';
+        $dbValue = $dbValue ? (new \DateTimeImmutable($dbValue))->format('Y-m-d') : '<null>';
 
         if ($dbValue != $exportValue) {
             $this->errorReporter->error("Mismatch - expected [export] {$exportColumnName} = {$exportValue}, got [db] {$dbValue}");

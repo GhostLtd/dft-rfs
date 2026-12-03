@@ -23,8 +23,8 @@ class TripFixtures extends Fixture implements DependentFixtureInterface
 
         $trip = (new Trip())
             ->setVehicle($vehicle)
-            ->setOutboundDate(new \DateTime('2021-05-01')) // N.B. These correlate with the dates in SurveyFixtures
-            ->setReturnDate(new \DateTime('2021-05-03'))
+            ->setOutboundDate(new \DateTimeImmutable('2021-05-01')) // N.B. These correlate with the dates in SurveyFixtures
+            ->setReturnDate(new \DateTimeImmutable('2021-05-03'))
             ->setIsChangedBodyType(false)
             ->setIsSwappedTrailer(false)
             ->setOutboundUkPort('Portfoot')

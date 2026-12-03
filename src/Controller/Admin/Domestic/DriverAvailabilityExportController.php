@@ -31,8 +31,8 @@ class DriverAvailabilityExportController extends AbstractController
 
         $links = [];
 
-        $minDate = new \DateTime($minDate);
-        $date = new \DateTime($date);
+        $minDate = new \DateTimeImmutable($minDate);
+        $date = new \DateTimeImmutable($date);
 
         do {
             $links[] = [
@@ -40,7 +40,7 @@ class DriverAvailabilityExportController extends AbstractController
                 'year' => intval($date->format('Y')),
             ];
 
-            $date->modify('-1 month');
+            $date = $date->modify('-1 month');
         } while($date >= $minDate);
 
         return [
@@ -70,7 +70,7 @@ class DriverAvailabilityExportController extends AbstractController
                     $dataExporter->generateAllExportData();
 
                 if ($filename) {
-                    $now = new \DateTime();
+                    $now = new \DateTimeImmutable();
                     return $this
                         ->file(new File($filename), "driver-availability_export_{$year}_{$month}_{$now->format('Ymd_Hi')}.sql")
                         ->deleteFileAfterSend();

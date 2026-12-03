@@ -73,7 +73,7 @@ class OperatorRouteType extends AbstractType
                 'label_attr' => ['class' => 'govuk-label--s'],
             ]);
 
-        $lastMonth = (new \DateTime('first day of last month'))->format('F');
+        $lastMonth = (new \DateTimeImmutable('first day of last month'))->format('F');
 
         $builder
             ->add('backdateSurveys', BooleanChoiceType::class, [
@@ -95,7 +95,7 @@ class OperatorRouteType extends AbstractType
                 'label_attr' => ['class' => 'govuk-label--s'],
             ]);
 
-        $currentYear = intval((new \DateTime())->format('Y'));
+        $currentYear = intval((new \DateTimeImmutable())->format('Y'));
         $lastYear = $currentYear - 1;
 
         $backdateSurveysGroup = $builder->get('backdateSurveysGroup');

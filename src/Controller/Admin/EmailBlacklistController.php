@@ -53,7 +53,7 @@ class EmailBlacklistController extends AbstractController
             }
 
             if ($form->isValid()) {
-                $emailBlacklist->setCreatedAt(new \DateTime());
+                $emailBlacklist->setCreatedAt(new \DateTimeImmutable());
 
                 $this->entityManager->persist($emailBlacklist);
                 $this->entityManager->flush();

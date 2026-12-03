@@ -6,7 +6,7 @@ use App\Entity\Embeddable\LongAddress;
 use App\Entity\Feedback; // PHPstorm indicates this isn't needed, but it is
 use App\Form\Validator as AppAssert;
 use App\Utility\EmailHelper;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -16,11 +16,11 @@ trait SurveyTrait
 {
     use IdTrait;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $responseStartDate;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $responseStartDate;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $submissionDate;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $submissionDate;
 
     #[ORM\Column(type: Types::STRING, length: 20, nullable: false)]
     private ?string $state;
@@ -57,23 +57,23 @@ trait SurveyTrait
         }
     }
 
-    public function getResponseStartDate(): ?DateTime
+    public function getResponseStartDate(): ?DateTimeImmutable
     {
         return $this->responseStartDate;
     }
 
-    public function setResponseStartDate(?DateTime $responseStartDate): self
+    public function setResponseStartDate(?DateTimeImmutable $responseStartDate): self
     {
         $this->responseStartDate = $responseStartDate;
         return $this;
     }
 
-    public function getSubmissionDate(): ?DateTime
+    public function getSubmissionDate(): ?DateTimeImmutable
     {
         return $this->submissionDate;
     }
 
-    public function setSubmissionDate(?DateTime $submissionDate): self
+    public function setSubmissionDate(?DateTimeImmutable $submissionDate): self
     {
         $this->submissionDate = $submissionDate;
         return $this;

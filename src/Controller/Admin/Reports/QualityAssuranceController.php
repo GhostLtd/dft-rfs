@@ -30,7 +30,7 @@ class QualityAssuranceController extends AbstractReportsController
         return $this->qualityAssuranceReports($form, $type, $start, $end);
     }
 
-    protected function qualityAssuranceReports(FormInterface $form, string $type, \DateTime $start, \DateTime $end): Response
+    protected function qualityAssuranceReports(FormInterface $form, string $type, \DateTimeImmutable $start, \DateTimeImmutable $end): Response
     {
         switch($type) {
             case ReportFilterType::TYPE_CSRGT:

@@ -126,7 +126,7 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:1',
                         [
-                            new \DateTime('2023-09-01 00:00:00'),
+                            new \DateTimeImmutable('2023-09-01 00:00:00'),
                         ],
                     ],
                 ],
@@ -143,9 +143,9 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:1',
                         [
-                            new \DateTime('2023-09-01 00:00:00'),
-                            new \DateTime('2023-08-01 00:00:00'),
-                            new \DateTime('2023-07-01 00:00:00'),
+                            new \DateTimeImmutable('2023-09-01 00:00:00'),
+                            new \DateTimeImmutable('2023-08-01 00:00:00'),
+                            new \DateTimeImmutable('2023-07-01 00:00:00'),
                         ],
                     ],
                 ],
@@ -158,7 +158,7 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:1',
                         [
-                            new \DateTime('2023-10-01 00:00:00'),
+                            new \DateTimeImmutable('2023-10-01 00:00:00'),
                         ],
                     ],
                 ],
@@ -170,7 +170,7 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:1',
                         [
-                            new \DateTime('2023-08-01 00:00:00'),
+                            new \DateTimeImmutable('2023-08-01 00:00:00'),
                         ],
                     ],
                 ],
@@ -182,7 +182,7 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:2',
                         [
-                            new \DateTime('2023-09-01 00:00:00'),
+                            new \DateTimeImmutable('2023-09-01 00:00:00'),
                         ],
                     ],
                 ],
@@ -194,7 +194,7 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:3',
                         [
-                            new \DateTime('2023-09-01 23:59:00'),
+                            new \DateTimeImmutable('2023-09-01 23:59:00'),
                         ],
                     ],
                 ],
@@ -211,13 +211,13 @@ class RoRoRemindersTest extends KernelTestCase
                     [
                         'roro:route:1',
                         [
-                            new \DateTime('2023-09-01 23:59:00'),
+                            new \DateTimeImmutable('2023-09-01 23:59:00'),
                         ],
                     ],
                     [
                         'roro:route:4',
                         [
-                            new \DateTime('2023-09-01 23:59:00'),
+                            new \DateTimeImmutable('2023-09-01 23:59:00'),
                         ],
                     ],
                 ],
@@ -264,8 +264,8 @@ class RoRoRemindersTest extends KernelTestCase
         // A row is recorded only for surveys that actually fall within the reminder window (last
         // month); a case can create out-of-window surveys too (see 'Survey with three months of
         // backlog'), and those must not get a row even though the case overall is expected to send.
-        $windowStart = new \DateTime('2023-09-01 00:00:00');
-        $windowEnd = new \DateTime('2023-10-01 00:00:00');
+        $windowStart = new \DateTimeImmutable('2023-09-01 00:00:00');
+        $windowEnd = new \DateTimeImmutable('2023-10-01 00:00:00');
 
         foreach ($createdSurveys as $survey) {
             $this->entityManager->refresh($survey);
@@ -298,7 +298,7 @@ class RoRoRemindersTest extends KernelTestCase
 
         $route = $this->refs->getReference('roro:route:1', Route::class);
         $operatorRoute = new OperatorRoute($operator->getId(), $route->getId());
-        $survey = $this->surveyCreationHelper->createSurvey(new \DateTime('2023-09-01 00:00:00'), $operatorRoute);
+        $survey = $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-01 00:00:00'), $operatorRoute);
         $this->entityManager->persist($survey);
         $this->entityManager->flush();
 
@@ -342,7 +342,7 @@ class RoRoRemindersTest extends KernelTestCase
         $route = $this->refs->getReference('roro:route:1', Route::class);
         $operatorRoute = new OperatorRoute($operator->getId(), $route->getId());
 
-        $survey = $this->surveyCreationHelper->createSurvey(new \DateTime('2023-09-01 00:00:00'), $operatorRoute);
+        $survey = $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-01 00:00:00'), $operatorRoute);
         $this->entityManager->persist($survey);
         $this->entityManager->flush();
 
@@ -351,7 +351,7 @@ class RoRoRemindersTest extends KernelTestCase
         $firstReminder = (new SurveyNotification())
             ->setType(NotificationType::REMINDER_1)
             ->setChannel(NotificationChannel::EMAIL)
-            ->setSentAt(new \DateTime(self::NOW.' '.$firstReminderSentAtOffset));
+            ->setSentAt(new \DateTimeImmutable(self::NOW.' '.$firstReminderSentAtOffset));
         $survey->addNotification($firstReminder);
         $this->entityManager->persist($firstReminder);
 
@@ -359,7 +359,7 @@ class RoRoRemindersTest extends KernelTestCase
             $secondReminder = (new SurveyNotification())
                 ->setType(NotificationType::REMINDER_2)
                 ->setChannel(NotificationChannel::EMAIL)
-                ->setSentAt(new \DateTime(self::NOW.' -1 day'));
+                ->setSentAt(new \DateTimeImmutable(self::NOW.' -1 day'));
             $survey->addNotification($secondReminder);
             $this->entityManager->persist($secondReminder);
         }
@@ -403,7 +403,7 @@ class RoRoRemindersTest extends KernelTestCase
         $operator = $refs->getReference('roro:operator:1', Operator::class);
         $route = $refs->getReference('roro:route:1', Route::class);
         $roroSurvey = $this->surveyCreationHelper->createSurvey(
-            new \DateTime('2026-08-15 00:00:00'),
+            new \DateTimeImmutable('2026-08-15 00:00:00'),
             new OperatorRoute($operator->getId(), $route->getId()),
         );
         $this->entityManager->persist($roroSurvey);
@@ -455,8 +455,8 @@ class RoRoRemindersTest extends KernelTestCase
         $route1 = $this->refs->getReference('roro:route:1', Route::class);
         $route4 = $this->refs->getReference('roro:route:4', Route::class);
 
-        $surveyA = $this->surveyCreationHelper->createSurvey(new \DateTime('2023-09-01 00:00:00'), new OperatorRoute($operator->getId(), $route1->getId()));
-        $surveyB = $this->surveyCreationHelper->createSurvey(new \DateTime('2023-09-15 00:00:00'), new OperatorRoute($operator->getId(), $route4->getId()));
+        $surveyA = $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-01 00:00:00'), new OperatorRoute($operator->getId(), $route1->getId()));
+        $surveyB = $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-15 00:00:00'), new OperatorRoute($operator->getId(), $route4->getId()));
         $this->entityManager->persist($surveyA);
         $this->entityManager->persist($surveyB);
         $this->entityManager->flush();
@@ -510,7 +510,7 @@ class RoRoRemindersTest extends KernelTestCase
 
         // Same route twice, plus a second route: route_names must be de-duplicated per route, not per survey.
         foreach ([[$route1, '2023-09-01'], [$route1, '2023-09-15'], [$route4, '2023-09-20']] as [$route, $start]) {
-            $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTime($start), new OperatorRoute($operator->getId(), $route->getId())));
+            $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTimeImmutable($start), new OperatorRoute($operator->getId(), $route->getId())));
         }
         $this->entityManager->flush();
 
@@ -539,7 +539,7 @@ class RoRoRemindersTest extends KernelTestCase
         $route3 = $this->refs->getReference('roro:route:3', Route::class); // assigned, inactive
         $route4 = $this->refs->getReference('roro:route:4', Route::class);
 
-        $make = fn(Route $route, string $start) => $this->surveyCreationHelper->createSurvey(new \DateTime($start), new OperatorRoute($operator->getId(), $route->getId()));
+        $make = fn(Route $route, string $start) => $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable($start), new OperatorRoute($operator->getId(), $route->getId()));
         $septemberA = $make($route1, '2023-09-01 00:00:00');
         $septemberB = $make($route4, '2023-09-15 00:00:00');
         $august = $make($route1, '2023-08-01 00:00:00');
@@ -562,7 +562,7 @@ class RoRoRemindersTest extends KernelTestCase
     {
         $operator = $this->refs->getReference('roro:operator:1', Operator::class);
         $route = $this->refs->getReference('roro:route:1', Route::class);
-        $make = fn(string $start) => $this->surveyCreationHelper->createSurvey(new \DateTime($start), new OperatorRoute($operator->getId(), $route->getId()));
+        $make = fn(string $start) => $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable($start), new OperatorRoute($operator->getId(), $route->getId()));
 
         $due = $make('2023-09-01 00:00:00');
         $tooSoon = $make('2023-09-02 00:00:00');
@@ -573,7 +573,7 @@ class RoRoRemindersTest extends KernelTestCase
         $this->entityManager->flush();
 
         $reminder1 = fn(Survey $s, string $offset) => $s->addNotification((new SurveyNotification())
-            ->setType(NotificationType::REMINDER_1)->setChannel(NotificationChannel::EMAIL)->setSentAt(new \DateTime(self::NOW.' '.$offset)));
+            ->setType(NotificationType::REMINDER_1)->setChannel(NotificationChannel::EMAIL)->setSentAt(new \DateTimeImmutable(self::NOW.' '.$offset)));
         $reminder1($due, '-7 days');
         $reminder1($tooSoon, '-2 days');
         // An old row AND a recent row on the same survey: the cutoff applies to the LATEST reminder-1, so this
@@ -600,7 +600,7 @@ class RoRoRemindersTest extends KernelTestCase
         $route4 = $this->refs->getReference('roro:route:4', Route::class);
 
         foreach ([[$route1, '2023-09-01'], [$route1, '2023-09-15'], [$route4, '2023-09-20']] as [$route, $start]) {
-            $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTime($start), new OperatorRoute($operator->getId(), $route->getId())));
+            $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTimeImmutable($start), new OperatorRoute($operator->getId(), $route->getId())));
         }
         $this->entityManager->flush();
 
@@ -637,8 +637,8 @@ class RoRoRemindersTest extends KernelTestCase
         $this->entityManager->persist($operator2);
         $this->entityManager->persist($operator2User);
 
-        $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTime('2023-09-01 00:00:00'), new OperatorRoute($operator1->getId(), $route1->getId())));
-        $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTime('2023-09-05 00:00:00'), new OperatorRoute($operator2->getId(), $route4->getId())));
+        $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-01 00:00:00'), new OperatorRoute($operator1->getId(), $route1->getId())));
+        $this->entityManager->persist($this->surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-05 00:00:00'), new OperatorRoute($operator2->getId(), $route4->getId())));
         $this->entityManager->flush();
 
         $reminders = $this->reminders();

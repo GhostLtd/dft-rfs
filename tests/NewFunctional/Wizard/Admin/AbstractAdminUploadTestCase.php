@@ -10,7 +10,7 @@ abstract class AbstractAdminUploadTestCase extends AbstractAdminTestCase
     public static function setUpBeforeClass(): void
     {
         do {
-            $timestamp = (new \DateTime())->format('Ymd-Hisu');
+            $timestamp = (new \DateTimeImmutable())->format('Ymd-Hisu');
             self::$fixtureDir = sys_get_temp_dir() . "/tests-{$timestamp}/";
         } while (is_dir(self::$fixtureDir));
         mkdir(self::$fixtureDir);

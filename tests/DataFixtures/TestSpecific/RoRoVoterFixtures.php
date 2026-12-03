@@ -85,7 +85,7 @@ class RoRoVoterFixtures extends Fixture implements DependentFixtureInterface
             ->setOperator($operator)
             ->setRoute($route)
             ->setState($surveyState)
-            ->setSurveyPeriodStart(new \DateTime());
+            ->setSurveyPeriodStart(new \DateTimeImmutable());
 
         $this->addReference("survey:{$refName}", $survey);
         $this->manager->persist($survey);

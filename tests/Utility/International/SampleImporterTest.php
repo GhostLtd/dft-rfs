@@ -33,10 +33,8 @@ class SampleImporterTest extends WebTestCase
 
     public static function validSurveyFixtureProvider(): array
     {
-        $startDate = new \DateTime();
-        $startDate->modify('+7 days');
-        $endDate = new \DateTime();
-        $endDate->modify('+13 days');
+        $startDate = new \DateTimeImmutable('+7 days');
+        $endDate = new \DateTimeImmutable('+13 days');
         return [
             ['"3770","1537","' . $startDate->format('Y-m-d') . '","' . $endDate->format('Y-m-d') . '","Test Company (Diss) LTD.","Building Name","The Street","An Industrial Estate","","","NR31 0NN"'],
         ];
@@ -102,15 +100,11 @@ class SampleImporterTest extends WebTestCase
 
     public static function invalidSurveyFixtureProvider(): array
     {
-        $validStartDate = new \DateTime();
-        $validStartDate->modify('+7 days');
-        $validEndDate = new \DateTime();
-        $validEndDate->modify('+13 days');
+        $validStartDate = new \DateTimeImmutable('+7 days');
+        $validEndDate = new \DateTimeImmutable('+13 days');
 
-        $invalidStartDate = new \DateTime();
-        $invalidStartDate->modify('-14 days');
-        $invalidEndDate = new \DateTime();
-        $invalidEndDate->modify('-8 days');
+        $invalidStartDate = new \DateTimeImmutable('-14 days');
+        $invalidEndDate = new \DateTimeImmutable('-8 days');
 
         return [
             ['"3770","1537","' . $validStartDate->format('Y-m-d') .'","' . $validEndDate->format('Y-m-d') . '","Test Company (Diss) LTD.","Building Name","The Street","An Industrial Estate","","","postcode"'],

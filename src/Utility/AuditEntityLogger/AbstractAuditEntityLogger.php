@@ -3,7 +3,7 @@
 namespace App\Utility\AuditEntityLogger;
 
 use App\Entity\AuditLog\AuditLog;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Proxy\Proxy;
 
 abstract class AbstractAuditEntityLogger implements AuditEntityLogger
@@ -22,7 +22,7 @@ abstract class AbstractAuditEntityLogger implements AuditEntityLogger
             ->setUsername($username)
             ->setEntityId($this->getEntityId($entity))
             ->setEntityClass($entity instanceof Proxy ? current(class_parents($entity)) : $entity::class)
-            ->setTimestamp(new DateTime())
+            ->setTimestamp(new DateTimeImmutable())
             ->setData($data);
     }
 

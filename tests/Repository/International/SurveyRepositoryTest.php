@@ -33,7 +33,7 @@ class SurveyRepositoryTest extends AbstractRepositoryTestCase
 
         $survey = $this->fixtureReferenceRepository->getReference('survey:int:simple', Survey::class);
 
-        $result = $repo->getSurveysForExport(new \DateTime("$minDate midnight"), new \DateTime ("$maxDate midnight"));
+        $result = $repo->getSurveysForExport(new \DateTimeImmutable("$minDate midnight"), new \DateTimeImmutable ("$maxDate midnight"));
         $this->assertCount($surveyExpected ? 1 : 0, $result);
         if ($surveyExpected) {
             $this->assertContains($survey, $result);

@@ -51,7 +51,7 @@ class ViewCoverageFixtures extends Fixture implements DependentFixtureInterface
         // view_export_domestic_driver_availability only includes approved/closed surveys
         $survey
             ->setState(SurveyStateInterface::STATE_APPROVED)
-            ->setSubmissionDate(new \DateTime(self::DOMESTIC_SUBMISSION_DATE));
+            ->setSubmissionDate(new \DateTimeImmutable(self::DOMESTIC_SUBMISSION_DATE));
 
         $driverAvailability = (new DriverAvailability())
             ->setNumberOfDriversEmployed(5)
@@ -64,7 +64,7 @@ class ViewCoverageFixtures extends Fixture implements DependentFixtureInterface
         $manager->persist($driverAvailability);
 
         $feedback = (new Feedback())
-            ->setCreatedAt(new \DateTime(self::DOMESTIC_SUBMISSION_DATE))
+            ->setCreatedAt(new \DateTimeImmutable(self::DOMESTIC_SUBMISSION_DATE))
             ->setExperienceRating('good')
             ->setHasCompletedPaperSurvey(false)
             ->setHadIssues('no')
@@ -81,7 +81,7 @@ class ViewCoverageFixtures extends Fixture implements DependentFixtureInterface
             $notification = (new InternationalSurveyNotification())
                 ->setType($type)
                 ->setChannel(NotificationChannel::EMAIL)
-                ->setSentAt(new \DateTime('2021-05-20'));
+                ->setSentAt(new \DateTimeImmutable('2021-05-20'));
             $survey->addNotification($notification);
             $manager->persist($notification);
         }
@@ -92,7 +92,7 @@ class ViewCoverageFixtures extends Fixture implements DependentFixtureInterface
         // view_export_pre_enquiry only includes closed pre-enquiries
         $this->getReference('pre-enquiry:survey', PreEnquiry::class)
             ->setState(SurveyStateInterface::STATE_CLOSED)
-            ->setSubmissionDate(new \DateTime(self::PRE_ENQUIRY_SUBMISSION_DATE));
+            ->setSubmissionDate(new \DateTimeImmutable(self::PRE_ENQUIRY_SUBMISSION_DATE));
     }
 
     private function loadRoRo(): void

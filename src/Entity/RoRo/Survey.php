@@ -34,8 +34,8 @@ class Survey implements SurveyNotesInterface, SurveyNotificationsInterface, Surv
     use IdTrait;
     use SurveyNotificationsTrait;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $surveyPeriodStart = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $surveyPeriodStart = null;
 
     #[ORM\JoinColumn(nullable: false)]
     #[ORM\ManyToOne(targetEntity: Operator::class)]
@@ -152,12 +152,12 @@ class Survey implements SurveyNotesInterface, SurveyNotificationsInterface, Surv
         $this->notifications = new ArrayCollection();
     }
 
-    public function getSurveyPeriodStart(): ?\DateTime
+    public function getSurveyPeriodStart(): ?\DateTimeImmutable
     {
         return $this->surveyPeriodStart;
     }
 
-    public function setSurveyPeriodStart(\DateTime $surveyPeriodStart): self
+    public function setSurveyPeriodStart(\DateTimeImmutable $surveyPeriodStart): self
     {
         $this->surveyPeriodStart = $surveyPeriodStart;
         return $this;

@@ -3,7 +3,7 @@
 namespace App\Utility;
 
 use App\Utility\Cleanup\QuarterHelperInterface;
-use DateTime;
+use DateTimeImmutable;
 
 abstract class AbstractExportHelper
 {
@@ -15,7 +15,7 @@ abstract class AbstractExportHelper
         $possibilities = [];
 
         $reportQuarterHelperClass = $this->getQuarterHelper();
-        [$currentQuarter, $currentYear] = $reportQuarterHelperClass->getQuarterAndYear(new DateTime());
+        [$currentQuarter, $currentYear] = $reportQuarterHelperClass->getQuarterAndYear(new DateTimeImmutable());
         $lastYear = $currentYear - 1;
 
         for($quarter=($currentQuarter - ($includeCurrentQuarter ? 0 : 1)); $quarter>=1; $quarter--) {

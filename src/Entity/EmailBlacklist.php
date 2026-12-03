@@ -22,8 +22,8 @@ class EmailBlacklist
     #[ORM\Column(type: Types::STRING, length: 500, nullable: true)]
     private ?string $reason = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: false)]
-    private ?\DateTime $createdAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: false)]
+    private ?\DateTimeImmutable $createdAt = null;
 
     public function getEmail(): ?string
     {
@@ -47,12 +47,12 @@ class EmailBlacklist
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTime $createdAt): self
+    public function setCreatedAt(\DateTimeImmutable $createdAt): self
     {
         $this->createdAt = $createdAt;
         return $this;

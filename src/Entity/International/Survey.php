@@ -313,7 +313,7 @@ class Survey implements HaulageSurveyInterface, PersonalDataCleanupInterface, Qu
 
     public function isEarlierThanSurveyPeriodEnd(): bool
     {
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
         return $now < $this->getSurveyPeriodEnd();
     }
 
@@ -324,7 +324,7 @@ class Survey implements HaulageSurveyInterface, PersonalDataCleanupInterface, Qu
             return null;
         }
 
-        $start = (clone $end)->modify('+1 day');
+        $start = $end->modify('+1 day');
         $nextYearShort = str_pad((string) (($start->format('Y') + 1) % 100), 2, '0', STR_PAD_LEFT);
 
         return sprintf('%s-%s', $start->format('j F Y'), $nextYearShort);
@@ -338,6 +338,6 @@ class Survey implements HaulageSurveyInterface, PersonalDataCleanupInterface, Qu
 
     public function isTripDistanceEnabled(): bool
     {
-        return $this->getSurveyPeriodStart() < (new \DateTime(self::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . " midnight"));
+        return $this->getSurveyPeriodStart() < (new \DateTimeImmutable(self::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . " midnight"));
     }
 }

@@ -36,10 +36,10 @@ class CsrgtPersonalDataCleanupTest extends AbstractPersonalDataCleanupTestCase
         ];
     }
 
-    protected function createSurveyFixture(\DateTime $surveyPeriodEnd, bool $createAuditLogEntry): Survey
+    protected function createSurveyFixture(\DateTimeImmutable $surveyPeriodEnd, bool $createAuditLogEntry): Survey
     {
         $user = $this->fixtureReferenceRepository->getReference('user:frontend', PasscodeUser::class);
-        $surveyPeriodStart = (clone $surveyPeriodEnd)->modify('-7 days');
+        $surveyPeriodStart = $surveyPeriodEnd->modify('-7 days');
 
         $address = (new LongAddress())
             ->setLine1('Whatever');
@@ -59,13 +59,13 @@ class CsrgtPersonalDataCleanupTest extends AbstractPersonalDataCleanupTestCase
         $invite = $survey->createNotification()
             ->setType(NotificationType::INVITE)
             ->setChannel(NotificationChannel::LETTER)
-            ->setSentAt(new \DateTime('-30 days'));
+            ->setSentAt(new \DateTimeImmutable('-30 days'));
         $survey->addNotification($invite);
         $invite->addNotifyApiResponse((new NotifyApiResponse())
             ->setEventName('invite')
             ->setMessageClass(Letter::class)
             ->setEndpoint('/v2/notifications/letter')
-            ->setTimestamp(new \DateTime('-30 days'))
+            ->setTimestamp(new \DateTimeImmutable('-30 days'))
             ->setData(['content' => ['body' => 'Dear Whatever']]));
         $this->entityManager->persist($invite);
 

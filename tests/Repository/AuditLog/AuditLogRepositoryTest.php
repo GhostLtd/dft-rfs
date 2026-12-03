@@ -18,7 +18,7 @@ class AuditLogRepositoryTest extends KernelTestCase
 
         $entityId = 'audit-log-repository-test';
         $entityManager->persist((new AuditLog())
-            ->setEntityClass(Survey::class)->setEntityId($entityId)->setTimestamp(new \DateTime())
+            ->setEntityClass(Survey::class)->setEntityId($entityId)->setTimestamp(new \DateTimeImmutable())
             ->setUsername('tester')->setCategory('test')->setData([]));
         $entityManager->flush();
 
@@ -40,7 +40,7 @@ class AuditLogRepositoryTest extends KernelTestCase
 
         $entityId = 'audit-log-repository-memo-test';
         $newLog = fn() => (new AuditLog())
-            ->setEntityClass(Survey::class)->setEntityId($entityId)->setTimestamp(new \DateTime())
+            ->setEntityClass(Survey::class)->setEntityId($entityId)->setTimestamp(new \DateTimeImmutable())
             ->setUsername('tester')->setCategory('test')->setData([]);
 
         $entityManager->persist($newLog());

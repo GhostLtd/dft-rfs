@@ -20,8 +20,8 @@ trait NoteTrait
     #[ORM\Column(type: Types::STRING, length: 255, nullable: false)]
     private ?string $createdBy;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: false)]
-    private ?\DateTime $createdAt;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: false)]
+    private ?\DateTimeImmutable $createdAt;
 
     #[Assert\NotNull(message: 'common.choice.not-null', groups: ['admin_comment'])]
     #[ORM\Column(type: Types::BOOLEAN, nullable: false)]
@@ -49,13 +49,13 @@ trait NoteTrait
         return $this->createdBy;
     }
 
-    public function setCreatedAt(?\DateTime $createdAt): self
+    public function setCreatedAt(?\DateTimeImmutable $createdAt): self
     {
         $this->createdAt = $createdAt;
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }

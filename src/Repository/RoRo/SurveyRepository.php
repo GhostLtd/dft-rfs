@@ -31,7 +31,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
     /**
      * @return array<OperatorRoute>
      */
-    public function getOperatorRoutesWithNoSurveysForSurveyPeriodStart(\DateTime $surveyPeriodStart): array
+    public function getOperatorRoutesWithNoSurveysForSurveyPeriodStart(\DateTimeImmutable $surveyPeriodStart): array
     {
         $existsPart = $this->createQueryBuilder('s2')
             ->where('s2.surveyPeriodStart = :surveyPeriodStart')
@@ -61,7 +61,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
     /**
      * @return array<Survey>
      */
-    public function getSurveysForOperatorRouteInDateRange(Operator $operator, Route $route, \DateTime $start, \DateTime $end): array
+    public function getSurveysForOperatorRouteInDateRange(Operator $operator, Route $route, \DateTimeImmutable $start, \DateTimeImmutable $end): array
     {
         return $this->createQueryBuilder('survey')
             ->select('survey')
@@ -120,10 +120,10 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->getResult();
     }
 
-    public function getSurveyPeriodStartForYearAndMonth(int $currentYear, int $currentMonth): \DateTime
+    public function getSurveyPeriodStartForYearAndMonth(int $currentYear, int $currentMonth): \DateTimeImmutable
     {
         $monthPadded = str_pad((string) $currentMonth, 2, '0', STR_PAD_LEFT);
-        return \DateTime::createFromFormat(\DateTime::ATOM, "{$currentYear}-{$monthPadded}-01T00:00:00+00:00");
+        return \DateTimeImmutable::createFromFormat(\DateTimeImmutable::ATOM, "{$currentYear}-{$monthPadded}-01T00:00:00+00:00");
     }
 
     public function findForExportMonth(int $year, int $month): array
@@ -158,7 +158,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->andWhere('s.state IN (:states)')
             ->setParameters(new ArrayCollection([
                 new Parameter('states', SurveyStateInterface::ACTIVE_STATES),
-                new Parameter('sevenDaysAgo', (new \DateTime())->modify('-7 days')),
+                new Parameter('sevenDaysAgo', (new \DateTimeImmutable())->modify('-7 days')),
             ]))
             ->getQuery()
             ->getSingleScalarResult();
@@ -174,7 +174,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->getSingleScalarResult();
     }
 
-    public function getSurveysForDeletion(\DateTime $before): array
+    public function getSurveysForDeletion(\DateTimeImmutable $before): array
     {
         return $this->createQueryBuilder('survey')
             ->select('survey, vc')

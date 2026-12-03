@@ -4,7 +4,7 @@ namespace App\Utility\Domestic;
 
 use App\Entity\Domestic\Survey;
 use App\Utility\PdfObjectInterface;
-use DateTime;
+use DateTimeImmutable;
 use Google\Cloud\Storage\StorageObject;
 
 class PdfObject implements PdfObjectInterface
@@ -57,9 +57,9 @@ class PdfObject implements PdfObjectInterface
         return "{$this->registrationMark}_{$this->year}" . ($this->isReissue ? '_R' : '') . "_{$this->region}{$timestamp}.pdf";
     }
 
-    public function getDate(): DateTime
+    public function getDate(): DateTimeImmutable
     {
-        return DateTime::createFromFormat('U', (string) $this->timestamp);
+        return DateTimeImmutable::createFromFormat('U', (string) $this->timestamp);
     }
 
     public function isReissue(): bool

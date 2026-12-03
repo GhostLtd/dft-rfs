@@ -27,7 +27,7 @@ class PreEnquiryNormalizerTest extends TestCase
     {
         $preEnquiry = new PreEnquiry();
         $preEnquiry->setReferenceNumber('TEST123');
-        $preEnquiry->setDispatchDate(new \DateTime('2025-01-15'));
+        $preEnquiry->setDispatchDate(new \DateTimeImmutable('2025-01-15'));
 
         $address = new LongAddress();
         $address->setLine1('Test Company');
@@ -83,7 +83,7 @@ class PreEnquiryNormalizerTest extends TestCase
     {
         $preEnquiry = new PreEnquiry();
         $preEnquiry->setReferenceNumber('TEST456');
-        $preEnquiry->setDispatchDate(new \DateTime('2025-01-15'));
+        $preEnquiry->setDispatchDate(new \DateTimeImmutable('2025-01-15'));
 
         $this->dateTimeNormalizer
             ->expects($this->once())

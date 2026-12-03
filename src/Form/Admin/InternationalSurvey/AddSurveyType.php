@@ -31,12 +31,14 @@ class AddSurveyType extends AbstractType implements DataTransformerInterface
                 'disabled' => $options['is_resend'],
             ])
             ->add('surveyPeriodStart', Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => "{$translationKeyPrefix}.period-start.label",
                 'help' => "{$translationKeyPrefix}.period-start.help",
                 'label_attr' => ['class' => 'govuk-label--s'],
                 'disabled' => $options['is_resend'],
             ])
             ->add('surveyPeriodEnd', Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => "{$translationKeyPrefix}.period-end.label",
                 'help' => "{$translationKeyPrefix}.period-end.help",
                 'label_attr' => ['class' => 'govuk-label--s'],

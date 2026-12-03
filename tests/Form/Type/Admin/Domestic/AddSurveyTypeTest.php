@@ -12,7 +12,7 @@ class AddSurveyTypeTest extends AbstractSurveyTypeTestCase
 {
     public static function dataNeitherResendNorReissue(): array
     {
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
 
         $validDate = [
             'day' => $now->format('d'),
@@ -108,7 +108,7 @@ class AddSurveyTypeTest extends AbstractSurveyTypeTestCase
 
     public static function dataReissue(): array
     {
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
 
         $validDate = [
             'day' => $now->format('d'),
@@ -168,7 +168,7 @@ class AddSurveyTypeTest extends AbstractSurveyTypeTestCase
      */
     protected function getExistingSurveyAndData(): array
     {
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
         $survey = (new Survey())
             ->setSurveyPeriodStart($now)
             ->setSurveyPeriodEnd($now->add(new \DateInterval('P7D')))

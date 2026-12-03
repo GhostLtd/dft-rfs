@@ -52,7 +52,7 @@ class PreEnquiryReminderScenarioFixtures extends Fixture
             $preEnquiries[$ref] = (new PreEnquiry())
                 ->setReferenceNumber(substr(md5($ref), 0, 8))
                 ->setCompanyName("Company {$ref}")
-                ->setDispatchDate(new \DateTime('2026-08-01'))
+                ->setDispatchDate(new \DateTimeImmutable('2026-08-01'))
                 ->setPasscodeUser((new PasscodeUser())->setUsername((string) ++$code1)->setPlainPassword('test'));
             $manager->persist($preEnquiries[$ref]);
         }
@@ -66,7 +66,7 @@ class PreEnquiryReminderScenarioFixtures extends Fixture
                 ->setInvitationAddress((new LongAddress())->setLine1("Company {$ref}")->setLine2('1 Road')->setPostcode('BA1 1HR'));
 
             foreach ($notifications as [$type, $sentAt]) {
-                $n = (new PreEnquiryNotification())->setType($type)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTime($sentAt));
+                $n = (new PreEnquiryNotification())->setType($type)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTimeImmutable($sentAt));
                 $preEnquiry->addNotification($n);
                 $manager->persist($n);
             }

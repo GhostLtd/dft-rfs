@@ -12,7 +12,7 @@ use App\Utility\Notification\NotificationSender;
 use App\Utility\Notification\NotificationTemplates;
 use App\Utility\Notification\NotificationType;
 use App\Utility\NotificationInterceptionService;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 
@@ -47,7 +47,7 @@ class ManualReminderHelper
             $log = (new AuditLog())
                 ->setEntityClass($survey::class)
                 ->setEntityId($survey->getId())
-                ->setTimestamp(new \DateTime())
+                ->setTimestamp(new \DateTimeImmutable())
                 ->setUsername($this->security->getUser()->getUserIdentifier())
                 ->setCategory('manual-reminder')
                 ->setData([]);
@@ -86,7 +86,7 @@ class ManualReminderHelper
             return new UnavailabilityReason(UnavailabilityReason::NO_EMAIL_ADDRESSES);
         }
 
-        $sevenDaysAgo = (new \DateTime())->modify('-7 days')->modify('+1 second');
+        $sevenDaysAgo = (new \DateTimeImmutable())->modify('-7 days')->modify('+1 second');
         [$latestEventDate, $eventType] = $this->getMostRecentEventDate($survey);
 
         return ($latestEventDate <= $sevenDaysAgo) ?
@@ -95,7 +95,7 @@ class ManualReminderHelper
     }
 
     /**
-     * @return array{0: ?DateTime, 1: ?string}
+     * @return array{0: ?DateTimeImmutable, 1: ?string}
      */
     public function getMostRecentEventDate(SurveyManualReminderInterface $survey): array
     {
@@ -145,7 +145,7 @@ class ManualReminderHelper
         return $recipients;
     }
 
-    protected function getInProgressDate(SurveyManualReminderInterface $survey): ?\DateTime
+    protected function getInProgressDate(SurveyManualReminderInterface $survey): ?\DateTimeImmutable
     {
         /** @var AuditLog[] $logs */
         $logs = $this->logRepository->getLogs($survey->getId(), $survey::class);
@@ -163,7 +163,7 @@ class ManualReminderHelper
         return null;
     }
 
-    protected function getLastChasedDate(SurveyManualReminderInterface $survey): ?\DateTime
+    protected function getLastChasedDate(SurveyManualReminderInterface $survey): ?\DateTimeImmutable
     {
         $latestDate = null;
 

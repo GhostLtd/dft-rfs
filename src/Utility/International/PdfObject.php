@@ -4,7 +4,7 @@ namespace App\Utility\International;
 
 use App\Entity\International\Survey;
 use App\Utility\PdfObjectInterface;
-use DateTime;
+use DateTimeImmutable;
 use Google\Cloud\Storage\StorageObject;
 
 class PdfObject implements PdfObjectInterface
@@ -52,8 +52,8 @@ class PdfObject implements PdfObjectInterface
         return "{$this->firmReference}_{$this->dispatchWeek}{$timestamp}.pdf";
     }
 
-    public function getDate(): DateTime
+    public function getDate(): DateTimeImmutable
     {
-        return DateTime::createFromFormat('U', (string) $this->timestamp);
+        return DateTimeImmutable::createFromFormat('U', (string) $this->timestamp);
     }
 }

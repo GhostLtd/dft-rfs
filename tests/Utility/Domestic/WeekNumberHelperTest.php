@@ -29,7 +29,7 @@ class WeekNumberHelperTest extends TestCase
     #[DataProvider('providerWeekNumber')]
     public function testWeekNumber(string $date, int $expectedWeekNumber, int $expectedYear)
     {
-        [$weekNumber, $year] = WeekNumberHelper::getYearlyWeekNumberAndYear(new \DateTime($date));
+        [$weekNumber, $year] = WeekNumberHelper::getYearlyWeekNumberAndYear(new \DateTimeImmutable($date));
 
         $this->assertEquals($expectedWeekNumber, $weekNumber);
         $this->assertEquals($expectedYear, $year);
@@ -70,7 +70,7 @@ class WeekNumberHelperTest extends TestCase
         if ($expectedDate === null) {
             $this->assertEquals($expectedDate, $date);
         } else {
-            $this->assertEquals(new \DateTime($expectedDate), $date);
+            $this->assertEquals(new \DateTimeImmutable($expectedDate), $date);
         }
     }
 
@@ -87,7 +87,7 @@ class WeekNumberHelperTest extends TestCase
     #[DataProvider('providerYearForWeekNumberAndGenDate')]
     public function testYearForWeekNumberAndGenDate(int $weekNumber, string $genDate, int $expectedYear)
     {
-        $genYear = WeekNumberHelper::getYearForWeekNumberAndGenDate($weekNumber, new \DateTime($genDate));
+        $genYear = WeekNumberHelper::getYearForWeekNumberAndGenDate($weekNumber, new \DateTimeImmutable($genDate));
         $this->assertEquals($expectedYear, $genYear);
     }
 }

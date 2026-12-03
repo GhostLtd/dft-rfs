@@ -7,9 +7,9 @@ use DateTimeInterface;
 
 abstract class AbstractQuarterHelper implements QuarterHelperInterface
 {
-    public function getStartOfQuarterOffset(int $deltaQuarters, ?\DateTime $currentDate=null): \DateTime
+    public function getStartOfQuarterOffset(int $deltaQuarters, ?\DateTimeImmutable $currentDate=null): \DateTimeImmutable
     {
-        $currentDate ??= new \DateTime();
+        $currentDate ??= new \DateTimeImmutable();
 
         [$year, $quarter] = $this->getQuarterAndYear($currentDate);
         [$targetYear, $targetQuarter] = $this->addQuartersToQuarterAndYear($quarter, $year, $deltaQuarters);

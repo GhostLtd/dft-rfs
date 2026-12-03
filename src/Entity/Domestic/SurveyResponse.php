@@ -7,7 +7,7 @@ use App\Entity\SurveyResponse as AbstractSurveyResponse;
 use App\Entity\SurveyResponseTrait;
 use App\Form\Validator as AppAssert;
 use App\Repository\Domestic\SurveyResponseRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -130,8 +130,8 @@ class SurveyResponse extends AbstractSurveyResponse
     private ?Address $newOwnerAddress = null;
 
     // N.B. Validation in individual form types or callback validators due to criteria and errors depending upon context.
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTime $unableToCompleteDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $unableToCompleteDate = null;
 
     #[Assert\NotNull(message: 'domestic.survey-response.in-possession-of-vehicle.choice', groups: ['domestic.in-possession'])]
     #[ORM\Column(type: Types::STRING, length: 24, nullable: true)]
@@ -291,12 +291,12 @@ class SurveyResponse extends AbstractSurveyResponse
         return $this;
     }
 
-    public function getUnableToCompleteDate(): ?DateTime
+    public function getUnableToCompleteDate(): ?DateTimeImmutable
     {
         return $this->unableToCompleteDate;
     }
 
-    public function setUnableToCompleteDate(?DateTime $unableToCompleteDate): self
+    public function setUnableToCompleteDate(?DateTimeImmutable $unableToCompleteDate): self
     {
         $this->unableToCompleteDate = $unableToCompleteDate;
         return $this;
@@ -631,7 +631,7 @@ class SurveyResponse extends AbstractSurveyResponse
 
     public function isInPossessionButIsEarlierThanSurveyPeriodEnd(): bool
     {
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
         return
             $this->isInPossessionOfVehicle === self::IN_POSSESSION_YES &&
             $now < $this->getSurvey()->getSurveyPeriodEnd();

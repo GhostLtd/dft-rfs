@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 class InitialDetailsDatabaseTestCase implements DatabaseTestCase
 {
-    public function __construct(protected ?string $contactName, protected ?string $contactEmail, protected ?string $isInPossessionOfVehicle, protected ?string $hireeName, protected ?string $hireeEmail, protected ?Address $hireeAddress, protected ?\DateTime $unableToCompleteDate, protected ?string $newOwnerName, protected ?string $newOwnerEmail, protected ?Address $newOwnerAddress)
+    public function __construct(protected ?string $contactName, protected ?string $contactEmail, protected ?string $isInPossessionOfVehicle, protected ?string $hireeName, protected ?string $hireeEmail, protected ?Address $hireeAddress, protected ?\DateTimeImmutable $unableToCompleteDate, protected ?string $newOwnerName, protected ?string $newOwnerEmail, protected ?Address $newOwnerAddress)
     {
     }
 

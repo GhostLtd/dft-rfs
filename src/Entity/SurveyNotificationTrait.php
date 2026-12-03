@@ -21,8 +21,8 @@ trait SurveyNotificationTrait
     #[ORM\Column(type: Types::STRING, length: 8, enumType: NotificationChannel::class)]
     private NotificationChannel $channel;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private \DateTime $sentAt;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private \DateTimeImmutable $sentAt;
 
     public function getType(): NotificationType
     {
@@ -46,12 +46,12 @@ trait SurveyNotificationTrait
         return $this;
     }
 
-    public function getSentAt(): \DateTime
+    public function getSentAt(): \DateTimeImmutable
     {
         return $this->sentAt;
     }
 
-    public function setSentAt(\DateTime $sentAt): static
+    public function setSentAt(\DateTimeImmutable $sentAt): static
     {
         $this->sentAt = $sentAt;
         return $this;

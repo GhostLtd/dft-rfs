@@ -45,7 +45,7 @@ class SampleImporter extends AbstractBulkSurveyImporter
             return (new PreEnquiry())
                 ->setCompanyName($surveyData[self::COL_FIRM_NAME])
                 ->setReferenceNumber($surveyData[self::COL_FIRM_REF])
-                ->setDispatchDate(new \DateTime($surveyData[self::COL_DISPATCH_DATE]))
+                ->setDispatchDate(new \DateTimeImmutable($surveyData[self::COL_DISPATCH_DATE]))
                 ->setInvitationAddress($this->createAddress($surveyData))
                 ;
         } catch (\Throwable) {

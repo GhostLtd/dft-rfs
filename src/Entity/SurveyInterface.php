@@ -3,16 +3,16 @@
 namespace App\Entity;
 
 use App\Entity\Embeddable\LongAddress;
-use DateTime;
+use DateTimeImmutable;
 
 // This should be kept in sync with SurveyTrait
 interface SurveyInterface extends SurveyNotificationsInterface
 {
     public function getId(): ?string;
-    public function getResponseStartDate(): ?DateTime;
-    public function setResponseStartDate(?DateTime $responseStartDate): self;
-    public function getSubmissionDate(): ?DateTime;
-    public function setSubmissionDate(?DateTime $submissionDate): self;
+    public function getResponseStartDate(): ?DateTimeImmutable;
+    public function setResponseStartDate(?DateTimeImmutable $responseStartDate): self;
+    public function getSubmissionDate(): ?DateTimeImmutable;
+    public function setSubmissionDate(?DateTimeImmutable $submissionDate): self;
     public function getState(): ?string;
     public function setState(?string $state): self;
     public function getInvitationEmails(): ?string;

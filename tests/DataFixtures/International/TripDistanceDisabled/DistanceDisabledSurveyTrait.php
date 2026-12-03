@@ -9,9 +9,10 @@ trait DistanceDisabledSurveyTrait
 {
     protected function updateSurveyDates(ObjectManager $manager, Survey $survey): void
     {
-        $date = new \DateTime(Survey::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . ' midnight');
-        $survey->setSurveyPeriodStart(clone ($date->modify('first day of next month')));
-        $survey->setSurveyPeriodEnd(clone ($date->modify('+10 days')));
+        $start = (new \DateTimeImmutable(Survey::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . ' midnight'))
+            ->modify('first day of next month');
+        $survey->setSurveyPeriodStart($start);
+        $survey->setSurveyPeriodEnd($start->modify('+10 days'));
 
         $manager->flush();
     }

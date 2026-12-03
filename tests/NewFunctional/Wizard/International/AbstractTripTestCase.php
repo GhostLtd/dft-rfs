@@ -34,8 +34,8 @@ abstract class AbstractTripTestCase extends AbstractSurveyTestCase
     protected function getInitialData(): array
     {
         return [
-            'outboundDate' => new \DateTime('2021-05-01'),
-            'returnDate' => new \DateTime('2021-05-03'),
+            'outboundDate' => new \DateTimeImmutable('2021-05-01'),
+            'returnDate' => new \DateTimeImmutable('2021-05-03'),
             'isChangedBodyType' => false,
             'isSwappedTrailer' => false,
             'outboundUkPort' => 'Portfoot',

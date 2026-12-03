@@ -86,8 +86,8 @@ abstract class AbstractReportsController extends AbstractController
     protected function getDateRangeForYear(int $year): array
     {
         return [
-            \DateTime::createFromFormat("Y-m-d H:i:s", "{$year}-01-01 00:00:00"),
-            \DateTime::createFromFormat("Y-m-d H:i:s", ($year + 1) . "-01-01 00:00:00"),
+            \DateTimeImmutable::createFromFormat("Y-m-d H:i:s", "{$year}-01-01 00:00:00"),
+            \DateTimeImmutable::createFromFormat("Y-m-d H:i:s", ($year + 1) . "-01-01 00:00:00"),
         ];
     }
 
@@ -95,7 +95,7 @@ abstract class AbstractReportsController extends AbstractController
     {
         [$quarter, $year] = $this->quarterHelperProvider
             ->getQuarterHelperByReportClass($type)
-            ->getQuarterAndYear(new \DateTime());
+            ->getQuarterAndYear(new \DateTimeImmutable());
 
         return $this->getRedirect(['type' => $type, 'year' => $year, 'quarter' => $quarter]);
     }

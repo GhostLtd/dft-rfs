@@ -25,10 +25,10 @@ class IrhsDataDeleteTest extends AbstractSurveyDeleteTestCase
         ];
     }
 
-    protected function createSurveyFixture(\DateTime $date): Survey
+    protected function createSurveyFixture(\DateTimeImmutable $date): Survey
     {
         $user = $this->fixtureReferenceRepository->getReference('user:frontend', PasscodeUser::class);
-        $surveyPeriodStart = (clone $date)->modify('-7 days');
+        $surveyPeriodStart = $date->modify('-7 days');
 
         $address = (new LongAddress())
             ->setLine1('Whatever');

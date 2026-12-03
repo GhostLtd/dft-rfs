@@ -17,8 +17,8 @@ class DriverAvailabilityDataExporter
 
     public function generateExportDataForYearAndMonth(int $year, int $month, bool $outputToStdout = false): ?string
     {
-        $minDate = \DateTime::createFromFormat('Y-m-d H:i:s', "$year-$month-01 00:00:00");
-        $maxDate = (clone $minDate)->modify('+1 month');
+        $minDate = \DateTimeImmutable::createFromFormat('Y-m-d H:i:s', "$year-$month-01 00:00:00");
+        $maxDate = $minDate->modify('+1 month');
 
         $responses = $this->getSurveysForExport($minDate, $maxDate);
         return $this->exportResponses($responses, $outputToStdout);
@@ -71,7 +71,7 @@ class DriverAvailabilityDataExporter
         }
     }
 
-    protected function getSurveysForExport(?\DateTime $minDate = null, ?\DateTime $maxDate = null): array
+    protected function getSurveysForExport(?\DateTimeImmutable $minDate = null, ?\DateTimeImmutable $maxDate = null): array
     {
         $qb = $this->entityManager
             ->createQueryBuilder()
@@ -159,7 +159,7 @@ class DriverAvailabilityDataExporter
                         $expandedRow['yearNumber'] = $year;
                         $expandedRow['weekNumber'] = $week;
                         continue;
-                    } else if ($value instanceof \DateTime) {
+                    } else if ($value instanceof \DateTimeInterface) {
                         $value = $value->format('Y-m-d H:i:s');
                     }
 

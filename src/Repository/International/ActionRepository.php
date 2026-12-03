@@ -4,7 +4,7 @@ namespace App\Repository\International;
 
 use App\Entity\International\Action;
 use App\Entity\International\SurveyResponse;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -103,7 +103,7 @@ class ActionRepository extends ServiceEntityRepository
     /**
      * @return array<Action>
      */
-    public function getActionsForExport(DateTime $weekStart, DateTime $weekEnd): array
+    public function getActionsForExport(DateTimeImmutable $weekStart, DateTimeImmutable $weekEnd): array
     {
         return $this->createQueryBuilder('a')
             ->select('a,t,v,r,s')

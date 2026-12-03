@@ -32,14 +32,14 @@ class SurveyFeedbackExportController extends AbstractController
         $response = new StreamedResponse(function() {
             $this->surveyFeedbackExportHelper->exportAll();
         });
-        $this->addDownloadResponseHeaders($response, new \DateTime(), 'all');
+        $this->addDownloadResponseHeaders($response, new \DateTimeImmutable(), 'all');
         return $response;
     }
 
     #[Route(path: '/new', name: 'new')]
     public function new(): Response
     {
-        $exportDate = new \DateTime();
+        $exportDate = new \DateTimeImmutable();
         $response = new StreamedResponse(function() use ($exportDate) {
             $this->surveyFeedbackExportHelper->exportNew($exportDate);
         });
@@ -50,7 +50,7 @@ class SurveyFeedbackExportController extends AbstractController
     #[Route(path: '/existing/{date}', name: 'existing')]
     public function existing($date): Response
     {
-        $exportDate = new \DateTime($date);
+        $exportDate = new \DateTimeImmutable($date);
         $response = new StreamedResponse(function() use ($exportDate) {
             $this->surveyFeedbackExportHelper->exportExisting($exportDate);
         });
@@ -58,7 +58,7 @@ class SurveyFeedbackExportController extends AbstractController
         return $response;
     }
 
-    protected function addDownloadResponseHeaders(Response $response, \DateTime $date, $filenamePostfix = false): void
+    protected function addDownloadResponseHeaders(Response $response, \DateTimeImmutable $date, $filenamePostfix = false): void
     {
         $filename = "rfs-feedback-export"
             . ($filenamePostfix ? "-{$filenamePostfix}" : "")

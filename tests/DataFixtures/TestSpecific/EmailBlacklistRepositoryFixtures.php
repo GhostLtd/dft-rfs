@@ -15,7 +15,7 @@ class EmailBlacklistRepositoryFixtures extends Fixture
             $entry = (new EmailBlacklist())
                 ->setEmail($email)
                 ->setReason($reason)
-                ->setCreatedAt(new \DateTime());
+                ->setCreatedAt(new \DateTimeImmutable());
 
             $this->addReference('email-blacklist:' . strtolower($email), $entry);
             $manager->persist($entry);

@@ -62,7 +62,7 @@ class ViewsTest extends KernelTestCase
         $this->loadCoverageFixtures();
 
         $row = $this->fetchOnlyRow('SELECT * FROM view_export_domestic_driver_availability');
-        [$expectedWeek, $expectedYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear(new \DateTime('2021-05-01'));
+        [$expectedWeek, $expectedYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear(new \DateTimeImmutable('2021-05-01'));
 
         $this->assertSame('AB01ABC', $row['RegistrationMark'], 'Registration marks are stored without spaces');
         $this->assertSame('approved', $row['State']);
@@ -83,7 +83,7 @@ class ViewsTest extends KernelTestCase
 
         $this->assertNotEmpty($days);
         foreach ($days as $number => $dayOfWeek) {
-            $this->assertSame((new \DateTime('2021-05-01'))->modify('+' . ($number - 1) . ' days')->format('D'), $dayOfWeek);
+            $this->assertSame((new \DateTimeImmutable('2021-05-01'))->modify('+' . ($number - 1) . ' days')->format('D'), $dayOfWeek);
         }
     }
 

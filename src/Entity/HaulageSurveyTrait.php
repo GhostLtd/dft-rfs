@@ -3,7 +3,7 @@
 namespace App\Entity;
 
 use App\Form\Validator as AppAssert;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -23,36 +23,36 @@ trait HaulageSurveyTrait {
     #[AppAssert\GreaterThanOrEqualDate("midnight -14 weeks", groups: ['add_survey'])]
     #[AppAssert\GreaterThanOrEqualDate("midnight", groups: ['import_survey_non_historical'])]
     #[AppAssert\LessThanOrEqualDate("midnight +4 weeks", groups: ['import_survey_non_historical'])]
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTime $surveyPeriodStart = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $surveyPeriodStart = null;
 
     #[Assert\Expression('this.getSurveyPeriodEnd() >= this.getSurveyPeriodStart()', groups: ['add_international_survey'], message: 'common.survey.period-end.after-start')]
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTime $surveyPeriodEnd = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $surveyPeriodEnd = null;
 
-    public function getSurveyPeriodStart(): ?DateTime
+    public function getSurveyPeriodStart(): ?DateTimeImmutable
     {
         return $this->surveyPeriodStart;
     }
 
-    public function setSurveyPeriodStart(?DateTime $surveyPeriodStart): self
+    public function setSurveyPeriodStart(?DateTimeImmutable $surveyPeriodStart): self
     {
         $this->surveyPeriodStart = $surveyPeriodStart;
         return $this;
     }
 
-    public function getSurveyPeriodStartModifiedBy(string $modifier): ?DateTime
+    public function getSurveyPeriodStartModifiedBy(string $modifier): ?DateTimeImmutable
     {
         if (is_null($this->surveyPeriodStart)) return null;
-        return (clone $this->surveyPeriodStart)->modify($modifier);
+        return $this->surveyPeriodStart->modify($modifier);
     }
 
-    public function getSurveyPeriodEnd(): ?DateTime
+    public function getSurveyPeriodEnd(): ?DateTimeImmutable
     {
         return $this->surveyPeriodEnd;
     }
 
-    public function setSurveyPeriodEnd(?DateTime $surveyPeriodEnd): self
+    public function setSurveyPeriodEnd(?DateTimeImmutable $surveyPeriodEnd): self
     {
         $this->surveyPeriodEnd = $surveyPeriodEnd;
         return $this;

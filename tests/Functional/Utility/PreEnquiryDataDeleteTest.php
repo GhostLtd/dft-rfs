@@ -23,7 +23,7 @@ class PreEnquiryDataDeleteTest extends AbstractSurveyDeleteTestCase
         ];
     }
 
-    protected function createSurveyFixture(\DateTime $date): PreEnquiry
+    protected function createSurveyFixture(\DateTimeImmutable $date): PreEnquiry
     {
         $user = $this->fixtureReferenceRepository->getReference('user:frontend', PasscodeUser::class);
 

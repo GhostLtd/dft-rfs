@@ -41,7 +41,7 @@ class PostcodeChangeoverHelper
 
         // Feature enabled + changeover date → compare survey's surveyPeriodStart
         try {
-            $changeover = new \DateTime($this->changeoverDate);
+            $changeover = new \DateTimeImmutable($this->changeoverDate);
         } catch (\Exception $e) {
             $this->logger->error("Invalid APP_POSTCODE_CHANGEOVER_DATE: '{$this->changeoverDate}' — postcode feature disabled");
             return false;

@@ -2,7 +2,7 @@
 
 namespace App\Form\Validator;
 
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use IntlDateFormatter;
@@ -18,7 +18,7 @@ abstract class AbstractDateComparisonValidator extends AbstractComparisonValidat
             if (class_exists('IntlDateFormatter')) {
                 $formatter = new IntlDateFormatter(Locale::getDefault(), IntlDateFormatter::MEDIUM, IntlDateFormatter::NONE, 'UTC');
 
-                return $formatter->format(new DateTime(
+                return $formatter->format(new DateTimeImmutable(
                     $value->format('Y-m-d H:i:s.u'),
                     new DateTimeZone('UTC')
                 ));

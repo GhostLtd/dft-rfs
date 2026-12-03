@@ -15,7 +15,7 @@ class PreEnquiryReportsHelper extends AbstractReportsHelper
         parent::__construct($repository, $stateReportHelper);
     }
 
-    public function getStateReportStats(\DateTime $minStart=null, \DateTime $maxStart=null, array $excludeFromTotals = []): array
+    public function getStateReportStats(\DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null, array $excludeFromTotals = []): array
     {
         return $this->getStateReportStatsData('s.dispatchDate', new YearAndMonth(), $minStart, $maxStart, $excludeFromTotals);
     }

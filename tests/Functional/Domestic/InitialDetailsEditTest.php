@@ -29,7 +29,7 @@ class InitialDetailsEditTest extends AbstractWizardTestCase
             "year" => "2021",
         ];
 
-        $unableToCompleteDateTime = new \DateTime("2021-01-17");
+        $unableToCompleteDateTime = new \DateTimeImmutable("2021-01-17");
 
         $name = "Percy";
         $phone = "01818118181";

@@ -5,7 +5,7 @@ namespace App\Repository\International;
 use App\Entity\International\SurveyResponse;
 use App\Entity\International\Trip;
 use App\Entity\SurveyStateInterface;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -70,7 +70,7 @@ class TripRepository extends ServiceEntityRepository
     /**
      * @return array<Trip>
      */
-    public function getTripsForExport(DateTime $minDate, DateTime $maxDate): array
+    public function getTripsForExport(DateTimeImmutable $minDate, DateTimeImmutable $maxDate): array
     {
         return $this->createQueryBuilder('t')
             ->select('t,v,r,s,a,p')

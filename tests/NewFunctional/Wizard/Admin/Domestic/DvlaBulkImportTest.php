@@ -93,7 +93,7 @@ class DvlaBulkImportTest extends AbstractAdminUploadTestCase
     public static function dataReviewPage(): array
     {
         // TODO: This could do with more tests...
-        $nextWeek = (new \DateTime('next week'));
+        $nextWeek = (new \DateTimeImmutable('next week'));
         $filename = "csrgt_output_surveyweek_{$nextWeek->format('W')}_{$nextWeek->format('Ymd')}143500.txt";
 
         return [
@@ -128,7 +128,7 @@ class DvlaBulkImportTest extends AbstractAdminUploadTestCase
 
     public function testDoubleImport(): void
     {
-        $nextWeek = (new \DateTime('next week'));
+        $nextWeek = (new \DateTimeImmutable('next week'));
         $fileData = "AU11AXYGHOST LTD 1                                       THE OLD CHURCH SCHOOL         FROME                                                                                     SOMERSET                      BA113HQ112C1 482011000199912062009\n";
         $filename = "csrgt_output_surveyweek_{$nextWeek->format('W')}_{$nextWeek->format('Ymd')}143500.txt";
 

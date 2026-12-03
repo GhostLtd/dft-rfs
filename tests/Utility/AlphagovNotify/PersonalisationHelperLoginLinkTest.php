@@ -17,8 +17,8 @@ class PersonalisationHelperLoginLinkTest extends KernelTestCase
         return (new DomesticSurvey())
             ->setPasscodeUser((new PasscodeUser())->setUsername($code1))
             ->setRegistrationMark('AB12CDE')
-            ->setSurveyPeriodStart(new \DateTime('2026-09-07'))
-            ->setSurveyPeriodEnd(new \DateTime('2026-09-13'));
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2026-09-07'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2026-09-13'));
     }
 
     /** The reminders run from the CLI (rehearsal), from HTTP cron routes (exempt from forced SSL) and from the admin site. */

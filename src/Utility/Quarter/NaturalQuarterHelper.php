@@ -12,7 +12,7 @@ class NaturalQuarterHelper extends AbstractQuarterHelper
 
         try {
             foreach ($this->getQuarterBoundaries($year) as $quarter => $boundary) {
-                if ($dateTime < new \DateTime($boundary)) {
+                if ($dateTime < new \DateTimeImmutable($boundary)) {
                     return [$quarter, $year];
                 }
             }
@@ -29,8 +29,8 @@ class NaturalQuarterHelper extends AbstractQuarterHelper
             $upperBounds = $quarterBoundaries[$quarter] ?? null;
             if ($upperBounds) {
                 return [
-                    (new \DateTime($upperBounds))->modify('-3 months'),
-                    (new \DateTime($upperBounds)),
+                    (new \DateTimeImmutable($upperBounds))->modify('-3 months'),
+                    (new \DateTimeImmutable($upperBounds)),
                 ];
             }
         } catch(\Exception) {}

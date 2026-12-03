@@ -13,8 +13,8 @@ class MaintenanceWarningFixtures extends Fixture implements FixtureInterface
     public function load(ObjectManager $manager): void
     {
         // Start within the +1 week warning window so getNotificationBanner() returns it.
-        $start = (new \DateTime())->modify('+1 day');
-        $end = (clone $start)->modify('+2 hours');
+        $start = (new \DateTimeImmutable())->modify('+1 day');
+        $end = $start->modify('+2 hours');
 
         $maintenanceWarning = (new MaintenanceWarning())
             ->setStart($start)

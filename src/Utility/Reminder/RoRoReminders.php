@@ -110,9 +110,9 @@ class RoRoReminders implements AutomatedRemindersInterface
      */
     private function queryLastMonthSurveys(\DateTimeImmutable $now): QueryBuilder
     {
-        $london = \DateTime::createFromImmutable($now->setTimezone(new \DateTimeZone('Europe/London')));
-        $lastMonth = (clone $london)->modify('first day of last month midnight');
-        $thisMonth = (clone $london)->modify('first day of this month midnight');
+        $london = $now->setTimezone(new \DateTimeZone('Europe/London'));
+        $lastMonth = $london->modify('first day of last month midnight');
+        $thisMonth = $london->modify('first day of this month midnight');
 
         return $this->entityManager->createQueryBuilder()
             ->select('survey, operator, user, route, ukPort, foreignPort')
@@ -171,7 +171,7 @@ class RoRoReminders implements AutomatedRemindersInterface
     private function queueDigest(array $surveys, NotificationType $type, \DateTimeImmutable $now): void
     {
         foreach ($surveys as $survey) {
-            $this->recorder->record($survey, $type, NotificationChannel::EMAIL, \DateTime::createFromImmutable($now));
+            $this->recorder->record($survey, $type, NotificationChannel::EMAIL, $now);
         }
 
         $emails = $this->buildDigest($surveys, $type);
@@ -220,7 +220,7 @@ class RoRoReminders implements AutomatedRemindersInterface
         $routeNames = array_values($routeNamesByRouteId);
         sort($routeNames);
         $routeNamesForEmail = join("\n", array_map(fn($name) => "* {$name}", $routeNames));
-        $formattedMonth = (new \DateTime("{$mostRecentSurveyYear}-{$mostRecentSurveyMonth}-1 00:00:00"))->format('F');
+        $formattedMonth = (new \DateTimeImmutable("{$mostRecentSurveyYear}-{$mostRecentSurveyMonth}-1 00:00:00"))->format('F');
 
         $emails = [];
         foreach ($operator->getUsers() as $user) {

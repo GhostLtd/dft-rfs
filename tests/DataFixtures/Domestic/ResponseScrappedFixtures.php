@@ -13,7 +13,7 @@ class ResponseScrappedFixtures extends AbstractResponseFixtures
     {
         $response = (new SurveyResponse())
             ->setIsInPossessionOfVehicle(SurveyResponse::IN_POSSESSION_SCRAPPED_OR_STOLEN)
-            ->setUnableToCompleteDate(new \DateTime('now - 2 days'));
+            ->setUnableToCompleteDate(new \DateTimeImmutable('now - 2 days'));
 
         $this->loadSurveyAndVehicle($manager, $response, SurveyStateInterface::STATE_CLOSED);
     }

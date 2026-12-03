@@ -12,7 +12,7 @@ use App\Serializer\Normalizer\International\TripActionsExportNormalizer;
 use App\Serializer\Normalizer\International\TripNormalizer;
 use App\Utility\Quarter\NaturalQuarterHelper;
 use App\Utility\Export\AbstractDataExporter;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -57,7 +57,7 @@ class DataExporter extends AbstractDataExporter
     {
         [$startDate, $endDate] = $this->naturalQuarterHelper->getDateRangeForYearAndQuarter($year, $quarter);
 
-        $now = new DateTime();
+        $now = new DateTimeImmutable();
 
         try {
             $sqlFilename = tempnam(sys_get_temp_dir(), 'rfs-vehicle-irhs-');

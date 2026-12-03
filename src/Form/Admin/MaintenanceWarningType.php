@@ -4,6 +4,7 @@ namespace App\Form\Admin;
 
 use Ghost\GovUkFrontendBundle\Form\Type as Gds;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\DataTransformer\DateTimeImmutableToDateTimeTransformer;
 use Symfony\Component\Form\FormBuilderInterface;
 
 class MaintenanceWarningType extends AbstractType
@@ -35,5 +36,10 @@ class MaintenanceWarningType extends AbstractType
                 'attr' => ['class' => 'govuk-button--secondary'],
             ])
             ;
+
+        // The entity holds immutable dates, but these GDS widgets only produce/consume \DateTime
+        foreach (['start', 'end'] as $field) {
+            $builder->get($field)->addModelTransformer(new DateTimeImmutableToDateTimeTransformer());
+        }
     }
 }

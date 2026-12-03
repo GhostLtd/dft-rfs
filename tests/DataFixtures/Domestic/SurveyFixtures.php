@@ -19,8 +19,8 @@ class SurveyFixtures extends Fixture implements DependentFixtureInterface
         $user = $this->getReference('user:frontend', PasscodeUser::class);
 
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2021-05-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2021-05-10'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2021-05-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-05-10'))
             ->setIsNorthernIreland(true)
             ->setRegistrationMark('AB01 ABC')
             ->setPasscodeUser($user)

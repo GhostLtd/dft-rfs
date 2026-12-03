@@ -24,8 +24,8 @@ class SurveyFixtures extends Fixture implements DependentFixtureInterface
             ->setBusinessName('Sprockets Ltd');
 
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2021-05-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2021-05-10'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2021-05-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-05-10'))
             ->setPasscodeUser($user)
             ->setState(SurveyStateInterface::STATE_NEW)
             ->setCompany($company)

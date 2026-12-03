@@ -166,6 +166,7 @@ class TripType extends AbstractType
 
         $builder
             ->add("{$direction}Date", Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => "Date",
                 'label_attr' => ['class' => 'govuk-label--s'],
             ])

@@ -78,7 +78,7 @@ class PreEnquiryRepository extends ServiceEntityRepository implements SurveyDele
             ->setParameters(new ArrayCollection([
                 new Parameter('states', SurveyStateInterface::ACTIVE_STATES),
                 new Parameter('invite', NotificationType::INVITE->value),
-                new Parameter('fourteenDaysAgo', (new \DateTime())->modify('-14 days')),
+                new Parameter('fourteenDaysAgo', (new \DateTimeImmutable())->modify('-14 days')),
             ]))
             ->getQuery()
             ->getSingleScalarResult();
@@ -106,7 +106,7 @@ class PreEnquiryRepository extends ServiceEntityRepository implements SurveyDele
         return array_map(fn(array $a) => $a['id'], $results);
     }
 
-    public function getSurveysForDeletion(\DateTime $before): array
+    public function getSurveysForDeletion(\DateTimeImmutable $before): array
     {
         return $this->createQueryBuilder('pre')
             ->select('pre, response')

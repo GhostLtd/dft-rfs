@@ -25,7 +25,7 @@ class RoRoDataDeleteTest extends AbstractSurveyDeleteTestCase
         ];
     }
 
-    protected function createSurveyFixture(\DateTime $date): Survey
+    protected function createSurveyFixture(\DateTimeImmutable $date): Survey
     {
         $operator = $this->fixtureReferenceRepository->getReference('roro:operator:1', Operator::class);
         $route = $this->fixtureReferenceRepository->getReference('roro:route:1', Route::class);

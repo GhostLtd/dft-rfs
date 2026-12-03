@@ -26,7 +26,7 @@ class YearAndMonth implements DateSeriesGeneratorInterface
      * @return \Generator<array>
      */
     #[\Override]
-    public function dateRangeGenerator(?\DateTime $minStart, ?\DateTime $maxStart): \Generator
+    public function dateRangeGenerator(?\DateTimeImmutable $minStart, ?\DateTimeImmutable $maxStart): \Generator
     {
         [$firstYear, $firstMonth] = $this->dateToParts($minStart);
         [$lastYear, $lastMonth] = $this->dateToParts($maxStart);

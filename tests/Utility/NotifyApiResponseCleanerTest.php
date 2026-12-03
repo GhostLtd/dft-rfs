@@ -16,8 +16,8 @@ class NotifyApiResponseCleanerTest extends TestCase
     public function testLetterContentStrippedAcrossNotifications(): void
     {
         $survey = new Survey();
-        $letterRow = (new SurveyNotification())->setType(NotificationType::INVITE)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTime());
-        $emailRow = (new SurveyNotification())->setType(NotificationType::INVITE)->setChannel(NotificationChannel::EMAIL)->setSentAt(new \DateTime());
+        $letterRow = (new SurveyNotification())->setType(NotificationType::INVITE)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTimeImmutable());
+        $emailRow = (new SurveyNotification())->setType(NotificationType::INVITE)->setChannel(NotificationChannel::EMAIL)->setSentAt(new \DateTimeImmutable());
         $survey->addNotification($letterRow)->addNotification($emailRow);
 
         $letterRow->addNotifyApiResponse((new NotifyApiResponse())->setMessageClass(Letter::class)->setData(['id' => 1, 'content' => ['body' => 'Dear...']]));

@@ -27,7 +27,7 @@ class DomesticInProgressReminders implements AutomatedRemindersInterface
     private const string TOLERANCE = 'PT12H';
     private const string RECENT_CONTACT = 'P7D';
 
-    private readonly ?\DateTime $remindersFrom;
+    private readonly ?\DateTimeImmutable $remindersFrom;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -39,7 +39,7 @@ class DomesticInProgressReminders implements AutomatedRemindersInterface
         private readonly LoggerInterface $logger,
         private readonly ?string $remindersFromSetting = null,
     ) {
-        $from = \DateTime::createFromFormat('!Y-m-d', $remindersFromSetting ?? '');
+        $from = \DateTimeImmutable::createFromFormat('!Y-m-d', $remindersFromSetting ?? '');
         $this->remindersFrom = ($from !== false && $from->format('Y-m-d') === $remindersFromSetting) ? $from : null;
     }
 
@@ -149,9 +149,9 @@ class DomesticInProgressReminders implements AutomatedRemindersInterface
         }
 
         $qb = $this->queryInProgressSurveys()
-            ->andWhere('s.surveyPeriodEnd <= :periodEndCutoff')->setParameter('periodEndCutoff', \DateTime::createFromImmutable($this->cutoff($now, 'P7D')))
+            ->andWhere('s.surveyPeriodEnd <= :periodEndCutoff')->setParameter('periodEndCutoff', $this->cutoff($now, 'P7D'))
             // Typed as a date: on SQLite, a datetime string would make a period ending on the day itself compare as earlier.
-            ->andWhere('s.surveyPeriodEnd >= :remindersFrom')->setParameter('remindersFrom', $this->remindersFrom, Types::DATE_MUTABLE);
+            ->andWhere('s.surveyPeriodEnd >= :remindersFrom')->setParameter('remindersFrom', $this->remindersFrom, Types::DATE_IMMUTABLE);
         $this->rows->withoutNotification($qb, 's', SurveyNotification::class, NotificationType::IN_PROGRESS_REMINDER_1);
 
         return $qb->getQuery()->getResult();
@@ -180,7 +180,7 @@ class DomesticInProgressReminders implements AutomatedRemindersInterface
             ->where('s.state = :inProgress')->setParameter('inProgress', SurveyStateInterface::STATE_IN_PROGRESS);
     }
 
-    private function contactedRecently(?\DateTime $latest, \DateTimeImmutable $now): bool
+    private function contactedRecently(?\DateTimeImmutable $latest, \DateTimeImmutable $now): bool
     {
         return $latest !== null && $latest > $now->sub(new \DateInterval(self::RECENT_CONTACT));
     }

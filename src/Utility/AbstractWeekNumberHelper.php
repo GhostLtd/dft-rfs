@@ -2,7 +2,7 @@
 
 namespace App\Utility;
 
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 
 /**
@@ -16,15 +16,15 @@ abstract class AbstractWeekNumberHelper
         throw new \RuntimeException('getFirstDayOfWeek must be implemented');
     }
 
-    public static function getFirstDayOfYear(int $year): DateTime
+    public static function getFirstDayOfYear(int $year): DateTimeImmutable
     {
-        $dateTime = new DateTime("{$year}/1/1");
+        $dateTime = new DateTimeImmutable("{$year}/1/1");
         return $dateTime->format('D') === static::getFirstDayOfWeek(true) ?
             $dateTime :
             $dateTime->modify('last '.static::getFirstDayOfWeek(false));
     }
 
-    public static function getFirstDayOfYearForDate(DateTimeInterface $dateTime): DateTime
+    public static function getFirstDayOfYearForDate(DateTimeInterface $dateTime): DateTimeImmutable
     {
         $thisYear = intval($dateTime->format('Y'));
         $nextYear = $thisYear + 1;
@@ -36,10 +36,10 @@ abstract class AbstractWeekNumberHelper
     }
 
     /**
-     * Returns a DateTime representing the start of the given year/yearlyWeekNumber (1-53)
+     * Returns a DateTimeImmutable representing the start of the given year/yearlyWeekNumber (1-53)
      * Returns null if the yearlyWeekNumber is out of range for a given year
      */
-    public static function getDateForYearAndWeek(int $year, int $yearlyWeekNumber): ?DateTime
+    public static function getDateForYearAndWeek(int $year, int $yearlyWeekNumber): ?DateTimeImmutable
     {
         $firstDayOfThisYear = self::getFirstDayOfYear($year);
         $firstDayOfNextYear = self::getFirstDayOfYear($year + 1);
@@ -49,7 +49,7 @@ abstract class AbstractWeekNumberHelper
         }
 
         $dayNumber = ($yearlyWeekNumber - 1) * 7;
-        $dateTime = (clone $firstDayOfThisYear)->modify("+{$dayNumber} days");
+        $dateTime = $firstDayOfThisYear->modify("+{$dayNumber} days");
 
         if ($dateTime >= $firstDayOfNextYear) {
             return null;
@@ -72,7 +72,7 @@ abstract class AbstractWeekNumberHelper
         return [$weekNumber, $year];
     }
 
-    public static function getLastDayOfYear(int $year): DateTime
+    public static function getLastDayOfYear(int $year): DateTimeImmutable
     {
         return self::getFirstDayOfYear($year + 1)->modify('-1 day');
     }

@@ -28,8 +28,8 @@ class DeleteHelperTest extends KernelTestCase
             ->setState('in-progress')
             ->setRegistrationMark('AB12CDE')
             ->setIsNorthernIreland(false)
-            ->setSurveyPeriodStart(new \DateTime('2026-08-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2026-08-07'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2026-08-07'))
             ->setPasscodeUser($passcodeUser)
             ->setResponse((new SurveyResponse())->setContactEmail('driver@example.invalid'));
         $this->entityManager->persist($survey);

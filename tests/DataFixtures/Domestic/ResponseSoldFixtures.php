@@ -16,7 +16,7 @@ class ResponseSoldFixtures extends AbstractResponseFixtures
             ->setNewOwnerEmail('test@example.com')
             ->setNewOwnerName('Tester')
             ->setNewOwnerTelephone('12345')
-            ->setUnableToCompleteDate(new \DateTime('now - 2 days'));
+            ->setUnableToCompleteDate(new \DateTimeImmutable('now - 2 days'));
 
         $this->loadSurveyAndVehicle($manager, $response, SurveyStateInterface::STATE_CLOSED);
     }

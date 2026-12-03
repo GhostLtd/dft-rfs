@@ -39,7 +39,7 @@ EOQ;
             }
         } catch (Exception) {}
 
-        $year = intval((new \DateTime())->format('Y'));
+        $year = intval((new \DateTimeImmutable())->format('Y'));
         return [$year, $year];
     }
 }

@@ -24,11 +24,11 @@ class SurveyHiredFixtures extends Fixture implements DependentFixtureInterface
             ->setHireeEmail('test@example.com')
             ->setHireeEmail('Tester')
             ->setHireeTelephone('12345')
-            ->setUnableToCompleteDate(new \DateTime('2021-04-02'));
+            ->setUnableToCompleteDate(new \DateTimeImmutable('2021-04-02'));
 
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2021-04-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2021-04-10'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2021-04-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-04-10'))
             ->setIsNorthernIreland(true)
             ->setRegistrationMark('AB01 ABC')
             ->setPasscodeUser($user)

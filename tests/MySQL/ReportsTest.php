@@ -58,9 +58,9 @@ class ReportsTest extends KernelTestCase
         $this->entityManager->flush();
 
         $helper = $this->container->get(DomesticReportsHelper::class);
-        [$min, $max] = [new \DateTime('2021-05-03'), new \DateTime('2021-05-17')];
-        $weekOne = new \DateTime('2021-05-03');
-        $weekTwo = new \DateTime('2021-05-10');
+        [$min, $max] = [new \DateTimeImmutable('2021-05-03'), new \DateTimeImmutable('2021-05-17')];
+        $weekOne = new \DateTimeImmutable('2021-05-03');
+        $weekTwo = new \DateTimeImmutable('2021-05-10');
         $series = new YearAndWeek();
 
         $states = $helper->getStateReportStats(null, $min, $max);
@@ -91,8 +91,8 @@ class ReportsTest extends KernelTestCase
         $this->entityManager->flush();
 
         $helper = $this->container->get(InternationalReportsHelper::class);
-        [$min, $max] = [new \DateTime('2021-04-26'), new \DateTime('2021-05-17')];
-        $surveyWeek = new \DateTime('2021-05-01');
+        [$min, $max] = [new \DateTimeImmutable('2021-04-26'), new \DateTimeImmutable('2021-05-17')];
+        $surveyWeek = new \DateTimeImmutable('2021-05-01');
         $series = new InternationalWeek();
 
         $this->assertBucket(['closed' => 1, 'in-progress' => 0], $helper->getStateReportStats($min, $max), $series, $surveyWeek);
@@ -102,18 +102,18 @@ class ReportsTest extends KernelTestCase
     public function testPreEnquiryReport(): void
     {
         $stats = $this->container->get(PreEnquiryReportsHelper::class)
-            ->getStateReportStats(new \DateTime('2021-05-01'), new \DateTime('2021-08-01'));
+            ->getStateReportStats(new \DateTimeImmutable('2021-05-01'), new \DateTimeImmutable('2021-08-01'));
 
-        $this->assertBucket([SurveyStateInterface::STATE_INVITATION_SENT => 1], $stats, new YearAndMonth(), new \DateTime('2021-06-01'));
-        $this->assertBucket([SurveyStateInterface::STATE_INVITATION_SENT => 0], $stats, new YearAndMonth(), new \DateTime('2021-07-01'));
+        $this->assertBucket([SurveyStateInterface::STATE_INVITATION_SENT => 1], $stats, new YearAndMonth(), new \DateTimeImmutable('2021-06-01'));
+        $this->assertBucket([SurveyStateInterface::STATE_INVITATION_SENT => 0], $stats, new YearAndMonth(), new \DateTimeImmutable('2021-07-01'));
     }
 
     public function testRoRoReport(): void
     {
         $stats = $this->container->get(RoRoReportsHelper::class)
-            ->getStateReportStats(new \DateTime('2020-07-01'), new \DateTime('2020-10-01'));
+            ->getStateReportStats(new \DateTimeImmutable('2020-07-01'), new \DateTimeImmutable('2020-10-01'));
 
-        $this->assertBucket([SurveyStateInterface::STATE_INVITATION_SENT => 2], $stats, new YearAndMonth(), new \DateTime('2020-08-01'));
+        $this->assertBucket([SurveyStateInterface::STATE_INVITATION_SENT => 2], $stats, new YearAndMonth(), new \DateTimeImmutable('2020-08-01'));
     }
 
     public function testDateRangeCoversEverySurveyType(): void
@@ -129,8 +129,8 @@ class ReportsTest extends KernelTestCase
     private function createDomesticSurvey(string $periodStart, string $state, ?string $possession = null, bool $qualityAssured = false, bool $northernIreland = false): void
     {
         $survey = (new DomesticSurvey())
-            ->setSurveyPeriodStart(new \DateTime($periodStart))
-            ->setSurveyPeriodEnd((new \DateTime($periodStart))->modify('+6 days'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable($periodStart))
+            ->setSurveyPeriodEnd((new \DateTimeImmutable($periodStart))->modify('+6 days'))
             ->setIsNorthernIreland($northernIreland)
             ->setRegistrationMark('RP01 ' . substr(md5($periodStart), 0, 3))
             ->setState($state)
@@ -146,7 +146,7 @@ class ReportsTest extends KernelTestCase
     }
 
     /** Descends the report structure by the date's parts (as the report does) and checks the given counts */
-    private function assertBucket(array $expected, array $stats, DateSeriesGeneratorInterface $series, \DateTime $date): void
+    private function assertBucket(array $expected, array $stats, DateSeriesGeneratorInterface $series, \DateTimeImmutable $date): void
     {
         $bucket = $stats;
         foreach ($series->dateToParts($date) as $part) {

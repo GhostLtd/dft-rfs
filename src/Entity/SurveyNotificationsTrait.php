@@ -58,7 +58,7 @@ trait SurveyNotificationsTrait
     /**
      * Returns the newest matching send date, or null when no notification matches.
      */
-    public function getLatestNotificationSentAt(NotificationType $type, ?NotificationChannel $channel = null): ?\DateTime
+    public function getLatestNotificationSentAt(NotificationType $type, ?NotificationChannel $channel = null): ?\DateTimeImmutable
     {
         $matching = $this->getNotificationsOfType($type, $channel);
         return $matching === [] ? null : $matching[0]->getSentAt();
@@ -67,7 +67,7 @@ trait SurveyNotificationsTrait
     /**
      * Returns the earliest send date for this type, or null when none exists.
      */
-    public function getFirstNotificationSentAt(NotificationType $type): ?\DateTime
+    public function getFirstNotificationSentAt(NotificationType $type): ?\DateTimeImmutable
     {
         $matching = $this->getNotificationsOfType($type);
         return $matching === [] ? null : end($matching)->getSentAt();

@@ -30,10 +30,10 @@ abstract class AbstractPersonalDataCleanupTestCase extends AbstractFunctionalTes
     {
         $this->loadFixtures([UserFixtures::class]);
 
-        $survey = $this->createSurveyFixture(new \DateTime($surveyPeriodEnd), $createAuditLogEntry);
+        $survey = $this->createSurveyFixture(new \DateTimeImmutable($surveyPeriodEnd), $createAuditLogEntry);
 
         $this->cleanupUtility
-            ->setCurrentDateForTesting(new \DateTime($currentDate))
+            ->setCurrentDateForTesting(new \DateTimeImmutable($currentDate))
             ->cleanupPersonalData();
 
         $this->assertEquals(
@@ -43,7 +43,7 @@ abstract class AbstractPersonalDataCleanupTestCase extends AbstractFunctionalTes
         );
     }
 
-    abstract protected function createSurveyFixture(\DateTime $surveyPeriodEnd, bool $createAuditLogEntry): SurveyInterface&PersonalDataCleanupInterface;
+    abstract protected function createSurveyFixture(\DateTimeImmutable $surveyPeriodEnd, bool $createAuditLogEntry): SurveyInterface&PersonalDataCleanupInterface;
 
     protected function createAuditLogEntry(SurveyInterface $survey): void
     {
@@ -52,7 +52,7 @@ abstract class AbstractPersonalDataCleanupTestCase extends AbstractFunctionalTes
             ->setUsername('-')
             ->setEntityId($survey->getId())
             ->setEntityClass(get_class($survey))
-            ->setTimestamp(new \DateTime())
+            ->setTimestamp(new \DateTimeImmutable())
             ->setData([]);
 
         $this->entityManager->persist($auditLog);

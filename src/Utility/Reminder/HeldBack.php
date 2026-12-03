@@ -12,7 +12,7 @@ final class HeldBack
     public function __construct(
         public readonly NotificationType $type,
         public readonly object $survey,
-        public readonly ?\DateTime $latestContact,
+        public readonly ?\DateTimeImmutable $latestContact,
         public readonly ?string $event,
     ) {}
 }

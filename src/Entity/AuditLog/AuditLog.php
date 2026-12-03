@@ -5,7 +5,7 @@ namespace App\Entity\AuditLog;
 use Doctrine\Common\Util\ClassUtils;
 use App\Entity\IdTrait;
 use App\Repository\AuditLog\AuditLogRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -26,8 +26,8 @@ class AuditLog
     #[ORM\Column(type: Types::STRING, length: 255)]
     private ?string $entityClass = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?DateTime $timestamp = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private ?DateTimeImmutable $timestamp = null;
 
     #[ORM\Column(type: Types::JSON)]
     private array $data = [];
@@ -54,12 +54,12 @@ class AuditLog
         return $this;
     }
 
-    public function getTimestamp(): ?DateTime
+    public function getTimestamp(): ?DateTimeImmutable
     {
         return $this->timestamp;
     }
 
-    public function setTimestamp(DateTime $timestamp): self
+    public function setTimestamp(DateTimeImmutable $timestamp): self
     {
         $this->timestamp = $timestamp;
         return $this;

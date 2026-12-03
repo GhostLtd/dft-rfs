@@ -18,17 +18,17 @@ class DomesticReportsHelper extends AbstractReportsHelper
         parent::__construct($repository, $stateReportHelper);
     }
 
-    public function getStateReportStats(bool $isNorthernIreland = null, \DateTime $minStart=null, \DateTime $maxStart=null, array $excludeFromTotals = []): array
+    public function getStateReportStats(bool $isNorthernIreland = null, \DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null, array $excludeFromTotals = []): array
     {
         return $this->getStateReportStatsData('s.surveyPeriodStart', new YearAndWeek(), $minStart, $maxStart, $excludeFromTotals, fn(QueryBuilder $qb) => $this->addNorthernIrelandBounds($qb, $isNorthernIreland));
     }
 
-    public function getQualityAssuranceReportStats(bool $isNorthernIreland = null, \DateTime $minStart=null, \DateTime $maxStart=null): array
+    public function getQualityAssuranceReportStats(bool $isNorthernIreland = null, \DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null): array
     {
         return $this->getQualityAssuranceReportStatsData('s.surveyPeriodStart', new YearAndWeek(), $minStart, $maxStart, fn(QueryBuilder $qb) => $this->addNorthernIrelandBounds($qb, $isNorthernIreland));
     }
 
-    public function getPossessionReportStats(bool $isNorthernIreland = null, \DateTime $minStart=null, \DateTime $maxStart=null): array
+    public function getPossessionReportStats(bool $isNorthernIreland = null, \DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null): array
     {
         $dateField = 's.surveyPeriodStart';
         $dateSeriesGenerator = new YearAndWeek();

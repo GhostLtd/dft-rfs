@@ -15,36 +15,36 @@ class MaintenanceWarning
 
     #[Assert\NotBlank(message: 'Provide a date/time')]
     #[Assert\GreaterThan('now', message: 'Provide a date/time in the future')]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?\DateTime $start = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private ?\DateTimeImmutable $start = null;
 
     #[Assert\NotBlank(message: 'Provide a time')]
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
-    private ?\DateTime $end = null;
+    #[ORM\Column(type: Types::TIME_IMMUTABLE)]
+    private ?\DateTimeImmutable $end = null;
 
-    public function getStart(): ?\DateTime
+    public function getStart(): ?\DateTimeImmutable
     {
         return $this->start;
     }
 
-    public function setStart(?\DateTime $start): self
+    public function setStart(?\DateTimeImmutable $start): self
     {
         $this->start = $start;
         return $this;
     }
 
-    public function getStartTime(): ?\DateTime
+    public function getStartTime(): ?\DateTimeImmutable
     {
         if (!$this->getStart()) return null;
-        return new \DateTime($this->getStart()->format('H:i:s'));
+        return new \DateTimeImmutable($this->getStart()->format('H:i:s'));
     }
 
-    public function getEnd(): ?\DateTime
+    public function getEnd(): ?\DateTimeImmutable
     {
         return $this->end;
     }
 
-    public function setEnd(?\DateTime $end): self
+    public function setEnd(?\DateTimeImmutable $end): self
     {
         $this->end = $end;
         return $this;

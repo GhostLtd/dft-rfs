@@ -39,7 +39,7 @@ class MaintenanceWarningListPage extends AbstractListPage
         return $queryBuilder
             ->select('maintenance_warning')
             ->andWhere('maintenance_warning.start >= :now')
-            ->setParameter('now', new \DateTime('-2 hours'));
+            ->setParameter('now', new \DateTimeImmutable('-2 hours'));
     }
 
     #[\Override]

@@ -23,17 +23,17 @@ class PersonalDataCleanupUtility
 
     public const string CATEGORY = 'cleanup-personal';
 
-    protected \DateTime $currentDate;
+    protected \DateTimeImmutable $currentDate;
 
     public function __construct(
         protected EntityManagerInterface $entityManager,
         protected LoggerInterface        $logger,
         protected QuarterHelperProvider  $quarterHelperProvider,
     ) {
-        $this->currentDate = new \DateTime();
+        $this->currentDate = new \DateTimeImmutable();
     }
 
-    public function setCurrentDateForTesting(\DateTime $currentDate): PersonalDataCleanupUtility
+    public function setCurrentDateForTesting(\DateTimeImmutable $currentDate): PersonalDataCleanupUtility
     {
         $this->currentDate = $currentDate;
         return $this;
@@ -97,14 +97,14 @@ class PersonalDataCleanupUtility
             ->setUsername('-')
             ->setEntityId($survey->getId())
             ->setEntityClass($class)
-            ->setTimestamp(new \DateTime())
+            ->setTimestamp(new \DateTimeImmutable())
             ->setData([]);
     }
 
     /**
      * @return array<PersonalDataCleanupInterface&SurveyInterface>
      */
-    public function getSurveysRequiringPersonalDataCleanup(\DateTime $before, string $entityClass): array
+    public function getSurveysRequiringPersonalDataCleanup(\DateTimeImmutable $before, string $entityClass): array
     {
         $auditLog = AuditLog::class;
 

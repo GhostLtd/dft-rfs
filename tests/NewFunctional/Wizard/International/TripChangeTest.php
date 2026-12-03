@@ -39,8 +39,8 @@ class TripChangeTest extends AbstractTripTestCase
                     'dates[returnDate][year]' => '2021',                ]),
             ], $options);
 
-            $expectedData['outboundDate'] = new \DateTime('2021-05-02');
-            $expectedData['returnDate'] = new \DateTime('2021-05-08');
+            $expectedData['outboundDate'] = new \DateTimeImmutable('2021-05-02');
+            $expectedData['returnDate'] = new \DateTimeImmutable('2021-05-08');
         });
     }
 

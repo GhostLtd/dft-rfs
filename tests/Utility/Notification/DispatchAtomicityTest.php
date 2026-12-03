@@ -191,7 +191,7 @@ class DispatchAtomicityTest extends KernelTestCase
         $this->boot(3, ReminderScenarioFixtures::NOW);
 
         $make = fn(string $name, string $code1) => (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2026-08-25'))->setSurveyPeriodEnd(new \DateTime('2026-08-31'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-25'))->setSurveyPeriodEnd(new \DateTimeImmutable('2026-08-31'))
             ->setIsNorthernIreland(false)->setRegistrationMark(strtoupper(substr(md5($name), 0, 7)))
             ->setInvitationAddress((new LongAddress())->setLine1('Co')->setLine2('1 Road')->setPostcode('BA1 1HR'))
             ->setPasscodeUser((new PasscodeUser())->setUsername($code1)->setPlainPassword('x'));
@@ -253,8 +253,8 @@ class DispatchAtomicityTest extends KernelTestCase
 
         $surveyCreationHelper = $container->get(SurveyCreationHelper::class);
         $operatorRoute = new OperatorRoute($operator->getId(), $route->getId());
-        $surveyA = $surveyCreationHelper->createSurvey(new \DateTime('2023-09-01 00:00:00'), $operatorRoute);
-        $surveyB = $surveyCreationHelper->createSurvey(new \DateTime('2023-09-15 00:00:00'), $operatorRoute);
+        $surveyA = $surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-01 00:00:00'), $operatorRoute);
+        $surveyB = $surveyCreationHelper->createSurvey(new \DateTimeImmutable('2023-09-15 00:00:00'), $operatorRoute);
         $this->entityManager->persist($surveyA);
         $this->entityManager->persist($surveyB);
         $this->entityManager->flush();
@@ -309,7 +309,7 @@ class DispatchAtomicityTest extends KernelTestCase
         foreach (['one' => $operatorOne, 'two' => $operatorTwo] as $key => $operator) {
             $operatorRoute = new OperatorRoute($operator->getId(), $route->getId());
             foreach (['2023-09-01 00:00:00', '2023-09-15 00:00:00'] as $start) {
-                $survey = $surveyCreationHelper->createSurvey(new \DateTime($start), $operatorRoute);
+                $survey = $surveyCreationHelper->createSurvey(new \DateTimeImmutable($start), $operatorRoute);
                 $this->entityManager->persist($survey);
                 $surveyIds[$key][] = $survey->getId();
             }

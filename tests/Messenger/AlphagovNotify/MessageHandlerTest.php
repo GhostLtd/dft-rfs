@@ -174,7 +174,7 @@ class MessageHandlerTest extends AbstractFunctionalTestCase
         $notification = $survey->createNotification()
             ->setType(NotificationType::INVITE)
             ->setChannel(NotificationChannel::LETTER)
-            ->setSentAt(new \DateTime());
+            ->setSentAt(new \DateTimeImmutable());
         $survey->addNotification($notification);
         $this->entityManager->persist($notification);
         $this->entityManager->flush();

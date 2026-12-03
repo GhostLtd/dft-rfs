@@ -44,7 +44,7 @@ class NotificationQueryHelperTest extends KernelTestCase
 
     public function testLatestAtOrBeforeUsesTheNewestRowOfThatType(): void
     {
-        $cutoff = new \DateTime('2026-09-03 21:00:00'); // NOW - 7d + 12h
+        $cutoff = new \DateTimeImmutable('2026-09-03 21:00:00'); // NOW - 7d + 12h
         $qb = $this->entityManager->createQueryBuilder()->select('s')->from(Survey::class, 's');
         $this->helper->withLatestNotificationBy($qb, 's', SurveyNotification::class, NotificationType::INVITE, $cutoff);
 
@@ -59,8 +59,8 @@ class NotificationQueryHelperTest extends KernelTestCase
     {
         $qb = $this->entityManager->createQueryBuilder()->select('s')->from(Survey::class, 's');
         $this->helper->withoutNotification($qb, 's', SurveyNotification::class, NotificationType::REMINDER_1);
-        $this->helper->withLatestNotificationBy($qb, 's', SurveyNotification::class, NotificationType::INVITE, new \DateTime('2026-09-03 21:00:00'));
-        $this->helper->withLatestNotificationBy($qb, 's', SurveyNotification::class, NotificationType::REMINDER_1, new \DateTime('2026-08-27 21:00:00'));
+        $this->helper->withLatestNotificationBy($qb, 's', SurveyNotification::class, NotificationType::INVITE, new \DateTimeImmutable('2026-09-03 21:00:00'));
+        $this->helper->withLatestNotificationBy($qb, 's', SurveyNotification::class, NotificationType::REMINDER_1, new \DateTimeImmutable('2026-08-27 21:00:00'));
 
         self::assertSame(
             ['none_type_reminder_1', 'latest_type_invite', 'latest_cutoff_invite', 'latest_type_reminder_1', 'latest_cutoff_reminder_1'],

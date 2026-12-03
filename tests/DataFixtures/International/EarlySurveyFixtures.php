@@ -14,7 +14,7 @@ class EarlySurveyFixtures extends Fixture implements DependentFixtureInterface
     {
         /** @var Survey $survey */
         $survey = $this->getReference('survey:int:simple', Survey::class);
-        $survey->setSurveyPeriodEnd(new \DateTime('next week'));
+        $survey->setSurveyPeriodEnd(new \DateTimeImmutable('next week'));
 
         $manager->flush();
     }

@@ -17,7 +17,7 @@ class ResponseOnMultiHireFixtures extends AbstractResponseFixtures
             ->setHireeEmail('test@example.com')
             ->setHireeEmail('Tester')
             ->setHireeTelephone('12345')
-            ->setUnableToCompleteDate(new \DateTime('now - 2 days'));
+            ->setUnableToCompleteDate(new \DateTimeImmutable('now - 2 days'));
 
         /** @var Survey $survey */
         $survey = $this->getReference('survey:simple', Survey::class);

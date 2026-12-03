@@ -87,7 +87,7 @@ class SurveyCreationHelper
         $this->entityManager->flush();
     }
 
-    public function createSurvey(\DateTime $surveyPeriodStart, OperatorRoute $operatorRoute): Survey
+    public function createSurvey(\DateTimeImmutable $surveyPeriodStart, OperatorRoute $operatorRoute): Survey
     {
         $this->logger->info("Creating survey: {date} for route {route}, operator {operator}", [
             'date' => $surveyPeriodStart->format('Y/m'),
@@ -117,7 +117,7 @@ class SurveyCreationHelper
      */
     public function getCurrentYearAndPreviousMonth(): array
     {
-        $now = new \DateTime('1 month ago');
+        $now = new \DateTimeImmutable('1 month ago');
         return [
             intval($now->format('Y')),
             intval($now->format('n'))

@@ -21,7 +21,7 @@ use App\Utility\PreEnquiry\DeleteHelper as PreEnquiryDeleteHelper;
 use App\Utility\RoRo\OperatorSwitchHelper;
 use App\Utility\RoRo\SurveyCreationHelper;
 use DateInterval;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -97,7 +97,7 @@ class ScreenshotsCommand extends Command
 
         $this->deleteExistingUser($modes);
 
-        $outputBaseDir = dirname($path) . "/output/" . (new \DateTime())->format('Ymd-His');
+        $outputBaseDir = dirname($path) . "/output/" . (new \DateTimeImmutable())->format('Ymd-His');
 
         foreach ($modes as $activeMode) {
             $outputSubdir = ($activeMode === self::MODE_DOMESTIC && $locationMode === 'postcode') ? "{$activeMode}-postcode" : $activeMode;
@@ -257,8 +257,8 @@ class ScreenshotsCommand extends Command
 
             // N.B. Arbitrary fixed date used here to improve screenshot
             //      comparability and reproducibility, to improve change detection
-            $start = new DateTime('2050-05-08 00:00:00');
-            $end = (clone $start)->add(new DateInterval('P6D'));
+            $start = new DateTimeImmutable('2050-05-08 00:00:00');
+            $end = $start->add(new DateInterval('P6D'));
 
             if ($mode === self::MODE_DOMESTIC) {
                 $survey = (new DomesticSurvey())
@@ -345,17 +345,17 @@ class ScreenshotsCommand extends Command
             $this->entityManager->flush();
 
             $surveyOne = $this->roroSurveyCreationHelper->createSurvey(
-                new DateTime(),
+                new DateTimeImmutable(),
                 new OperatorRoute($operator->getId(), $routeOne->getId())
             );
 
             $surveyTwo = $this->roroSurveyCreationHelper->createSurvey(
-                new DateTime(),
+                new DateTimeImmutable(),
                 new OperatorRoute($operator->getId(), $routeTwo->getId())
             );
 
             $surveyThree = $this->roroSurveyCreationHelper->createSurvey(
-                new DateTime(),
+                new DateTimeImmutable(),
                 new OperatorRoute($operator2->getId(), $routeThree->getId())
             );
 

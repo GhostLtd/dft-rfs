@@ -11,7 +11,7 @@ interface DateSeriesGeneratorInterface
     /**
      * @return \Generator<array>
      */
-    public function dateRangeGenerator(?\DateTime $minStart, ?\DateTime $maxStart): \Generator;
+    public function dateRangeGenerator(?\DateTimeImmutable $minStart, ?\DateTimeImmutable $maxStart): \Generator;
 
     public function addToQueryBuilder(QueryBuilder $qb, string $field): QueryBuilder;
 

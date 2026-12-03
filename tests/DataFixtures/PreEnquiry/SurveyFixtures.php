@@ -34,7 +34,7 @@ class SurveyFixtures extends Fixture implements DependentFixtureInterface
             ->setReferenceNumber('12345')
             ->setInvitationAddress($address)
             ->setInvitationEmails('sprockets@example.com')
-            ->setDispatchDate(new \DateTime('2021-06-01'))
+            ->setDispatchDate(new \DateTimeImmutable('2021-06-01'))
             ->setCompanyName('Wibble Sprockets Ltd');
 
         $manager->persist($preEnquiry);

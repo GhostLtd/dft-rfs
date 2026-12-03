@@ -3,7 +3,7 @@
 namespace App\Utility\International;
 
 use App\Utility\AbstractWeekNumberHelper;
-use DateTime;
+use DateTimeImmutable;
 
 class WeekNumberHelper extends AbstractWeekNumberHelper
 {
@@ -17,11 +17,11 @@ class WeekNumberHelper extends AbstractWeekNumberHelper
 
     public static function getWeekNumber(\DateTimeInterface $date): int
     {
-        return intval(floor($date->diff(new DateTime(self::WEEK_ZERO))->days / 7));
+        return intval(floor($date->diff(new DateTimeImmutable(self::WEEK_ZERO))->days / 7));
     }
 
-    public static function getDateForWeekNumber(int $weekNumber): DateTime
+    public static function getDateForWeekNumber(int $weekNumber): DateTimeImmutable
     {
-        return (new DateTime(self::WEEK_ZERO))->modify("+{$weekNumber} weeks");
+        return (new DateTimeImmutable(self::WEEK_ZERO))->modify("+{$weekNumber} weeks");
     }
 }

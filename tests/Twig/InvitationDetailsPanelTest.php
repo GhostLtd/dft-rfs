@@ -35,7 +35,7 @@ class InvitationDetailsPanelTest extends KernelTestCase
 
     private function notification(NotificationType $type, NotificationChannel $channel, string $sentAt): SurveyNotification
     {
-        return (new SurveyNotification())->setType($type)->setChannel($channel)->setSentAt(new \DateTime($sentAt));
+        return (new SurveyNotification())->setType($type)->setChannel($channel)->setSentAt(new \DateTimeImmutable($sentAt));
     }
 
     private function render(Survey $survey, bool $showEmails = true): string

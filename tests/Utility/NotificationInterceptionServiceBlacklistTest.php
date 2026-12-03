@@ -13,12 +13,12 @@ class NotificationInterceptionServiceBlacklistTest extends AbstractNotificationI
         $blacklistedEmail = (new EmailBlacklist())
             ->setEmail('blocked@example.com')
             ->setReason('Test blacklist')
-            ->setCreatedAt(new \DateTime());
+            ->setCreatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($blacklistedEmail);
         $this->entityManager->flush();
 
-        $surveyPeriodStart = new \DateTime();
-        $surveyPeriodEnd = (clone $surveyPeriodStart)->modify('+6 days');
+        $surveyPeriodStart = new \DateTimeImmutable();
+        $surveyPeriodEnd = $surveyPeriodStart->modify('+6 days');
 
         $survey = new Survey();
         $survey->setRegistrationMark('AB12CDE');
@@ -46,8 +46,8 @@ class NotificationInterceptionServiceBlacklistTest extends AbstractNotificationI
 
     public function testGetAllEmailsForSurveyWithNoBlacklistedEmails(): void
     {
-        $surveyPeriodStart = new \DateTime();
-        $surveyPeriodEnd = (clone $surveyPeriodStart)->modify('+6 days');
+        $surveyPeriodStart = new \DateTimeImmutable();
+        $surveyPeriodEnd = $surveyPeriodStart->modify('+6 days');
 
         $survey = new Survey();
         $survey->setRegistrationMark('AB12CDE');
@@ -77,19 +77,19 @@ class NotificationInterceptionServiceBlacklistTest extends AbstractNotificationI
         $blacklistedEmail1 = (new EmailBlacklist())
             ->setEmail('blocked1@example.com')
             ->setReason('Test blacklist 1')
-            ->setCreatedAt(new \DateTime());
+            ->setCreatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($blacklistedEmail1);
 
         $blacklistedEmail2 = (new EmailBlacklist())
             ->setEmail('blocked2@example.com')
             ->setReason('Test blacklist 2')
-            ->setCreatedAt(new \DateTime());
+            ->setCreatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($blacklistedEmail2);
 
         $this->entityManager->flush();
 
-        $surveyPeriodStart = new \DateTime();
-        $surveyPeriodEnd = (clone $surveyPeriodStart)->modify('+6 days');
+        $surveyPeriodStart = new \DateTimeImmutable();
+        $surveyPeriodEnd = $surveyPeriodStart->modify('+6 days');
 
         $survey = new Survey();
         $survey->setRegistrationMark('AB12CDE');
@@ -121,12 +121,12 @@ class NotificationInterceptionServiceBlacklistTest extends AbstractNotificationI
         $blacklistedEmail = (new EmailBlacklist())
             ->setEmail('BLOCKED@EXAMPLE.COM')
             ->setReason('Test blacklist with uppercase')
-            ->setCreatedAt(new \DateTime());
+            ->setCreatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($blacklistedEmail);
         $this->entityManager->flush();
 
-        $surveyPeriodStart = new \DateTime();
-        $surveyPeriodEnd = (clone $surveyPeriodStart)->modify('+6 days');
+        $surveyPeriodStart = new \DateTimeImmutable();
+        $surveyPeriodEnd = $surveyPeriodStart->modify('+6 days');
 
         $survey = new Survey();
         $survey->setRegistrationMark('AB12CDE');
@@ -157,19 +157,19 @@ class NotificationInterceptionServiceBlacklistTest extends AbstractNotificationI
         $blacklistedEmail1 = (new EmailBlacklist())
             ->setEmail('blocked1@example.com')
             ->setReason('Test blacklist 1')
-            ->setCreatedAt(new \DateTime());
+            ->setCreatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($blacklistedEmail1);
 
         $blacklistedEmail2 = (new EmailBlacklist())
             ->setEmail('blocked2@example.com')
             ->setReason('Test blacklist 2')
-            ->setCreatedAt(new \DateTime());
+            ->setCreatedAt(new \DateTimeImmutable());
         $this->entityManager->persist($blacklistedEmail2);
 
         $this->entityManager->flush();
 
-        $surveyPeriodStart = new \DateTime();
-        $surveyPeriodEnd = (clone $surveyPeriodStart)->modify('+6 days');
+        $surveyPeriodStart = new \DateTimeImmutable();
+        $surveyPeriodEnd = $surveyPeriodStart->modify('+6 days');
 
         $survey = new Survey();
         $survey->setRegistrationMark('AB12CDE');

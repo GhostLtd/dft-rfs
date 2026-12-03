@@ -47,7 +47,7 @@ class PostcodeChangeoverHelperTest extends TestCase
         return $this->createMock(LoggerInterface::class);
     }
 
-    private function createSurvey(?\DateTime $surveyPeriodStart, bool $isNorthernIreland = false): Survey
+    private function createSurvey(?\DateTimeImmutable $surveyPeriodStart, bool $isNorthernIreland = false): Survey
     {
         $survey = $this->createMock(Survey::class);
         $survey
@@ -64,7 +64,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(false);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01');
-        $survey = $this->createSurvey(new \DateTime('2025-06-01'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-06-01'));
 
         $this->assertFalse($helper->isPostcodeOnly($survey));
     }
@@ -90,7 +90,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), null);
-        $survey = $this->createSurvey(new \DateTime('2020-01-01'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2020-01-01'));
 
         $this->assertTrue($helper->isPostcodeOnly($survey));
     }
@@ -99,7 +99,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '');
-        $survey = $this->createSurvey(new \DateTime('2020-01-01'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2020-01-01'));
 
         $this->assertTrue($helper->isPostcodeOnly($survey));
     }
@@ -108,7 +108,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01');
-        $survey = $this->createSurvey(new \DateTime('2024-12-31'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2024-12-31'));
 
         $this->assertFalse($helper->isPostcodeOnly($survey));
     }
@@ -117,7 +117,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01');
-        $survey = $this->createSurvey(new \DateTime('2025-01-01'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-01-01'));
 
         $this->assertTrue($helper->isPostcodeOnly($survey));
     }
@@ -126,7 +126,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01');
-        $survey = $this->createSurvey(new \DateTime('2025-01-02'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-01-02'));
 
         $this->assertTrue($helper->isPostcodeOnly($survey));
     }
@@ -135,8 +135,8 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01 12:00:00');
-        $surveyBefore = $this->createSurvey(new \DateTime('2025-01-01 11:59:59'));
-        $surveyAfter = $this->createSurvey(new \DateTime('2025-01-01 12:00:00'));
+        $surveyBefore = $this->createSurvey(new \DateTimeImmutable('2025-01-01 11:59:59'));
+        $surveyAfter = $this->createSurvey(new \DateTimeImmutable('2025-01-01 12:00:00'));
 
         $this->assertFalse($helper->isPostcodeOnly($surveyBefore));
         $this->assertTrue($helper->isPostcodeOnly($surveyAfter));
@@ -146,7 +146,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01');
-        $survey = $this->createSurvey(new \DateTime('2025-06-01'), true);
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-06-01'), true);
 
         $this->assertFalse($helper->isPostcodeOnly($survey));
     }
@@ -155,7 +155,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), null);
-        $survey = $this->createSurvey(new \DateTime('2025-06-01'), true);
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-06-01'), true);
 
         $this->assertFalse($helper->isPostcodeOnly($survey));
     }
@@ -164,7 +164,7 @@ class PostcodeChangeoverHelperTest extends TestCase
     {
         $this->setFeatureEnvVar(true);
         $helper = new PostcodeChangeoverHelper($this->createMockLogger(), '2025-01-01');
-        $survey = $this->createSurvey(new \DateTime('2025-06-01'), false);
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-06-01'), false);
 
         $this->assertTrue($helper->isPostcodeOnly($survey));
     }
@@ -179,7 +179,7 @@ class PostcodeChangeoverHelperTest extends TestCase
             ->with("Invalid APP_POSTCODE_CHANGEOVER_DATE: 'not-a-date' — postcode feature disabled");
 
         $helper = new PostcodeChangeoverHelper($logger, 'not-a-date');
-        $survey = $this->createSurvey(new \DateTime('2025-06-01'));
+        $survey = $this->createSurvey(new \DateTimeImmutable('2025-06-01'));
 
         $this->assertFalse($helper->isPostcodeOnly($survey));
     }

@@ -16,8 +16,7 @@ class AddSurveyTest extends AbstractAdminTestCase
 
         $this->clickLinkContaining('Add Survey');
 
-        $now = new \DateTime();
-        $now->setTime(0, 0, 0);
+        $now = (new \DateTimeImmutable())->setTime(0, 0, 0);
 
         $regMark = 'AB01 ABC';
 

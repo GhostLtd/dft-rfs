@@ -52,11 +52,11 @@ class NotificationSender
      */
     public function send(SurveyInterface&SurveyNotificationsInterface $survey, NotificationType $type, ?\DateInterval $delay = null): array
     {
-        $now = \DateTime::createFromInterface($this->clock->now());
-        $sentAt = clone $now;
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now());
+        $sentAt = $now;
         $stamps = [];
         if ($delay !== null) {
-            $sentAt->add($delay);
+            $sentAt = $now->add($delay);
             $stamps[] = new DelayStamp(($sentAt->getTimestamp() - $now->getTimestamp()) * 1000);
         }
 
@@ -82,7 +82,7 @@ class NotificationSender
                 }
             }
 
-            $notification = $this->recorder->record($survey, $type, $channel, clone $sentAt);
+            $notification = $this->recorder->record($survey, $type, $channel, $sentAt);
             if ($channel === NotificationChannel::SMS) {
                 $this->smsAllowance->recordReservation($notification->getId() ?? throw new \LogicException('notification row has no id after persist'), $sentAt);
             }

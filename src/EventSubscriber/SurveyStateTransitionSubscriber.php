@@ -13,7 +13,7 @@ use App\Utility\International\PdfHelper as InternationalPdfHelper;
 use App\Utility\NotificationInterceptionService;
 use App\Utility\Notification\NotificationSender;
 use App\Utility\Notification\NotificationType;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Workflow\Event\Event;
@@ -60,7 +60,7 @@ class SurveyStateTransitionSubscriber implements EventSubscriberInterface
         $survey = $this->getSurvey($event);
 
         if (!$survey->getSubmissionDate()) {
-            $survey->setSubmissionDate(new DateTime('now'));
+            $survey->setSubmissionDate(new DateTimeImmutable('now'));
         }
 
         if ($survey instanceof DomesticSurvey) {

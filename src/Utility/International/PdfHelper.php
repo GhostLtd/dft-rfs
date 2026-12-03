@@ -6,7 +6,7 @@ use App\Entity\International\Survey as InternationalSurvey;
 use App\Entity\SurveyInterface;
 use App\Utility\AbstractPdfHelper;
 use App\Utility\PdfObjectInterface;
-use DateTime;
+use DateTimeImmutable;
 use Google\Cloud\Storage\StorageObject;
 
 class PdfHelper extends AbstractPdfHelper
@@ -22,7 +22,7 @@ class PdfHelper extends AbstractPdfHelper
     #[\Override]
     protected function getName(SurveyInterface $survey): string
     {
-        $timestamp = (new DateTime())->format('U');
+        $timestamp = (new DateTimeImmutable())->format('U');
         return $this->getPrefix($survey)."_".$timestamp.".pdf";
     }
 

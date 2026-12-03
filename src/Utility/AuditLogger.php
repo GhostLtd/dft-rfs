@@ -5,7 +5,7 @@ namespace App\Utility;
 use App\Entity\PasscodeUser;
 use App\Utility\AuditEntityLogger\AuditEntityLogger;
 use App\Utility\AuditEntityLogger\ChangeSet;
-use DateTime;
+use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\UnitOfWork;
 use Psr\Log\LoggerInterface;
@@ -109,7 +109,7 @@ class AuditLogger
     {
         foreach($changes as $key => $change) {
             $areIdentical = $change[0] === $change[1];
-            $areEqualDateTimes = $change[0] instanceof DateTime && $change[1] instanceof DateTime && $change[0] == $change[1];
+            $areEqualDateTimes = $change[0] instanceof DateTimeInterface && $change[1] instanceof DateTimeInterface && $change[0] == $change[1];
 
             if ($areIdentical || $areEqualDateTimes) {
                 unset($changes[$key]);

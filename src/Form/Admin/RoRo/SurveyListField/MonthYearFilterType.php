@@ -13,12 +13,12 @@ class MonthYearFilterType extends AbstractType
     #[\Override]
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $thisYear = intval((new \DateTime())->format('Y'));
+        $thisYear = intval((new \DateTimeImmutable())->format('Y'));
         $years = range($thisYear, 2020);
 
         $months = [];
         for($monthNum = 1; $monthNum<=12; $monthNum++) {
-            $monthDate = \DateTime::createFromFormat('!m', (string) $monthNum);
+            $monthDate = \DateTimeImmutable::createFromFormat('!m', (string) $monthNum);
             $months[$monthDate->format('F')] = $monthNum;
         }
 

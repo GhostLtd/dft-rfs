@@ -62,7 +62,7 @@ class AuditLogStateQueriesTest extends KernelTestCase
         $this->logTransition($this->createSurvey('GB02 ABC'), 'bob', 'closed', 'approved', '2021-05-05 10:00');
         $this->logTransition($this->createSurvey('GB03 ABC'), 'carol', 'new', 'in-progress', '2021-05-05 10:00');
 
-        [$min, $max] = [new \DateTime('2021-05-01'), new \DateTime('2021-06-01')];
+        [$min, $max] = [new \DateTimeImmutable('2021-05-01'), new \DateTimeImmutable('2021-06-01')];
 
         $all = $this->repository->getDomesticApprovalReportStats($min, $max);
         $this->assertSame(['alice', 'bob'], $all['usernames']);
@@ -75,8 +75,8 @@ class AuditLogStateQueriesTest extends KernelTestCase
     private function createSurvey(string $registrationMark, bool $northernIreland = false): Survey
     {
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2021-05-03'))
-            ->setSurveyPeriodEnd(new \DateTime('2021-05-09'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2021-05-03'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-05-09'))
             ->setIsNorthernIreland($northernIreland)
             ->setRegistrationMark($registrationMark)
             ->setState(SurveyStateInterface::STATE_APPROVED);
@@ -93,7 +93,7 @@ class AuditLogStateQueriesTest extends KernelTestCase
             ->setEntityClass(Survey::class)
             ->setCategory(SurveyStateLogger::CATEGORY)
             ->setUsername($username)
-            ->setTimestamp(new \DateTime($timestamp))
+            ->setTimestamp(new \DateTimeImmutable($timestamp))
             ->setData(['from' => $from, 'to' => $to]));
         $this->auditLogEntityManager->flush();
     }

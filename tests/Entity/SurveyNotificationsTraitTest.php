@@ -14,7 +14,7 @@ class SurveyNotificationsTraitTest extends TestCase
     private function add(Survey $survey, NotificationType $type, NotificationChannel $channel, string $sentAt): void
     {
         $survey->addNotification(
-            (new SurveyNotification())->setType($type)->setChannel($channel)->setSentAt(new \DateTime($sentAt))
+            (new SurveyNotification())->setType($type)->setChannel($channel)->setSentAt(new \DateTimeImmutable($sentAt))
         );
     }
 
@@ -26,9 +26,9 @@ class SurveyNotificationsTraitTest extends TestCase
         $this->add($survey, NotificationType::INVITE, NotificationChannel::LETTER, '2026-02-01 10:00');
         $this->add($survey, NotificationType::REMINDER_1, NotificationChannel::LETTER, '2026-01-09 10:00');
 
-        self::assertEquals(new \DateTime('2026-02-01 10:00'), $survey->getLatestNotificationSentAt(NotificationType::INVITE));
-        self::assertEquals(new \DateTime('2026-01-01 10:00'), $survey->getFirstNotificationSentAt(NotificationType::INVITE));
-        self::assertEquals(new \DateTime('2026-01-01 10:00'), $survey->getLatestNotificationSentAt(NotificationType::INVITE, NotificationChannel::EMAIL));
+        self::assertEquals(new \DateTimeImmutable('2026-02-01 10:00'), $survey->getLatestNotificationSentAt(NotificationType::INVITE));
+        self::assertEquals(new \DateTimeImmutable('2026-01-01 10:00'), $survey->getFirstNotificationSentAt(NotificationType::INVITE));
+        self::assertEquals(new \DateTimeImmutable('2026-01-01 10:00'), $survey->getLatestNotificationSentAt(NotificationType::INVITE, NotificationChannel::EMAIL));
         self::assertNull($survey->getLatestNotificationSentAt(NotificationType::REMINDER_2));
         self::assertTrue($survey->hasNotification(NotificationType::REMINDER_1));
         self::assertFalse($survey->hasNotification(NotificationType::MANUAL_REMINDER));
@@ -50,7 +50,7 @@ class SurveyNotificationsTraitTest extends TestCase
         $survey = new Survey();
         $notification = $survey->createNotification();
         self::assertInstanceOf(SurveyNotification::class, $notification);
-        $survey->addNotification($notification->setType(NotificationType::INVITE)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTime()));
+        $survey->addNotification($notification->setType(NotificationType::INVITE)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTimeImmutable()));
         self::assertSame($survey, $notification->getSurvey());
 
         $this->expectException(\RuntimeException::class);

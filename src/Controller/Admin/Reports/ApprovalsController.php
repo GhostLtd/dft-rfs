@@ -33,7 +33,7 @@ class ApprovalsController extends AbstractReportsController
         return $this->approvalsReports($form, $type, $start, $end);
     }
 
-    protected function approvalsReports(FormInterface $form, string $type, \DateTime $start, \DateTime $end): Response
+    protected function approvalsReports(FormInterface $form, string $type, \DateTimeImmutable $start, \DateTimeImmutable $end): Response
     {
 
         switch($type) {

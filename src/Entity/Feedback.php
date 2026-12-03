@@ -3,7 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\FeedbackRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -20,7 +20,7 @@ class Feedback
 
     public function __construct()
     {
-        $this->createdAt = new DateTime();
+        $this->createdAt = new DateTimeImmutable();
     }
 
     #[Assert\NotNull(message: 'survey-feedback.experience-rating.not-null')]
@@ -50,11 +50,11 @@ class Feedback
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $comments = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private \DateTime $createdAt;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $exportedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $exportedAt = null;
 
     public function getExperienceRating(): ?string
     {
@@ -133,23 +133,23 @@ class Feedback
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTime $createdAt): self
+    public function setCreatedAt(\DateTimeImmutable $createdAt): self
     {
         $this->createdAt = $createdAt;
         return $this;
     }
 
-    public function getExportedAt(): ?\DateTime
+    public function getExportedAt(): ?\DateTimeImmutable
     {
         return $this->exportedAt;
     }
 
-    public function setExportedAt(?\DateTime $exportedAt): self
+    public function setExportedAt(?\DateTimeImmutable $exportedAt): self
     {
         $this->exportedAt = $exportedAt;
         return $this;

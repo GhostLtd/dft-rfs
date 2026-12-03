@@ -5,7 +5,7 @@ namespace App\Controller\Admin\RoRo;
 use App\Entity\RoRo\Survey;
 use App\Serializer\Encoder\SqlServerInsertEncoder;
 use App\Serializer\Normalizer\RoRo\RoRoNormalizer;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,7 +23,7 @@ class ExportController extends AbstractController
         // list last 12 months from last month
         $months = [];
         foreach (range(1, 12) as $m) {
-            $months[] = (new \DateTime('first day of this month'))->modify("-{$m} months");
+            $months[] = (new \DateTimeImmutable('first day of this month'))->modify("-{$m} months");
         }
 
         return [
@@ -52,7 +52,7 @@ class ExportController extends AbstractController
             ],
         ]));
 
-        $now = new DateTime();
+        $now = new DateTimeImmutable();
         return $this->file($tmpFile, "RORO_export_{$year}_{$month}_{$now->format('Ymd_Hi')}.sql")
             ->deleteFileAfterSend(true);
     }

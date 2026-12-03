@@ -4,7 +4,10 @@ doctrine:
         connections:
             default:
                 url: '%env(resolve:DATABASE_URL)%'
-                schema_filter: '~^(?!messenger_messages|cache_items|lock_keys)~'
+                # "sessions" is created by a migration. Doctrine's own schema listener only registers it when the session
+                # handler is a PdoSessionHandler itself: not in the test env (native file handler), nor while
+                # App\Session\StaleDateTimeSessionHandler decorates it. Without this, schema diffs would drop it.
+                schema_filter: '~^(?!messenger_messages|cache_items|lock_keys|sessions)~'
 
     orm:
         auto_generate_proxy_classes: true

@@ -8,7 +8,7 @@ use App\Entity\SurveyInterface;
 use App\Utility\AbstractBulkSurveyImporter;
 use App\Utility\NotificationInterceptionService;
 use DateInterval;
-use DateTime;
+use DateTimeImmutable;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
@@ -96,7 +96,7 @@ class DvlaImporter extends AbstractBulkSurveyImporter
             $isNI = strtolower($matches['ni']) === 'ni';
             $startDate = WeekNumberHelper::getDateForWeekNumberAndGenDate(
                 intval($matches['week']),
-                new DateTime($matches['gendate'])
+                new DateTimeImmutable($matches['gendate'])
             );
             return [
                 'isNorthernIreland' => $isNI,
@@ -124,8 +124,7 @@ class DvlaImporter extends AbstractBulkSurveyImporter
         $normalizer = new ObjectNormalizer();
         /** @var Survey $survey */
         $survey = $normalizer->denormalize($surveyOptions, Survey::class);
-        $surveyPeriodEnd = clone $survey->getSurveyPeriodStart();
-        $surveyPeriodEnd->add(new DateInterval('P6D'));
+        $surveyPeriodEnd = $survey->getSurveyPeriodStart()->add(new DateInterval('P6D'));
 
         $survey
             ->setSurveyPeriodEnd($surveyPeriodEnd)

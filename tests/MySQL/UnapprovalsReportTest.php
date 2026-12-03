@@ -48,15 +48,15 @@ class UnapprovalsReportTest extends KernelTestCase
                 ->setEntityClass(DomesticSurvey::class)
                 ->setCategory(SurveyStateLogger::CATEGORY)
                 ->setUsername($username)
-                ->setTimestamp(new \DateTime($timestamp))
+                ->setTimestamp(new \DateTimeImmutable($timestamp))
                 ->setData(['from' => $from, 'to' => $to]));
         }
         $entityManager->flush();
 
         $stats = $container->get(AuditLogRepository::class)->getUnapprovalReportStats(
             DomesticSurvey::class,
-            new \DateTime('2021-05-01'),
-            new \DateTime('2021-06-01'),
+            new \DateTimeImmutable('2021-05-01'),
+            new \DateTimeImmutable('2021-06-01'),
         );
 
         $this->assertSame(['alice', 'carol'], array_column($stats, 'username'));

@@ -24,7 +24,7 @@ class IndexController extends AbstractController
         RoroSurveyRepository          $roroRepo,
     ): Response
     {
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
 
         [$domesticWeek, $domesticYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear($now);
         $internationalWeek = InternationalWeekNumberHelper::getWeekNumber($now);

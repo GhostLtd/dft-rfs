@@ -24,8 +24,8 @@ trait PostcodeChangeoverTestTrait
 
         // If isPostcodeOnly is true, use a far-future date; otherwise use a past date
         $date = $isPostcodeOnly
-            ? new \DateTime('2030-01-01')
-            : new \DateTime('2020-01-01');
+            ? new \DateTimeImmutable('2030-01-01')
+            : new \DateTimeImmutable('2020-01-01');
 
         $survey->method('getSurveyPeriodStart')->willReturn($date);
 

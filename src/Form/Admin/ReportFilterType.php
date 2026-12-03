@@ -64,7 +64,7 @@ class ReportFilterType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'maxYear' => intval((new \DateTime())->format('Y')) + 1,
+            'maxYear' => intval((new \DateTimeImmutable())->format('Y')) + 1,
             'excludeChoices' => [],
         ]);
 
@@ -75,7 +75,7 @@ class ReportFilterType extends AbstractType
         $resolver->setAllowedTypes('excludeChoices', 'array');
 
         $resolver->setNormalizer('minYear',
-            fn(Options $options, ?int $minYear) => $minYear ?? intval((new \DateTime())->format('Y'))
+            fn(Options $options, ?int $minYear) => $minYear ?? intval((new \DateTimeImmutable())->format('Y'))
         );
     }
 }

@@ -45,8 +45,8 @@ SQL,
                     'minDate' => $minDate,
                     'maxDate' => $maxDate
                 ], [
-                    'minDate' => Types::DATETIME_MUTABLE,
-                    'maxDate' => Types::DATETIME_MUTABLE
+                    'minDate' => Types::DATETIME_IMMUTABLE,
+                    'maxDate' => Types::DATETIME_IMMUTABLE
                 ]);
     }
 

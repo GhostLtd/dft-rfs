@@ -14,11 +14,10 @@ class DayOfWeekProperty implements Mapper
         /** @var DaySummary|DayStop $sourceData */
 
         try {
-            /** @var \DateTime $startDate */
-            $startDate = clone $sourceData->getDay()->getResponse()->getSurvey()->getSurveyPeriodStart();
+            /** @var \DateTimeImmutable $startDate */
+            $startDate = $sourceData->getDay()->getResponse()->getSurvey()->getSurveyPeriodStart();
             $days = $sourceData->getDay()->getNumber() - 1;
-            $startDate->modify("+{$days} days");
-            return $startDate->format('D');
+            return $startDate->modify("+{$days} days")->format('D');
         } catch (\Throwable) {
             return null;
         }

@@ -49,8 +49,7 @@ class SurveyAddController extends AbstractController
                     throw new BadRequestHttpException();
                 }
 
-                $surveyPeriodEnd = clone $survey->getSurveyPeriodStart();
-                $surveyPeriodEnd->add(new DateInterval('P6D'));
+                $surveyPeriodEnd = $survey->getSurveyPeriodStart()->add(new DateInterval('P6D'));
 
                 $survey
                     ->setSurveyPeriodEnd($surveyPeriodEnd);

@@ -38,7 +38,7 @@ class SurveyFeedbackExportHelper
         $this->exportFeedback($feedback, $exportPath);
     }
 
-    public function exportExisting(\DateTime $date, $exportPath = 'php://output'): void
+    public function exportExisting(\DateTimeImmutable $date, $exportPath = 'php://output'): void
     {
         $query = $this->getFeedbackQueryBuilder()
             ->andWhere('f.exportedAt = :exportedAt')
@@ -54,7 +54,7 @@ class SurveyFeedbackExportHelper
         $this->exportFeedback($feedback, $exportPath);
     }
 
-    public function exportNew(\DateTime $exportDate, $exportPath = 'php://output'): void
+    public function exportNew(\DateTimeImmutable $exportDate, $exportPath = 'php://output'): void
     {
         // get the ones with no exported date
         $query = $this->getFeedbackQueryBuilder()

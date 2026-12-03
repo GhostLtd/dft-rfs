@@ -5,7 +5,7 @@ namespace App\Controller\Admin\Domestic;
 use App\Form\ConfirmationType;
 use App\Utility\Domestic\DataExporter;
 use App\Utility\Domestic\ExportHelper;
-use DateTime;
+use DateTimeImmutable;
 use Ghost\GovUkFrontendBundle\Model\NotificationBanner;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\SubmitButton;
@@ -48,7 +48,7 @@ class ExportController extends AbstractController
                 return new RedirectResponse($this->generateUrl('admin_domestic_export_list'));
             } else if ($export instanceof SubmitButton && $export->isClicked()) {
                 if ($filename = $exporter->generateExportData((int) $year, (int) $quarter)) {
-                    $now = new DateTime();
+                    $now = new DateTimeImmutable();
                     return $this
                         ->file(new File($filename), "CSRGT_export_{$year}_Q{$quarter}_{$now->format('Ymd_Hi')}.sql")
                         ->deleteFileAfterSend(true);

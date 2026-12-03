@@ -21,7 +21,7 @@ class WeekNumberHelperTest extends TestCase
     #[DataProvider('providerWeekNumber')]
     public function testWeekNumber(string $date, int $expectedWeekNumber)
     {
-        $weekNumber = WeekNumberHelper::getWeekNumber(new \DateTime($date));
+        $weekNumber = WeekNumberHelper::getWeekNumber(new \DateTimeImmutable($date));
 
         $this->assertEquals($expectedWeekNumber, $weekNumber);
     }
@@ -42,7 +42,7 @@ class WeekNumberHelperTest extends TestCase
         if ($expectedDate === null) {
             $this->assertEquals($expectedDate, $date);
         } else {
-            $this->assertEquals(new \DateTime($expectedDate), $date);
+            $this->assertEquals(new \DateTimeImmutable($expectedDate), $date);
         }
     }
 }

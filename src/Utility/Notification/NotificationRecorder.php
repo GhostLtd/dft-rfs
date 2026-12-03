@@ -16,7 +16,7 @@ class NotificationRecorder
     /**
      * Creates, attaches and persists a notification row, then returns it without flushing.
      */
-    public function record(SurveyNotificationsInterface $survey, NotificationType $type, NotificationChannel $channel, \DateTime $sentAt): SurveyNotificationInterface
+    public function record(SurveyNotificationsInterface $survey, NotificationType $type, NotificationChannel $channel, \DateTimeImmutable $sentAt): SurveyNotificationInterface
     {
         $notification = $survey->createNotification()
             ->setType($type)

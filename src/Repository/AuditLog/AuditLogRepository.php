@@ -115,7 +115,7 @@ class AuditLogRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    protected function addApprovalQueryBuilderConditions(QueryBuilder $queryBuilder, string $surveyClass, ?\DateTime $minStart = null, ?\DateTime $maxStart = null, ?bool $isNorthernIreland = null): void
+    protected function addApprovalQueryBuilderConditions(QueryBuilder $queryBuilder, string $surveyClass, ?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null, ?bool $isNorthernIreland = null): void
     {
         if ($minStart !== null) {
             $queryBuilder
@@ -134,7 +134,7 @@ class AuditLogRepository extends ServiceEntityRepository
         }
     }
 
-    protected function getApprovalUsernamesAndData(string $surveyClass, ?\DateTime $minStart = null, ?\DateTime $maxStart = null, ?bool $isNorthernIreland = null): array
+    protected function getApprovalUsernamesAndData(string $surveyClass, ?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null, ?bool $isNorthernIreland = null): array
     {
         // get list of all relevant usernames, for survey/dates
         $userQb = $this->createQueryBuilder('a')
@@ -172,7 +172,7 @@ class AuditLogRepository extends ServiceEntityRepository
     /**
      * @throws UnexpectedResultException
      */
-    public function getDomesticApprovalReportStats(?\DateTime $minStart = null, ?\DateTime $maxStart = null, ?bool $isNorthernIreland = null): array
+    public function getDomesticApprovalReportStats(?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null, ?bool $isNorthernIreland = null): array
     {
         [$usernames, $approvalsResults] = $this->getApprovalUsernamesAndData(DomesticSurvey::class, $minStart, $maxStart, $isNorthernIreland);
         return $this->generateStatsUsingStandardWeekNumbers($usernames, $approvalsResults, $minStart, $maxStart);
@@ -181,7 +181,7 @@ class AuditLogRepository extends ServiceEntityRepository
     /**
      * @throws UnexpectedResultException
      */
-    public function getPreEnquiryApprovalReportStats(?\DateTime $minStart = null, ?\DateTime $maxStart = null): array
+    public function getPreEnquiryApprovalReportStats(?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null): array
     {
         [$usernames, $approvalsResults] = $this->getApprovalUsernamesAndData(PreEnquiry::class, $minStart, $maxStart);
         return $this->generateStatsUsingStandardWeekNumbers($usernames, $approvalsResults, $minStart, $maxStart);
@@ -190,7 +190,7 @@ class AuditLogRepository extends ServiceEntityRepository
     /**
      * @throws UnexpectedResultException
      */
-    public function getRoRoApprovalReportStats(?\DateTime $minStart = null, ?\DateTime $maxStart = null): array
+    public function getRoRoApprovalReportStats(?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null): array
     {
         [$usernames, $approvalsResults] = $this->getApprovalUsernamesAndData(RoroSurvey::class, $minStart, $maxStart);
         return $this->generateStatsUsingStandardWeekNumbers($usernames, $approvalsResults, $minStart, $maxStart);
@@ -199,7 +199,7 @@ class AuditLogRepository extends ServiceEntityRepository
     /**
      * @throws UnexpectedResultException
      */
-    protected function generateStatsUsingStandardWeekNumbers(array $usernames, array $approvalsResults, ?\DateTime $minStart = null, ?\DateTime $maxStart = null): array
+    protected function generateStatsUsingStandardWeekNumbers(array $usernames, array $approvalsResults, ?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null): array
     {   [$firstWeek, $lastWeek] = $this->getDomesticWeekRange($minStart, $maxStart);
         $stats = [
             'usernames' => $usernames,
@@ -217,7 +217,7 @@ class AuditLogRepository extends ServiceEntityRepository
         return $stats;
     }
 
-    public function getInternationalApprovalReportStats(?\DateTime $minStart = null, ?\DateTime $maxStart = null): array
+    public function getInternationalApprovalReportStats(?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null): array
     {
         [$usernames, $approvalsResults] = $this->getApprovalUsernamesAndData(InternationalSurvey::class, $minStart, $maxStart);
 
@@ -238,7 +238,7 @@ class AuditLogRepository extends ServiceEntityRepository
         return $stats;
     }
 
-    public function getUnapprovalReportStats(string $surveyClass, ?\DateTime $minStart = null, ?\DateTime $maxStart = null, ?bool $isNorthernIreland = null): array
+    public function getUnapprovalReportStats(string $surveyClass, ?\DateTimeImmutable $minStart = null, ?\DateTimeImmutable $maxStart = null, ?bool $isNorthernIreland = null): array
     {
         $unapprovedSurveys = $this->createQueryBuilder('a2')
             ->select('a2.entityId')
@@ -284,7 +284,7 @@ class AuditLogRepository extends ServiceEntityRepository
     /**
      * @throws UnexpectedResultException
      */
-    protected function getDomesticWeekRange(?\DateTime $minDate, ?\DateTime $maxDate): array
+    protected function getDomesticWeekRange(?\DateTimeImmutable $minDate, ?\DateTimeImmutable $maxDate): array
     {
         [$firstWeek, $firstYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear($minDate);
         [$lastWeek, $lastYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear($maxDate);

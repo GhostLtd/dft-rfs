@@ -14,7 +14,7 @@ class WeekYearFilterType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $weeks = range(1, 53);
-        $thisYear = intval((new \DateTime())->format('Y')) + 1;
+        $thisYear = intval((new \DateTimeImmutable())->format('Y')) + 1;
         $years = range($thisYear, 2020);
         $builder
             ->addEventListener(FormEvents::PRE_SUBMIT, function(FormEvent $event) use ($thisYear) {

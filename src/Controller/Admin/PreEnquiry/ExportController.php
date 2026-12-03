@@ -5,7 +5,7 @@ namespace App\Controller\Admin\PreEnquiry;
 use App\Entity\PreEnquiry\PreEnquiry;
 use App\Serializer\Encoder\SqlServerInsertEncoder;
 use App\Serializer\Normalizer\PreEnquiry\PreEnquiryNormalizer;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,7 +23,7 @@ class ExportController extends AbstractController
         // list last 12 months from last month
         $months = [];
         foreach (range(1, 12) as $m) {
-            $months[] = (new \DateTime('first day of this month'))->modify("-{$m} months");
+            $months[] = (new \DateTimeImmutable('first day of this month'))->modify("-{$m} months");
         }
 
         return [
@@ -46,7 +46,7 @@ class ExportController extends AbstractController
             SqlServerInsertEncoder::FORCE_STRING_FIELDS => ["contactPhone", "addressLine1", "addressLine2", "addressLine3", "addressLine4", "addressLine5", "addressLine6", "addressPostcode", "businessSize"],
         ]));
 
-        $now = new DateTime();
+        $now = new DateTimeImmutable();
         return $this->file($tmpFile, "PREENQUIRY_export_{$year}_{$month}_{$now->format('Ymd_Hi')}.sql")
             ->deleteFileAfterSend(true);
     }

@@ -3,6 +3,7 @@
 # Changelog
 
 ## Upcoming
+- **Change**: Move to immutable dates for DBAL 4.6, upgrading sessions from the previous release
 - **Change**: Security: static files (`/build`) are served with `Strict-Transport-Security` and `X-Content-Type-Options: nosniff`, like the pages (App Engine `http_headers`; check on dev or test with `curl -sI` of a `/build` file)
 - **Change**: Security: the Content-Security-Policy restricts form submissions to the site (`form-action 'self'`) and is no longer also sent as the obsolete `X-Content-Security-Policy`. Check on dev or test that logins and survey forms still submit
 - **Fix**: Security: passcode login is throttled: after 5 attempts in a minute for one first code (from one IP), the login page asks the user to wait; each refusal is logged as a warning with the IP

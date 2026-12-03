@@ -16,17 +16,17 @@ class InternationalReportsHelper extends AbstractReportsHelper
         parent::__construct($repository, $stateReportHelper);
     }
 
-    public function getStateReportStats(\DateTime $minStart=null, \DateTime $maxStart=null, array $excludeFromTotals = []): array
+    public function getStateReportStats(\DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null, array $excludeFromTotals = []): array
     {
         return $this->getStateReportStatsData('s.surveyPeriodStart', new InternationalWeek(), $minStart, $maxStart, $excludeFromTotals);
     }
 
-    public function getQualityAssuranceReportStats(\DateTime $minStart=null, \DateTime $maxStart=null): array
+    public function getQualityAssuranceReportStats(\DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null): array
     {
         return $this->getQualityAssuranceReportStatsData('s.surveyPeriodStart', new InternationalWeek(), $minStart, $maxStart);
     }
 
-    public function getActivityStatusReportStats(\DateTime $minStart=null, \DateTime $maxStart=null): array
+    public function getActivityStatusReportStats(\DateTimeImmutable $minStart=null, \DateTimeImmutable $maxStart=null): array
     {
         $dateField = 's.surveyPeriodStart';
         $dateSeriesGenerator = new InternationalWeek();

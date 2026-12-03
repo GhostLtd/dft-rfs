@@ -76,6 +76,6 @@ class IndexController extends AbstractController
             throw new NotFoundHttpException();
         }
 
-        return new RedirectResponse($pdf->getStorageObject()->signedUrl(new \DateTime('+30 seconds')));
+        return new RedirectResponse($pdf->getStorageObject()->signedUrl(new \DateTimeImmutable('+30 seconds')));
     }
 }

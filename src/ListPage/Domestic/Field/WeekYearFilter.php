@@ -49,7 +49,7 @@ class WeekYearFilter extends Simple implements FilterableInterface
                 return $queryBuilder->andWhere('1 = 0');
             }
 
-            $end->modify('+7 days');
+            $end = $end->modify('+7 days');
         } else {
             $start = WeekNumberHelper::getFirstDayOfYear($formData['year']);
             $end = WeekNumberHelper::getFirstDayOfYear($formData['year'] + 1);

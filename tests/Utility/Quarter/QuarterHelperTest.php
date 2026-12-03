@@ -51,7 +51,7 @@ class QuarterHelperTest extends TestCase
     public function testDateToQuarterAndYearConversion(string $date, int $expectedQuarter, int $expectedYear)
     {
         $helper =  new NaturalQuarterHelper();
-        [$quarter, $year] = $helper->getQuarterAndYear(new \DateTime($date));
+        [$quarter, $year] = $helper->getQuarterAndYear(new \DateTimeImmutable($date));
 
         $this->assertEquals($expectedQuarter, $quarter);
         $this->assertEquals($expectedYear, $year);

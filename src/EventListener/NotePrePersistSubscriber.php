@@ -21,7 +21,7 @@ class NotePrePersistSubscriber
             return;
         }
         /** @var $entity NoteTrait */
-        $entity->setCreatedAt(new \DateTime());
+        $entity->setCreatedAt(new \DateTimeImmutable());
         $entity->setCreatedBy($this->security->getUser()->getUserIdentifier());
     }
 }

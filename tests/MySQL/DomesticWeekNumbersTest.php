@@ -46,8 +46,8 @@ class DomesticWeekNumbersTest extends KernelTestCase
         $connection = $container->get('doctrine.dbal.default_connection');
 
         $survey = (new DomesticSurvey())
-            ->setSurveyPeriodStart(new \DateTime($periodStart))
-            ->setSurveyPeriodEnd((new \DateTime($periodStart))->modify('+6 days'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable($periodStart))
+            ->setSurveyPeriodEnd((new \DateTimeImmutable($periodStart))->modify('+6 days'))
             ->setIsNorthernIreland(false)
             ->setRegistrationMark('WK01 ABC')
             ->setState(SurveyStateInterface::STATE_NEW);
@@ -57,7 +57,7 @@ class DomesticWeekNumbersTest extends KernelTestCase
         $rows = $connection->fetchAllAssociative('SELECT week_year, week_number, quarter FROM view_domestic_survey_eligible_with_dates');
         $this->assertCount(1, $rows);
         $row = $rows[0];
-        [$expectedWeek, $expectedYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear(new \DateTime($periodStart));
+        [$expectedWeek, $expectedYear] = DomesticWeekNumberHelper::getYearlyWeekNumberAndYear(new \DateTimeImmutable($periodStart));
 
         $this->assertEquals([$expectedYear, $expectedWeek], [$row['week_year'], $row['week_number']]);
         $this->assertEquals(min(4, intdiv($expectedWeek - 1, 13) + 1), $row['quarter']);

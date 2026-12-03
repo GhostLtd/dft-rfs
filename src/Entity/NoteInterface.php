@@ -8,8 +8,8 @@ interface NoteInterface
     public function setNote(?string $note): self;
     public function setCreatedBy(?string $createdBy): self;
     public function getCreatedBy(): ?string;
-    public function setCreatedAt(?\DateTime $createdAt): self;
-    public function getCreatedAt(): ?\DateTime;
+    public function setCreatedAt(?\DateTimeImmutable $createdAt): self;
+    public function getCreatedAt(): ?\DateTimeImmutable;
     public function getWasChased(): ?bool;
     public function setWasChased(?bool $wasChased): self;
 }

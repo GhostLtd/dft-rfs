@@ -221,8 +221,8 @@ class TripTest extends AbstractTripTestCase
     public function getExpectedData(): array
     {
         return [
-            'outboundDate' => new \DateTime('2024-10-05'),
-            'returnDate' => new \DateTime('2024-10-08'),
+            'outboundDate' => new \DateTimeImmutable('2024-10-05'),
+            'returnDate' => new \DateTimeImmutable('2024-10-08'),
             'isChangedBodyType' => false,
             'isSwappedTrailer' => false,
             'outboundUkPort' => 'Portfoot',

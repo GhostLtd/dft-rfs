@@ -23,8 +23,8 @@ class TripFixtures extends BaseTripFixtures implements DependentFixtureInterface
         /** @var Trip $trip */
         $trip = $this->getReference('trip:1', Trip::class);
         $trip
-            ->setOutboundDate(clone ($survey->getSurveyPeriodStart()))
-            ->setReturnDate((clone $survey->getSurveyPeriodStart())->modify('+2 days'))
+            ->setOutboundDate($survey->getSurveyPeriodStart())
+            ->setReturnDate($survey->getSurveyPeriodStart()->modify('+2 days'))
             ;
 
         $manager->flush();

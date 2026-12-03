@@ -47,7 +47,7 @@ class StateController extends AbstractReportsController
         return $this->stateReports($stateReportHelper, $form, $type, $start, $end);
     }
 
-    protected function stateReports(StateReportHelper $stateReportHelper, FormInterface $form, string $type, \DateTime $start, \DateTime $end): Response
+    protected function stateReports(StateReportHelper $stateReportHelper, FormInterface $form, string $type, \DateTimeImmutable $start, \DateTimeImmutable $end): Response
     {
         $excludeFromTotals = [
             DomesticSurvey::STATE_REISSUED,

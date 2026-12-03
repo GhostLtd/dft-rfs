@@ -35,6 +35,7 @@ class AddSurveyType extends AbstractType
                 'disabled' => $options['is_reissue'] || $options['is_resend'],
             ])
             ->add('surveyPeriodStart', Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => "{$translationKeyPrefix}.start-date.label",
                 'help' => "{$translationKeyPrefix}.start-date.help",
                 'label_attr' => ['class' => 'govuk-label--s'],

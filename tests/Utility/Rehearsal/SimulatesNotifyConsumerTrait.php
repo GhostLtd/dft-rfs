@@ -23,7 +23,7 @@ trait SimulatesNotifyConsumerTrait
         $history = array_flip($manifest->historyRowIds);
         $response = fn(string $event) => (new NotifyApiResponse())
             ->setEventName($event)->setMessageClass(Email::class)->setEndpoint('/v2/notifications/email')
-            ->setData([AlphagovNotifyMessengerSubscriber::STATUS_KEY => $status])->setTimestamp(new \DateTime());
+            ->setData([AlphagovNotifyMessengerSubscriber::STATUS_KEY => $status])->setTimestamp(new \DateTimeImmutable());
         $user = $em->find(RoRoUser::class, $manifest->roroUserId);
         $roroEvents = [];
 

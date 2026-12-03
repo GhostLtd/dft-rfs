@@ -36,7 +36,7 @@ final class NotificationQueryHelper
 
         return $qb->andWhere("({$latest}) <= :latest_cutoff_{$t}")
             ->setParameter("latest_type_{$t}", $type->value)
-            ->setParameter("latest_cutoff_{$t}", \DateTime::createFromInterface($cutoff));
+            ->setParameter("latest_cutoff_{$t}", \DateTimeImmutable::createFromInterface($cutoff));
     }
 
     /**

@@ -209,7 +209,7 @@ class DastSeeder
 
         // Last month's surveys, as the monthly cron would create them, then made active and in progress with data:
         // a new survey shows none of the wizard pages beyond its introduction
-        $periodStart = new \DateTime('first day of last month midnight');
+        $periodStart = new \DateTimeImmutable('first day of last month midnight');
         $surveys = [];
         foreach (self::RORO_OPERATORS as $name => [, $routes]) {
             foreach ($routes as [, , $marker]) {
@@ -257,7 +257,7 @@ class DastSeeder
 
         foreach ($routes as $route) {
             $survey = $this->roroSurveyCreationHelper
-                ->createSurvey(new \DateTime('first day of last month midnight'), new OperatorRoute($operator->getId(), $route->getId()))
+                ->createSurvey(new \DateTimeImmutable('first day of last month midnight'), new OperatorRoute($operator->getId(), $route->getId()))
                 ->setState(SurveyStateInterface::STATE_IN_PROGRESS)
                 ->setIsActiveForPeriod(true)
                 ->setDataEntryMethod(IntroductionType::DATA_ENTRY_MANUAL_CHOICE)
@@ -280,8 +280,8 @@ class DastSeeder
         $user = (new PasscodeUser())->setUsername($username);
 
         $survey = (new DomesticSurvey())
-            ->setSurveyPeriodStart(new \DateTime('2021-05-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2021-05-10'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2021-05-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-05-10'))
             ->setIsNorthernIreland(true)
             ->setRegistrationMark($registrationMark)
             ->setPasscodeUser($user)
@@ -399,7 +399,7 @@ class DastSeeder
         $this->entityManager->flush();
 
         $survey = $this->roroSurveyCreationHelper
-            ->createSurvey(new \DateTime('first day of last month midnight'), new OperatorRoute($operator->getId(), $route->getId()))
+            ->createSurvey(new \DateTimeImmutable('first day of last month midnight'), new OperatorRoute($operator->getId(), $route->getId()))
             ->setState(SurveyStateInterface::STATE_IN_PROGRESS)
             ->setIsActiveForPeriod(true)
             ->setDataEntryMethod(IntroductionType::DATA_ENTRY_MANUAL_CHOICE)
@@ -422,8 +422,8 @@ class DastSeeder
         $company = (new Company())->setBusinessName('Dast International Ltd');
 
         $survey = (new InternationalSurvey())
-            ->setSurveyPeriodStart(new \DateTime('2021-05-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2021-05-10'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2021-05-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2021-05-10'))
             ->setPasscodeUser($user)
             ->setState(SurveyStateInterface::STATE_IN_PROGRESS)
             ->setCompany($company)
@@ -443,7 +443,7 @@ class DastSeeder
             ->setInitialDetailsSignedOff(true);
         $survey
             ->setResponse($response)
-            ->setResponseStartDate(new \DateTime());
+            ->setResponseStartDate(new \DateTimeImmutable());
 
         $vehicle = (new InternationalVehicle())
             ->setRegistrationMark($registrationMark)
@@ -457,8 +457,8 @@ class DastSeeder
 
         $trip = (new Trip())
             ->setVehicle($vehicle)
-            ->setOutboundDate(new \DateTime('2021-05-01'))
-            ->setReturnDate(new \DateTime('2021-05-03'))
+            ->setOutboundDate(new \DateTimeImmutable('2021-05-01'))
+            ->setReturnDate(new \DateTimeImmutable('2021-05-03'))
             ->setIsChangedBodyType(false)
             ->setIsSwappedTrailer(false)
             ->setOutboundUkPort('Dover')
@@ -514,7 +514,7 @@ class DastSeeder
             ->setReferenceNumber($reference)
             ->setInvitationAddress($this->address('Dast Invited Ltd', 'DA10 1AB'))
             ->setInvitationEmails("{$reference}@example.com")
-            ->setDispatchDate(new \DateTime('2021-06-01'))
+            ->setDispatchDate(new \DateTimeImmutable('2021-06-01'))
             ->setCompanyName('Dast Invited Ltd');
 
         $response = (new PreEnquiryResponse())

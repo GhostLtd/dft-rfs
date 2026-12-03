@@ -32,7 +32,7 @@ class YearAndWeek implements DateSeriesGeneratorInterface
      * @return \Generator<array>
      */
     #[\Override]
-    public function dateRangeGenerator(?\DateTime $minStart, ?\DateTime $maxStart): \Generator
+    public function dateRangeGenerator(?\DateTimeImmutable $minStart, ?\DateTimeImmutable $maxStart): \Generator
     {
         [$firstYear, $firstWeek] = $this->dateToParts($minStart);
         [$lastYear, $lastWeek] = $this->dateToParts($maxStart);

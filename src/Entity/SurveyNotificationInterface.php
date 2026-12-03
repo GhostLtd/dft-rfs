@@ -12,8 +12,8 @@ interface SurveyNotificationInterface
     public function setType(NotificationType $type): static;
     public function getChannel(): NotificationChannel;
     public function setChannel(NotificationChannel $channel): static;
-    public function getSentAt(): \DateTime;
-    public function setSentAt(\DateTime $sentAt): static;
+    public function getSentAt(): \DateTimeImmutable;
+    public function setSentAt(\DateTimeImmutable $sentAt): static;
     public function getSurvey(): ?SurveyNotificationsInterface;
     public function setSurvey(SurveyNotificationsInterface $survey): static;
 }

@@ -33,11 +33,12 @@ class AddSurveyType extends AbstractType implements DataTransformerInterface
                 'disabled' => $options['is_resend'],
             ])
             ->add('dispatchDate', Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => "admin.pre-enquiry.add.dispatch-date.label",
                 'help' => "admin.pre-enquiry.add.dispatch-date.help",
                 'label_attr' => ['class' => 'govuk-label--s'],
                 'disabled' => $options['is_resend'],
-                'data' => new \DateTime(),
+                'data' => new \DateTimeImmutable(),
             ])
             ->add('invitationEmails', Gds\EmailType::class, [
                 'label' => "admin.pre-enquiry.add.invitation-email.label",

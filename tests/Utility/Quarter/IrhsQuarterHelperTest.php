@@ -11,17 +11,17 @@ class IrhsQuarterHelperTest extends TestCase
     public static function dataGetStartOfQuarterOffset(): array
     {
         return [
-            [new \DateTime('2025-11-01'), 0, new \DateTime('2025-09-28')],
+            [new \DateTimeImmutable('2025-11-01'), 0, new \DateTimeImmutable('2025-09-28')],
 
-            [new \DateTime('2025-11-01'), -1, new \DateTime('2025-06-29')],
-            [new \DateTime('2025-09-21'), -1, new \DateTime('2025-03-30')],
-            [new \DateTime('2025-05-10'), -1, new \DateTime('2024-12-29')],
-            [new \DateTime('2025-01-29'), -1, new \DateTime('2024-09-29')],
+            [new \DateTimeImmutable('2025-11-01'), -1, new \DateTimeImmutable('2025-06-29')],
+            [new \DateTimeImmutable('2025-09-21'), -1, new \DateTimeImmutable('2025-03-30')],
+            [new \DateTimeImmutable('2025-05-10'), -1, new \DateTimeImmutable('2024-12-29')],
+            [new \DateTimeImmutable('2025-01-29'), -1, new \DateTimeImmutable('2024-09-29')],
       ];
     }
 
     #[DataProvider('dataGetStartOfQuarterOffset')]
-    public function testGetStartOfQuarterOffset(\DateTime $currentDate, int $deltaQuarter, \DateTime $expectedDate): void
+    public function testGetStartOfQuarterOffset(\DateTimeImmutable $currentDate, int $deltaQuarter, \DateTimeImmutable $expectedDate): void
     {
         $helper =  new IrhsQuarterHelper();
         $actualDate = $helper->getStartOfQuarterOffset($deltaQuarter, $currentDate);
@@ -48,7 +48,7 @@ class IrhsQuarterHelperTest extends TestCase
     {
         $helper =  new IrhsQuarterHelper();
 
-        $expectedDateRange = array_map(fn($v) => new \DateTime($v), $expectedDateRange);
+        $expectedDateRange = array_map(fn($v) => new \DateTimeImmutable($v), $expectedDateRange);
         $dateRange = $helper->getDateRangeForYearAndQuarter($year, $quarter);
         $this->assertEquals($expectedDateRange, $dateRange);
     }
@@ -77,7 +77,7 @@ class IrhsQuarterHelperTest extends TestCase
     public function testGetQuarterAndYear(string $date, int $expectedQuarter, int $expectedYear)
     {
         $helper =  new IrhsQuarterHelper();
-        $quarterAndYear = $helper->getQuarterAndYear(new \DateTime($date));
+        $quarterAndYear = $helper->getQuarterAndYear(new \DateTimeImmutable($date));
         $this->assertEquals([$expectedQuarter, $expectedYear], $quarterAndYear);
     }
 }

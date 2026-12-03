@@ -35,7 +35,7 @@ class TripStateTest extends AbstractWorkflowTestCase
         $this->survey = (new Survey())
             ->setResponse($surveyResponse)
             ->setSurveyPeriodStart(
-                (new \DateTime(Survey::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . ' midnight'))
+                (new \DateTimeImmutable(Survey::DISABLE_TRIP_DISTANCE_FROM_SURVEY_PERIOD_START_DATE . ' midnight'))
                     ->modify('-1 day')
             );
         $this->workflowState = (new TripState())

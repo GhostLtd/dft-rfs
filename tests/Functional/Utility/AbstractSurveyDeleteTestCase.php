@@ -29,11 +29,11 @@ abstract class AbstractSurveyDeleteTestCase extends AbstractFunctionalTestCase
     {
         $this->loadFixtures($this->getFixtures());
 
-        $survey = $this->createSurveyFixture(new \DateTime($surveyPeriodEnd));
+        $survey = $this->createSurveyFixture(new \DateTimeImmutable($surveyPeriodEnd));
         $surveyId = $survey->getId();
 
         $this->deleteUtility
-            ->setCurrentDateForTesting(new \DateTime($currentDate))
+            ->setCurrentDateForTesting(new \DateTimeImmutable($currentDate))
             ->deleteOldSurveys();
 
 
@@ -52,7 +52,7 @@ abstract class AbstractSurveyDeleteTestCase extends AbstractFunctionalTestCase
         return [UserFixtures::class];
     }
 
-    abstract protected function createSurveyFixture(\DateTime $date): SurveyInterface|RoRoSurvey;
+    abstract protected function createSurveyFixture(\DateTimeImmutable $date): SurveyInterface|RoRoSurvey;
 
     abstract protected function surveyExists(string $surveyId): bool;
 }

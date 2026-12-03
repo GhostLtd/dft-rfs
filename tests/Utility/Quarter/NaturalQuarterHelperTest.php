@@ -11,17 +11,17 @@ class NaturalQuarterHelperTest extends TestCase
     public static function dataGetStartOfQuarterOffset(): array
     {
         return [
-            [new \DateTime('2024-11-01'), 0, new \DateTime('2024-10-01')],
+            [new \DateTimeImmutable('2024-11-01'), 0, new \DateTimeImmutable('2024-10-01')],
 
-            [new \DateTime('2024-11-01'), -1, new \DateTime('2024-07-01')],
-            [new \DateTime('2024-09-21'), -1, new \DateTime('2024-04-01')],
-            [new \DateTime('2024-05-10'), -1, new \DateTime('2024-01-01')],
-            [new \DateTime('2024-01-29'), -1, new \DateTime('2023-10-01')],
+            [new \DateTimeImmutable('2024-11-01'), -1, new \DateTimeImmutable('2024-07-01')],
+            [new \DateTimeImmutable('2024-09-21'), -1, new \DateTimeImmutable('2024-04-01')],
+            [new \DateTimeImmutable('2024-05-10'), -1, new \DateTimeImmutable('2024-01-01')],
+            [new \DateTimeImmutable('2024-01-29'), -1, new \DateTimeImmutable('2023-10-01')],
       ];
     }
 
     #[DataProvider('dataGetStartOfQuarterOffset')]
-    public function testGetStartOfQuarterOffset(\DateTime $currentDate, int $deltaQuarter, \DateTime $expectedDate): void
+    public function testGetStartOfQuarterOffset(\DateTimeImmutable $currentDate, int $deltaQuarter, \DateTimeImmutable $expectedDate): void
     {
         $helper =  new NaturalQuarterHelper();
         $actualDate = $helper->getStartOfQuarterOffset($deltaQuarter, $currentDate);
@@ -47,7 +47,7 @@ class NaturalQuarterHelperTest extends TestCase
     {
         $helper =  new NaturalQuarterHelper();
 
-        $expectedDateRange = array_map(fn($v) => new \DateTime($v), $expectedDateRange);
+        $expectedDateRange = array_map(fn($v) => new \DateTimeImmutable($v), $expectedDateRange);
         $dateRange = $helper->getDateRangeForYearAndQuarter($year, $quarter);
         $this->assertEquals($expectedDateRange, $dateRange);
     }
@@ -76,7 +76,7 @@ class NaturalQuarterHelperTest extends TestCase
     public function testGetQuarterAndYear(string $date, int $expectedQuarter, int $expectedYear)
     {
         $helper =  new NaturalQuarterHelper();
-        $quarterAndYear = $helper->getQuarterAndYear(new \DateTime($date));
+        $quarterAndYear = $helper->getQuarterAndYear(new \DateTimeImmutable($date));
         $this->assertEquals([$expectedQuarter, $expectedYear], $quarterAndYear);
     }
 }

@@ -28,8 +28,8 @@ class MaintenanceWarningRepository extends ServiceEntityRepository
             ->orderBy('maintenanceWarning.start', 'DESC')
             ->setMaxResults(1)
             ->setParameters(new ArrayCollection([
-                new Parameter('now', (new \DateTime())->modify('-15 minutes')),
-                new Parameter('future', (new \DateTime())->modify($warningPeriodDateModifier))
+                new Parameter('now', (new \DateTimeImmutable())->modify('-15 minutes')),
+                new Parameter('future', (new \DateTimeImmutable())->modify($warningPeriodDateModifier))
             ]))
             ->getQuery()
             ->getOneOrNullResult();

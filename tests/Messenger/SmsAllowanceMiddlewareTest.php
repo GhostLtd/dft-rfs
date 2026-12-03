@@ -84,11 +84,11 @@ class SmsAllowanceMiddlewareTest extends KernelTestCase
     private function queueSms(string $queuedAt, int $cap, int $perNumberCap = 5): SurveyNotification
     {
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2026-08-01'))->setSurveyPeriodEnd(new \DateTime('2026-08-07'))
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-01'))->setSurveyPeriodEnd(new \DateTimeImmutable('2026-08-07'))
             ->setIsNorthernIreland(false)->setRegistrationMark('AB12CDE')
             ->setPasscodeUser((new PasscodeUser())->setUsername('sms-test')->setPlainPassword('x'))
             ->setState(SurveyStateInterface::STATE_IN_PROGRESS);
-        $row = (new SurveyNotification())->setType(NotificationType::IN_PROGRESS_REMINDER_1)->setChannel(NotificationChannel::SMS)->setSentAt(new \DateTime($queuedAt));
+        $row = (new SurveyNotification())->setType(NotificationType::IN_PROGRESS_REMINDER_1)->setChannel(NotificationChannel::SMS)->setSentAt(new \DateTimeImmutable($queuedAt));
         $survey->addNotification($row);
         $this->entityManager->persist($survey);
         $this->entityManager->persist($row);

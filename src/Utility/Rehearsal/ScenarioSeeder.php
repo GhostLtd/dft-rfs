@@ -182,10 +182,10 @@ class ScenarioSeeder
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 
-        $periodStart = \DateTime::createFromImmutable($london->modify('first day of last month')->setTime(0, 0));
+        $periodStart = $london->modify('first day of last month')->setTime(0, 0);
         foreach ([['roro:r1-due', $routes[0]], ['roro:r2-due', $routes[1]]] as [$name, $route]) {
             $scenario = ScenarioCatalogue::byName($name);
-            $survey = $this->roroSurveyCreationHelper->createSurvey(clone $periodStart, new OperatorRoute($operator->getId(), $route->getId()));
+            $survey = $this->roroSurveyCreationHelper->createSurvey($periodStart, new OperatorRoute($operator->getId(), $route->getId()));
             $survey->setState($scenario->state);
             $this->entityManager->persist($survey);
             foreach ($scenario->history as [$type, $daysAgo]) {
@@ -212,7 +212,7 @@ class ScenarioSeeder
         $survey = (new DomesticSurvey())
             ->setRegistrationMark($scenario->registrationMark)
             ->setIsNorthernIreland(false)
-            ->setSurveyPeriodStart((clone $end)->modify('-6 days'))
+            ->setSurveyPeriodStart($end->modify('-6 days'))
             ->setSurveyPeriodEnd($end);
         if ($scenario->state !== null) {
             $survey->setState($scenario->state);
@@ -247,7 +247,7 @@ class ScenarioSeeder
         $survey = (new InternationalSurvey())
             ->setCompany($company)
             ->setReferenceNumber((string) $scenario->reference)
-            ->setSurveyPeriodStart((clone $end)->modify('-6 days'))
+            ->setSurveyPeriodStart($end->modify('-6 days'))
             ->setSurveyPeriodEnd($end);
         if ($scenario->state !== null) {
             $survey->setState($scenario->state);
@@ -320,13 +320,13 @@ class ScenarioSeeder
     /**
      * Returns the scenario's survey end date, relative to today or the configured reminder start date.
      */
-    private function scenarioPeriodEnd(Scenario $scenario, \DateTimeImmutable $london, \DateTimeImmutable $from): \DateTime
+    private function scenarioPeriodEnd(Scenario $scenario, \DateTimeImmutable $london, \DateTimeImmutable $from): \DateTimeImmutable
     {
         $date = $scenario->periodEndAtFrom !== null
             ? $from->modify("{$scenario->periodEndAtFrom} days")
             : $london->modify(($scenario->periodEndDays ?? 14).' days');
 
-        return new \DateTime($date->format('Y-m-d'));
+        return new \DateTimeImmutable($date->format('Y-m-d'));
     }
 
     /**
@@ -337,8 +337,8 @@ class ScenarioSeeder
         return (new LongAddress())->setLine1($scenario->addressLine1())->setLine2(self::LINE_2)->setPostcode(self::POSTCODE);
     }
 
-    private function daysAgo(\DateTimeImmutable $london, int $days): \DateTime
+    private function daysAgo(\DateTimeImmutable $london, int $days): \DateTimeImmutable
     {
-        return \DateTime::createFromImmutable($london->sub(new \DateInterval("P{$days}D")));
+        return $london->sub(new \DateInterval("P{$days}D"));
     }
 }

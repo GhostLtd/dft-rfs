@@ -100,7 +100,7 @@ class AlphagovNotifyMessengerSubscriber implements EventSubscriberInterface
             ->setData($apiResponseData)
             ->setRecipient($message->getRecipient())
             ->setRecipientHash($message->getRecipientHash())
-            ->setTimestamp(new \DateTime());
+            ->setTimestamp(new \DateTimeImmutable());
         $this->entityManager->persist($notifyApiResponse);
 
         $survey = null;

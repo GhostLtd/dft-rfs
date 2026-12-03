@@ -101,7 +101,7 @@ class NotificationSenderTest extends TestCase
         self::assertSame(SurveyNotification::class, $email->getOriginatingEntityClass());
         self::assertNull($email->getOriginatingEntityId(), 'no persist in a unit test, so no id yet');
         $row = $survey->getNotificationsOfType(NotificationType::REMINDER_1)[0];
-        self::assertEquals(new \DateTime('2026-09-10 09:00:00', new \DateTimeZone('Europe/London')), $row->getSentAt());
+        self::assertEquals(new \DateTimeImmutable('2026-09-10 09:00:00', new \DateTimeZone('Europe/London')), $row->getSentAt());
     }
 
     public function testNothingDispatchedRecordsNothing(): void
@@ -163,7 +163,7 @@ class NotificationSenderTest extends TestCase
         }
 
         $letterRow = $survey->getNotificationsOfType(NotificationType::INVITE, NotificationChannel::LETTER)[0];
-        self::assertEquals(new \DateTime('2026-09-10 13:00:00', new \DateTimeZone('Europe/London')), $letterRow->getSentAt(), 'sent_at = now + delay');
+        self::assertEquals(new \DateTimeImmutable('2026-09-10 13:00:00', new \DateTimeZone('Europe/London')), $letterRow->getSentAt(), 'sent_at = now + delay');
 
         // The Notify reference still names the survey, exactly as the bundle builds it when the survey is the
         // originating entity, even though the originating entity is now the notification row.

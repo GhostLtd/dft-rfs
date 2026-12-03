@@ -23,8 +23,8 @@ class NotifyApiResponse
     #[ORM\Column(type: Types::JSON)]
     private array $data = [];
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?\DateTime $timestamp = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private ?\DateTimeImmutable $timestamp = null;
 
     /**
      * A hash of the recipient (i.e. address, sms or email -> unique string)
@@ -87,12 +87,12 @@ class NotifyApiResponse
         return $this;
     }
 
-    public function getTimestamp(): ?\DateTime
+    public function getTimestamp(): ?\DateTimeImmutable
     {
         return $this->timestamp;
     }
 
-    public function setTimestamp(\DateTime $timestamp): self
+    public function setTimestamp(\DateTimeImmutable $timestamp): self
     {
         $this->timestamp = $timestamp;
         return $this;

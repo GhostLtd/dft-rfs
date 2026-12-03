@@ -23,13 +23,13 @@ class PreEnquiryRepositoryOverdueTest extends AbstractRepositoryTestCase
         $this->loadFixtures([]);
 
         // (a) invited 30 days ago, never resent - overdue
-        $this->createPreEnquiry('11111', [new \DateTime('-30 days')]);
+        $this->createPreEnquiry('11111', [new \DateTimeImmutable('-30 days')]);
 
         // (b) invited 30 days ago, then resent yesterday - the latest invite is recent, so not overdue
-        $this->createPreEnquiry('22222', [new \DateTime('-30 days'), new \DateTime('-1 day')]);
+        $this->createPreEnquiry('22222', [new \DateTimeImmutable('-30 days'), new \DateTimeImmutable('-1 day')]);
 
         // (c) invited yesterday only - not overdue
-        $this->createPreEnquiry('33333', [new \DateTime('-1 day')]);
+        $this->createPreEnquiry('33333', [new \DateTimeImmutable('-1 day')]);
 
         $repo = $this->getRepository(PreEnquiry::class);
         $this->assertInstanceOf(PreEnquiryRepository::class, $repo);
@@ -38,7 +38,7 @@ class PreEnquiryRepositoryOverdueTest extends AbstractRepositoryTestCase
     }
 
     /**
-     * @param \DateTime[] $inviteSentDates
+     * @param \DateTimeImmutable[] $inviteSentDates
      */
     private function createPreEnquiry(string $referenceNumber, array $inviteSentDates): void
     {

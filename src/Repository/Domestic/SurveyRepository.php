@@ -8,7 +8,7 @@ use App\Entity\SurveyStateInterface;
 use App\Repository\DashboardStatsTrait;
 use App\Repository\SurveyDeletionInterface;
 use App\Utility\Quarter\CsrgtQuarterHelper;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Query\Parameter;
@@ -150,7 +150,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->andWhere('s.surveyPeriodEnd < :now')
             ->andWhere('s.state IN (:activeStates)')
             ->setParameters(new ArrayCollection([
-                new Parameter('now', new DateTime()),
+                new Parameter('now', new DateTimeImmutable()),
                 new Parameter('activeStates', SurveyStateInterface::ACTIVE_STATES),
                 new Parameter('isNorthernIreland', $isNortherIreland),
             ]))
@@ -185,7 +185,7 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->getSingleResult();
     }
 
-    public function getSurveysForDeletion(\DateTime $before): array
+    public function getSurveysForDeletion(\DateTimeImmutable $before): array
     {
         return $this->createQueryBuilder('survey')
             ->select('survey, response, days, stops, summary, notes')

@@ -41,7 +41,7 @@ class SurveyFixtures extends Fixture implements DependentFixtureInterface
 
         $operatorRoute = new OperatorRoute($operator->getId(), $route->getId());
 
-        $survey = $this->surveyCreationHelper->createSurvey(new \DateTime($date), $operatorRoute);
+        $survey = $this->surveyCreationHelper->createSurvey(new \DateTimeImmutable($date), $operatorRoute);
         $this->setReference($surveyRef, $survey);
 
         return $survey;

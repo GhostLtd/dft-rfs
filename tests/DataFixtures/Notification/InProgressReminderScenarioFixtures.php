@@ -36,8 +36,8 @@ class InProgressReminderScenarioFixtures extends Fixture
 
         $make = function (string $ref, array $notifications = [], ?string $periodEnd = '2026-08-31', string $state = SurveyStateInterface::STATE_IN_PROGRESS, ?string $telephone = null, ?string $invitationEmails = 'inv@example.com') use ($manager, &$code1): Survey {
             $survey = (new Survey())
-                ->setSurveyPeriodStart(new \DateTime('2026-08-01'))
-                ->setSurveyPeriodEnd($periodEnd === null ? null : new \DateTime($periodEnd))
+                ->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-01'))
+                ->setSurveyPeriodEnd($periodEnd === null ? null : new \DateTimeImmutable($periodEnd))
                 ->setIsNorthernIreland(false)
                 ->setRegistrationMark(strtoupper(substr(md5($ref), 0, 7)))
                 ->setPasscodeUser((new PasscodeUser())->setUsername((string) ++$code1)->setPlainPassword('test'))
@@ -50,7 +50,7 @@ class InProgressReminderScenarioFixtures extends Fixture
             }
 
             foreach ($notifications as [$type, $sentAt]) {
-                $n = (new SurveyNotification())->setType($type)->setChannel(NotificationChannel::EMAIL)->setSentAt(new \DateTime($sentAt));
+                $n = (new SurveyNotification())->setType($type)->setChannel(NotificationChannel::EMAIL)->setSentAt(new \DateTimeImmutable($sentAt));
                 $survey->addNotification($n);
                 $manager->persist($n);
             }
@@ -99,7 +99,7 @@ class InProgressReminderScenarioFixtures extends Fixture
             ->setUsername('fixtures')
             ->setEntityClass(Survey::class)
             ->setEntityId($startedRecently->getId())
-            ->setTimestamp(new \DateTime('2026-09-07 10:00'))
+            ->setTimestamp(new \DateTimeImmutable('2026-09-07 10:00'))
             ->setData(['from' => SurveyStateInterface::STATE_INVITATION_SENT, 'to' => SurveyStateInterface::STATE_IN_PROGRESS]));
         $manager->flush();
 

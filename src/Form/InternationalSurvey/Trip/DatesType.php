@@ -20,6 +20,7 @@ class DatesType extends AbstractType
     {
         $builder
             ->add($fieldName, Gds\DateType::class, [
+                'input' => 'datetime_immutable',
                 'label' => "{$prefix}.label",
                 'help' => "{$prefix}.help",
                 'label_attr' => ['class' => 'govuk-fieldset__legend--s'],

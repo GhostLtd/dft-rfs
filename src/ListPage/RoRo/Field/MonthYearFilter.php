@@ -37,14 +37,12 @@ class MonthYearFilter extends Simple implements FilterableInterface
 
         if (isset($formData['month'])) {
             $yearAndMonth = $formData['year'].'-'.$formData['month'];
-            $start = \DateTime::createFromFormat('!Y-m', $yearAndMonth);
-            $end = \DateTime::createFromFormat('!Y-m', $yearAndMonth);
-            $end->modify('+1 month');
+            $start = \DateTimeImmutable::createFromFormat('!Y-m', $yearAndMonth);
+            $end = $start->modify('+1 month');
         } else {
             $year = $formData['year'];
-            $start = \DateTime::createFromFormat('!Y', $year);
-            $end = \DateTime::createFromFormat('!Y', $year);
-            $end->modify('+1 year');
+            $start = \DateTimeImmutable::createFromFormat('!Y', $year);
+            $end = $start->modify('+1 year');
         }
 
         return $queryBuilder

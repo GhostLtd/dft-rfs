@@ -25,8 +25,8 @@ class ReminderScenarioFixtures extends Fixture
         $code1 = 11000000;
         $make = function (string $ref, string $state, array $notifications, string $periodEnd = '2026-08-31') use ($manager, &$code1): Survey {
             $survey = (new Survey())
-                ->setSurveyPeriodStart(new \DateTime('2026-08-25'))
-                ->setSurveyPeriodEnd(new \DateTime($periodEnd))
+                ->setSurveyPeriodStart(new \DateTimeImmutable('2026-08-25'))
+                ->setSurveyPeriodEnd(new \DateTimeImmutable($periodEnd))
                 ->setIsNorthernIreland(false)
                 ->setRegistrationMark(strtoupper(substr(md5($ref), 0, 7)))
                 ->setInvitationEmails('inv@example.com')
@@ -34,7 +34,7 @@ class ReminderScenarioFixtures extends Fixture
                 ->setState($state);
 
             foreach ($notifications as [$type, $sentAt]) {
-                $n = (new SurveyNotification())->setType($type)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTime($sentAt));
+                $n = (new SurveyNotification())->setType($type)->setChannel(NotificationChannel::LETTER)->setSentAt(new \DateTimeImmutable($sentAt));
                 $survey->addNotification($n);
                 $manager->persist($n);
             }

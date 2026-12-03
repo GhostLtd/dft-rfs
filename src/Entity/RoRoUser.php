@@ -30,8 +30,8 @@ class RoRoUser implements ApiResponseInterface, UserInterface, PasswordAuthentic
     private ?string $username = null;
 
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $lastLogin = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $lastLogin = null;
 
     #[ORM\JoinColumn(nullable: false)]
     #[ORM\ManyToOne(targetEntity: Operator::class, inversedBy: 'users')]
@@ -104,12 +104,12 @@ class RoRoUser implements ApiResponseInterface, UserInterface, PasswordAuthentic
     {
     }
 
-    public function getLastLogin(): ?\DateTime
+    public function getLastLogin(): ?\DateTimeImmutable
     {
         return $this->lastLogin;
     }
 
-    public function setLastLogin(?\DateTime $lastLogin): self
+    public function setLastLogin(?\DateTimeImmutable $lastLogin): self
     {
         $this->lastLogin = $lastLogin;
         return $this;

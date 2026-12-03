@@ -27,7 +27,7 @@ class DomesticReminders extends AbstractSurveyReminders
 
         $qb = $this->entityManager->createQueryBuilder()->select('s')->from(Survey::class, 's')
             ->where('s.state IN (:notStarted)')->setParameter('notStarted', self::NOT_STARTED)
-            ->andWhere('s.surveyPeriodEnd <= :periodEndCutoff')->setParameter('periodEndCutoff', \DateTime::createFromImmutable($cutoff));
+            ->andWhere('s.surveyPeriodEnd <= :periodEndCutoff')->setParameter('periodEndCutoff', $cutoff);
         $this->rows->withoutNotification($qb, 's', SurveyNotification::class, NotificationType::REMINDER_1);
         $this->rows->withoutNotification($qb, 's', SurveyNotification::class, NotificationType::REMINDER_2);
         $this->rows->withLatestNotificationBy($qb, 's', SurveyNotification::class, NotificationType::INVITE, $cutoff);

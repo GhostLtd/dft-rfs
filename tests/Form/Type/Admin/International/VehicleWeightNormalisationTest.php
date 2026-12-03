@@ -96,8 +96,8 @@ class VehicleWeightNormalisationTest extends AbstractTypeTestCase
     {
         // Survey period after 2024-09-17 → trip distance disabled → simplest admin form shape.
         $survey = (new Survey())
-            ->setSurveyPeriodStart(new \DateTime('2026-01-01'))
-            ->setSurveyPeriodEnd(new \DateTime('2026-01-14'));
+            ->setSurveyPeriodStart(new \DateTimeImmutable('2026-01-01'))
+            ->setSurveyPeriodEnd(new \DateTimeImmutable('2026-01-14'));
         $response = new SurveyResponse();
         $survey->setResponse($response);
 

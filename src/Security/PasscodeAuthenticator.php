@@ -74,7 +74,7 @@ class PasscodeAuthenticator extends AbstractLoginFormAuthenticator
     {
         /** @var PasscodeUser $user */
         $user = $token->getUser();
-        $user->setLastLogin(new \DateTime());
+        $user->setLastLogin(new \DateTimeImmutable());
         $this->entityManager->flush();
 
         $roles = $user->getRoles();

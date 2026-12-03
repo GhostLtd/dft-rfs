@@ -30,7 +30,7 @@ class ResponseStillActiveFixtures extends Fixture implements DependentFixtureInt
 
         $survey
             ->setResponse($response)
-            ->setResponseStartDate(new \DateTime());
+            ->setResponseStartDate(new \DateTimeImmutable());
 
         $this->setReference('response:int', $response);
 
