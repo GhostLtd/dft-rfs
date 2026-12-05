@@ -8,6 +8,7 @@ services:
 
     App\Utility\AlphagovNotify\PersonalisationHelper: ~
     App\Utility\Cleanup\PersonalDataCleanupUtility: ~
+    App\Utility\Cleanup\LeftoverSweeper: ~
     App\Utility\UrlSigner: ~
 
     # Records DB connections/queries while a test has it switched on (inert otherwise)

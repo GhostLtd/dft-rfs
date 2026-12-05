@@ -41,6 +41,7 @@ class SurveyDeleteUtility
         protected InternationalDeleteHelper $internationalDeleteHelper,
         protected PreEnquiryDeleteHelper    $preEnquiryDeleteHelper,
         protected RoRoDeleteHelper          $roroDeleteHelper,
+        protected LeftoverSweeper           $leftoverSweeper,
     ) {
         $this->currentDate = new \DateTimeImmutable();
     }
@@ -112,6 +113,36 @@ class SurveyDeleteUtility
         );
 
         return $total;
+    }
+
+    /**
+     * Deletes what only existed for deleted surveys (see LeftoverSweeper). Every sweep runs, even if one fails.
+     *
+     * @throws \RuntimeException Naming the sweeps that failed, each also logged
+     */
+    public function sweepLeftovers(): void
+    {
+        $module = "Sweep cleanup leftovers";
+        $sweeps = [
+            'unlinked Notify API responses' => fn() => $this->leftoverSweeper->deleteUnlinkedNotifyApiResponses($this->currentDate->modify('-1 day')),
+            'international companies without a survey' => fn() => $this->leftoverSweeper->deleteUnusedInternationalCompanies(),
+        ];
+
+        $failed = [];
+        foreach ($sweeps as $name => $sweep) {
+            $started = microtime(true);
+            try {
+                $count = $sweep();
+                $this->logger->notice(sprintf('[%s] Deleted %d %s in %.1f s', $module, $count, $name, microtime(true) - $started));
+            } catch (\Throwable $e) {
+                $failed[] = $name;
+                $this->logger->error("[{$module}] Failed to delete {$name}", ['exception' => $e]);
+            }
+        }
+
+        if ($failed !== []) {
+            throw new \RuntimeException('Failed to delete ' . implode(' and ', $failed));
+        }
     }
 
     public function getRepositoryForSurveyClass(string $surveyClass): EntityRepository&SurveyDeletionInterface

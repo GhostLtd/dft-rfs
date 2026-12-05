@@ -32,6 +32,8 @@ class CleanupSurveysCommand extends Command
 
         try {
             $total = $this->deleteUtility->deleteOldSurveys();
+            // Only once the surveys' batches have committed: a failed sweep leaves their deletion standing
+            $this->deleteUtility->sweepLeftovers();
         }
         catch(\Exception $e) {
             $io->error($e->getMessage());

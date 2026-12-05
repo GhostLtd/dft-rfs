@@ -3,6 +3,7 @@
 namespace App\Tests\Utility\Cleanup;
 
 use App\Repository\SurveyDeletionInterface;
+use App\Utility\Cleanup\LeftoverSweeper;
 use App\Utility\Cleanup\QuarterHelperInterface;
 use App\Utility\Cleanup\SurveyDeleteUtility;
 use App\Utility\Domestic\DeleteHelper as DomesticDeleteHelper;
@@ -49,6 +50,7 @@ class SurveyDeleteUtilityTransactionTest extends TestCase
             $this->createStub(InternationalDeleteHelper::class),
             $this->createStub(PreEnquiryDeleteHelper::class),
             $this->createStub(RoRoDeleteHelper::class),
+            $this->createStub(LeftoverSweeper::class),
         );
     }
 

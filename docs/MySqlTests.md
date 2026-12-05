@@ -41,7 +41,7 @@ can overlap. The CI job is the same command.
 | Views: every view has rows; derived columns are right | `ViewsTest` (data from `tests/DataFixtures/MySQL/ViewCoverageFixtures.php`), `DomesticWeekNumbersTest` |
 | SQL functions match the PHP they mirror | `StoredFunctionsTest` |
 | Foreign keys enforced as in production (the HGV-zero crash) | `DataConsistencyListenerCrashRegressionTest` |
-| MySQL-only SQL | `NotificationInterceptionDvlaImportTest` (DELETE … JOIN), `ReportsTest` (WEEK/YEAR/MONTH, under `ONLY_FULL_GROUP_BY`), `OnHireStatsProviderTest` (IF/CAST), `UnapprovalsReportTest` (GROUP_CONCAT), `SessionRollbackTest` (the session cleanup after rolling back past the immutable dates release, under the app's session lock) |
+| MySQL-only SQL | `NotificationInterceptionDvlaImportTest` (DELETE … JOIN), `ReportsTest` (WEEK/YEAR/MONTH, under `ONLY_FULL_GROUP_BY`), `OnHireStatsProviderTest` (IF/CAST), `UnapprovalsReportTest` (GROUP_CONCAT), `SessionRollbackTest` (the session cleanup after rolling back past the immutable dates release, under the app's session lock), `CleanupLeftoversTest` (the survey cleanup's sweeps: their Notify response owners match the schema's foreign keys) |
 | Behaviour that differs from SQLite | `OperatorGroupMatchingTest` (case- and accent-insensitive collation) |
 | Existing SQLite tests re-run on MySQL | the reminder selection tests, `OperatorGroupRepositoryTest`, `AuditLogStateQueriesTest` (JSON), the SMS allowance/cap tests (thin subclasses) |
 | Database-backed infrastructure | `InfrastructureTest` (Messenger doctrine transport, lock store; single process, not concurrency) |
