@@ -4,6 +4,7 @@ namespace App\Utility;
 
 use App\Entity\Domestic\Survey as DomesticSurvey;
 use App\Entity\International\Survey as InternationalSurvey;
+use App\Entity\PreEnquiry\PreEnquiry;
 use App\Entity\NotificationInterception;
 use App\Entity\SurveyInterface;
 use App\Entity\SurveyManualReminderInterface;
@@ -46,6 +47,8 @@ class NotificationInterceptionService
         $businessName = match(true) {
             $survey instanceof DomesticSurvey => $survey->getInvitationAddress()->getLine1(),
             $survey instanceof InternationalSurvey => $survey->getCompany()->getBusinessName(),
+            // Interceptions only hold CSRGT, IRHS and DVLA emails
+            $survey instanceof PreEnquiry => null,
             default => throw new \InvalidArgumentException(sprintf('Unexpected survey class "%s"', get_class($survey))),
         };
         if (!$businessName) {
