@@ -19,19 +19,40 @@ Runs on every push and pull request, and can be started by hand from the Actions
 
 ## Dependency audits (`audit.yml`)
 
-Runs when `composer.lock`, `yarn.lock`, `screenshots/yarn.lock` or the audit workflow and its summary script change,
+Runs when `composer.lock`, `yarn.lock`, `screenshots/yarn.lock`, the audit workflow, its summary script or the yarn
+exceptions file change,
 every Monday morning (new advisories turn up without any change here), and by hand. It's a separate workflow so that a newly published advisory doesn't turn the
 test results red.
 
 | Job | What it runs | Run it locally | Fails on |
 |---|---|---|---|
 | `php-audit` | `composer audit` on `composer.lock` | `composer audit --locked --abandoned=report` | any advisory. Abandoned packages are listed but don't fail it. |
-| `js-audit` | `yarn npm audit --all --recursive` for the asset build (`/`) and the screenshot tool (`screenshots/`) | `yarn npm audit --all --recursive` (in each directory) | only an audit that didn't run. Advisories are report-only. |
+| `js-audit` | `yarn npm audit --all --recursive` for the asset build (`/`) and the screenshot tool (`screenshots/`) | `yarn npm audit --all --recursive` (in each directory) | a `high` or `critical` advisory that isn't accepted (below), or an audit that didn't run. `moderate` and lower are listed but don't fail it. |
 
 The yarn audit includes devDependencies on purpose: almost everything in `package.json` is one, including libraries
 that end up in the shipped bundles, so `--environment production` would hide them. Its advisories are listed in the
-job summary (`.github/scripts/yarn-audit-summary.mjs`) until the current backlog is triaged. To make it blocking,
-have that script exit 1 when an advisory is `high` or `critical`.
+job summary (`.github/scripts/yarn-audit-summary.mjs`), each with its ID and whether it fails the job. Run without
+`--recursive`, the audit checks only the packages named in `package.json`, and misses nearly everything.
+
+### Accepting an advisory there's no fix for yet
+
+Update the package if a fixed version exists (`yarn up -R <package>`, or `composer update <package>
+--with-dependencies`). If none does yet, and the advisory doesn't affect how we use the package, accept it for a
+limited time rather than leave the audit red:
+
+- **Yarn:** add it to `.github/yarn-audit-exceptions.json` (shared by both audits), with the advisory ID from the
+  job summary, why it's acceptable, and an expiry date:
+
+  ```json
+  [{"id": 1251785, "package": "tar", "reason": "No fixed node-gyp yet; build-time only, never extracts untrusted archives", "until": "2027-01-31"}]
+  ```
+
+  It's still listed, as accepted. Once `until` has passed, it fails the job again, so it gets looked at again rather
+  than forgotten. An entry without a reason or a valid date fails the job, and one that no longer matches anything is
+  noted in the log, to be removed.
+- **Composer:** add it to `config.audit.ignore` in `composer.json`, keyed by advisory or CVE ID, with the reason as
+  the value. Composer has no expiry date, so put the date to look again in the reason, and remove the entry once the
+  fix is out.
 
 ## Screenshots (`screenshots.yml`)
 
