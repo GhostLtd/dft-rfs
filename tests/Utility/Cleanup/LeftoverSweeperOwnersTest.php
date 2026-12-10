@@ -31,4 +31,14 @@ class LeftoverSweeperOwnersTest extends KernelTestCase
 
         $this->assertEqualsCanonicalizing(LeftoverSweeper::NOTIFY_API_RESPONSE_OWNERS, $joinTables);
     }
+
+    public function testTheAuditSweepsTablesAreTheSurveyTypesTables(): void
+    {
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $this->assertInstanceOf(EntityManagerInterface::class, $entityManager);
+
+        foreach (LeftoverSweeper::AUDITED_SURVEY_TABLES as $class => $table) {
+            $this->assertSame($table, $entityManager->getClassMetadata($class)->getTableName(), $class);
+        }
+    }
 }

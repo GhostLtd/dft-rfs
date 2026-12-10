@@ -46,14 +46,18 @@ class SurveyDeleteUtilitySweepTest extends TestCase
     {
         $this->utility->setCurrentDateForTesting(new \DateTimeImmutable('2026-12-04 10:00'));
         $this->sweeper->expects($this->once())->method('deleteUnlinkedNotifyApiResponses')
-            ->with(new \DateTimeImmutable('2026-12-03 10:00'))
+            ->with(new \DateTimeImmutable('2026-12-02 10:00'))
             ->willReturn(26309);
         $this->sweeper->expects($this->once())->method('deleteUnusedInternationalCompanies')->willReturn(8752);
+        $this->sweeper->expects($this->once())->method('deleteOrphanedAuditLogEntries')
+            ->with(new \DateTimeImmutable('2026-12-02 10:00'))
+            ->willReturn(3);
 
         $this->utility->sweepLeftovers();
 
         $this->assertTrue($this->log->hasNoticeThatMatches('/Deleted 26309 unlinked Notify API responses in \d+\.\d s/'));
         $this->assertTrue($this->log->hasNoticeThatMatches('/Deleted 8752 international companies without a survey in \d+\.\d s/'));
+        $this->assertTrue($this->log->hasNoticeThatMatches('/Deleted 3 audit log entries of surveys that are gone in \d+\.\d s/'));
     }
 
     public function testAFailingSweepIsLoggedByNameAndFailsTheRunButTheOtherStillRuns(): void

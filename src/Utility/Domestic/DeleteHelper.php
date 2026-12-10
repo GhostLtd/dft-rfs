@@ -36,6 +36,9 @@ class DeleteHelper extends AbstractDeleteHelper
 
     public function deleteSurvey(Survey $survey, bool $flush=true): void
     {
+        // A reissue deleted without its original: see Survey::forgetReissuedSurvey()
+        $survey->getOriginalSurvey()?->forgetReissuedSurvey();
+
         $response = $survey->getResponse();
 
         foreach($survey->getNotes() as $note) {

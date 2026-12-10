@@ -14,6 +14,7 @@ use App\Utility\International\DeleteHelper as InternationalDeleteHelper;
 use App\Utility\PreEnquiry\DeleteHelper as PreEnquiryDeleteHelper;
 use App\Utility\RoRo\DeleteHelper as RoRoDeleteHelper;
 use App\Utility\Quarter\QuarterHelperProvider;
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Psr\Log\LoggerInterface;
@@ -22,6 +23,8 @@ class SurveyDeleteUtility
 {
     // Clear surveys older than eight quarters (2 years)
     protected const int CLEANUP_OFFSET = -8;
+
+    public const int AUDIT_LOG_DELETE_CHUNK_SIZE = 500;
 
     protected const array CLEANUP_SURVEY_CLASSES = [
         DomesticSurvey::class,
@@ -66,6 +69,12 @@ class SurveyDeleteUtility
             try {
                 $count = 0;
 
+                // On MySQL, READ COMMITTED for this batch's transaction: under the default REPEATABLE READ, the locks
+                // its deletes take on the rows and gaps they scan, held for the whole batch, hold up writes (e.g. to
+                // audit_log) for minutes. Without SESSION, it applies to the next transaction only
+                if ($this->entityManager->getConnection()->getDatabasePlatform() instanceof AbstractMySQLPlatform) {
+                    $this->entityManager->getConnection()->executeStatement('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+                }
                 $this->entityManager->beginTransaction();
 
                 $quarterHelper = $this->quarterHelperProvider->getQuarterHelperForDataCleanupBySurveyClass($surveyClass);
@@ -76,14 +85,17 @@ class SurveyDeleteUtility
 
                 $matchingSurveyIds = array_map(fn(SurveyInterface|RoRoSurvey $x) => $x->getId(), $matchingSurveys);
 
-                $this->deleteAuditLogEntriesFor($surveyClass, $matchingSurveyIds);
-
                 foreach ($matchingSurveys as $survey) {
                     $this->deleteSurvey($survey, false);
                     $count++;
                 }
 
                 $this->entityManager->flush();
+                // After the surveys' own deletes, which lock their rows until the commit, so a save to one of them
+                // can't then commit: deleting the audit entries first left room for one to add an entry after. (A
+                // save's entry is committed before the save itself, so one can still slip in: sweepLeftovers()
+                // catches it later.)
+                $this->deleteAuditLogEntriesFor($surveyClass, $matchingSurveyIds);
                 $this->entityManager->commit();
 
                 $total += $count;
@@ -123,9 +135,15 @@ class SurveyDeleteUtility
     public function sweepLeftovers(): void
     {
         $module = "Sweep cleanup leftovers";
+        // Only rows written well before now: a margin for one written moments ahead of what it belongs to. Generous on
+        // purpose: timestamps are stored as local time with no offset, so clock changes, or a run in a different time
+        // zone from the one that wrote them (e.g. UTC against a production copy, in London time), can put it an hour or
+        // so out. A leftover written since is caught by a later run.
+        $writtenBefore = $this->currentDate->modify('-48 hours');
         $sweeps = [
-            'unlinked Notify API responses' => fn() => $this->leftoverSweeper->deleteUnlinkedNotifyApiResponses($this->currentDate->modify('-1 day')),
+            'unlinked Notify API responses' => fn() => $this->leftoverSweeper->deleteUnlinkedNotifyApiResponses($writtenBefore),
             'international companies without a survey' => fn() => $this->leftoverSweeper->deleteUnusedInternationalCompanies(),
+            'audit log entries of surveys that are gone' => fn() => $this->leftoverSweeper->deleteOrphanedAuditLogEntries($writtenBefore),
         ];
 
         $failed = [];
@@ -173,16 +191,22 @@ class SurveyDeleteUtility
         }
     }
 
+    /**
+     * In chunks: with thousands of IDs in one IN list (a catch-up's batch), MySQL stops considering the
+     * (entity_class, entity_id) index and scans all of audit_log, locking as it goes (tests/MySQL/CleanupLockingTest)
+     */
     public function deleteAuditLogEntriesFor(string $entityClass, array $entityIds): void
     {
-        $this->entityManager
-            ->createQueryBuilder()
-            ->delete(AuditLog::class, 'a')
-            ->where('a.entityClass = :class')
-            ->andWhere('a.entityId IN (:ids)')
-            ->setParameter('class', $entityClass)
-            ->setParameter('ids', $entityIds)
-            ->getQuery()
-            ->execute();
+        foreach (array_chunk($entityIds, self::AUDIT_LOG_DELETE_CHUNK_SIZE) as $chunk) {
+            $this->entityManager
+                ->createQueryBuilder()
+                ->delete(AuditLog::class, 'a')
+                ->where('a.entityClass = :class')
+                ->andWhere('a.entityId IN (:ids)')
+                ->setParameter('class', $entityClass)
+                ->setParameter('ids', $chunk)
+                ->getQuery()
+                ->execute();
+        }
     }
 }

@@ -10,6 +10,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: AuditLogRepository::class)]
+// The survey cleanup deletes, and the state queries read, a survey's entries by these
+#[ORM\Index(name: 'IDX_audit_log_entity', columns: ['entity_class', 'entity_id'])]
 class AuditLog
 {
     use IdTrait;

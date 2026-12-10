@@ -24,6 +24,24 @@ class DatabaseActivityRecorder implements Middleware
     private static int $connections = 0;
     /** @var list<string> */
     private static array $queries = [];
+    /** @var (\Closure(): void)|null */
+    private static ?\Closure $beforeNextCommit = null;
+
+    /**
+     * Runs $callback just before the next COMMIT on a connection the app opened, while that transaction still holds its
+     * locks: e.g. to try writes from a second connection during a real cleanup batch. Once only.
+     */
+    public static function beforeNextCommit(?\Closure $callback): void
+    {
+        self::$beforeNextCommit = $callback;
+    }
+
+    public static function runBeforeCommit(): void
+    {
+        $callback = self::$beforeNextCommit;
+        self::$beforeNextCommit = null;
+        $callback?->__invoke();
+    }
 
     public static function start(): void
     {
@@ -96,6 +114,13 @@ class DatabaseActivityRecorder implements Middleware
                     {
                         DatabaseActivityRecorder::recordQuery($sql);
                         return parent::exec($sql);
+                    }
+
+                    #[\Override]
+                    public function commit(): void
+                    {
+                        DatabaseActivityRecorder::runBeforeCommit();
+                        parent::commit();
                     }
                 };
             }

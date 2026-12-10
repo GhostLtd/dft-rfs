@@ -300,6 +300,17 @@ class Survey implements HaulageSurveyInterface, PersonalDataCleanupInterface, Qu
         return $this->reissuedSurvey;
     }
 
+    /**
+     * Forgets this original's reissue, for when the reissue is being deleted without it. Unlike setReissuedSurvey(null),
+     * it leaves the reissue's own link to this original, which Doctrine needs to order the delete. Otherwise this
+     * original still holds the deleted reissue, and (cascade: persist) Doctrine inserts it again under a new ID.
+     */
+    public function forgetReissuedSurvey(): self
+    {
+        $this->reissuedSurvey = null;
+        return $this;
+    }
+
     public function setReissuedSurvey(?self $reissuedSurvey): self
     {
         // unset the owning side of the relation if necessary

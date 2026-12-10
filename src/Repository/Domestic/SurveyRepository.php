@@ -185,11 +185,17 @@ class SurveyRepository extends ServiceEntityRepository implements SurveyDeletion
             ->getSingleResult();
     }
 
+    /**
+     * Surveys whose period ended before $before. Not a reissued survey's original while its reissue isn't due: the reissue
+     * is deleted with it (it cascades), so the original is kept, past its own retention point, until both can go.
+     */
     public function getSurveysForDeletion(\DateTimeImmutable $before): array
     {
         return $this->createQueryBuilder('survey')
             ->select('survey, response, days, stops, summary, notes')
             ->where('survey.surveyPeriodEnd < :before')
+            ->leftJoin('survey.reissuedSurvey', 'reissued')
+            ->andWhere('reissued.id IS NULL OR reissued.surveyPeriodEnd < :before')
             ->leftJoin('survey.response', 'response')
             ->leftJoin('response.days', 'days')
             ->leftJoin('days.stops', 'stops')

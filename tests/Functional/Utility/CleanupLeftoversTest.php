@@ -2,18 +2,23 @@
 
 namespace App\Tests\Functional\Utility;
 
+use App\Entity\AuditLog\AuditLog;
 use App\Entity\Domestic\Survey as DomesticSurvey;
 use App\Entity\Domestic\SurveyNotification as DomesticSurveyNotification;
 use App\Entity\International\Company;
 use App\Entity\International\Survey as InternationalSurvey;
 use App\Entity\International\SurveyNotification as InternationalSurveyNotification;
+use App\Entity\Feedback;
 use App\Entity\NotifyApiResponse;
+use App\Entity\PreEnquiry\PreEnquiry;
+use App\Entity\RoRo\Survey as RoRoSurvey;
 use App\Entity\RoRoUser;
 use App\Entity\SurveyStateInterface;
 use App\Tests\DataFixtures\Domestic\SurveyFixtures as DomesticSurveyFixtures;
 use App\Tests\DataFixtures\International\SurveyFixtures as InternationalSurveyFixtures;
 use App\Tests\DataFixtures\RoRo\UserFixtures as RoRoUserFixtures;
 use App\Tests\Functional\AbstractFunctionalTestCase;
+use App\Utility\Cleanup\SurveyDeleteUtility;
 use App\Utility\Notification\NotificationChannel;
 use App\Utility\Notification\NotificationType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -63,7 +68,7 @@ class CleanupLeftoversTest extends AbstractFunctionalTestCase
         $this->notify($recent, new InternationalSurveyNotification(), $recentSurveysResponse);
 
         // As an earlier deletion (e.g. the admin's) left one, and one written moments ago, ahead of its link
-        $leftByEarlierDeletion = $this->notifyApiResponse('-2 days');
+        $leftByEarlierDeletion = $this->notifyApiResponse('-3 days');
         $justWritten = $this->notifyApiResponse('-1 hour');
         $this->entityManager->persist($leftByEarlierDeletion);
         $this->entityManager->persist($justWritten);
@@ -87,7 +92,7 @@ class CleanupLeftoversTest extends AbstractFunctionalTestCase
     {
         $this->loadFixtures([RoRoUserFixtures::class]);
         $user = $this->fixtureReferenceRepository->getReference('roro:user:1', RoRoUser::class);
-        $response = $this->notifyApiResponse('-2 days');
+        $response = $this->notifyApiResponse('-3 days');
         $user->addNotifyApiResponse($response);
         $this->entityManager->persist($response);
         $this->entityManager->flush();
@@ -100,6 +105,53 @@ class CleanupLeftoversTest extends AbstractFunctionalTestCase
         $this->assertSame(Command::SUCCESS, $this->runCleanup());
 
         $this->assertNull($this->entityManager->find(NotifyApiResponse::class, $response->getId()));
+    }
+
+    public function testDeletesAuditEntriesOfSurveysThatAreGoneOnceMoreThan48HoursOld(): void
+    {
+        $this->loadFixtures([DomesticSurveyFixtures::class]);
+        $survivor = $this->fixtureReferenceRepository->getReference('survey:simple', DomesticSurvey::class);
+        $clock = new \DateTimeImmutable('2026-12-09 10:00:00');
+
+        $expected = [];
+        foreach ([DomesticSurvey::class, InternationalSurvey::class, PreEnquiry::class, RoRoSurvey::class] as $class) {
+            // The sweep's cutoff is strictly more than 48 hours
+            $expected[$this->auditEntry($class, 'gone-' . $class, $clock->modify('-49 hours'))] = false;
+            $expected[$this->auditEntry($class, 'gone-' . $class, $clock->modify('-48 hours'))] = true;
+        }
+        $expected[$this->auditEntry(DomesticSurvey::class, $survivor->getId(), $clock->modify('-2 years'))] = true;
+        $expected[$this->auditEntry(Feedback::class, 'not-a-survey', $clock->modify('-2 years'))] = true;
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $this->sweep($clock);
+
+        foreach ($expected as $id => $kept) {
+            $this->assertSame($kept, $this->entityManager->find(AuditLog::class, $id) !== null, $id);
+        }
+    }
+
+    private function auditEntry(string $entityClass, string $entityId, \DateTimeImmutable $at): string
+    {
+        $entry = (new AuditLog())
+            ->setCategory('survey-qa')
+            ->setUsername('test')
+            ->setEntityClass($entityClass)
+            ->setEntityId($entityId)
+            ->setTimestamp($at)
+            ->setData([]);
+        $this->entityManager->persist($entry);
+        $this->entityManager->flush();
+
+        return $entry->getId();
+    }
+
+    private function sweep(\DateTimeImmutable $clock): void
+    {
+        $deleteUtility = static::getContainer()->get(SurveyDeleteUtility::class);
+        $this->assertInstanceOf(SurveyDeleteUtility::class, $deleteUtility);
+        $deleteUtility->setCurrentDateForTesting($clock)->sweepLeftovers();
+        $this->entityManager->clear();
     }
 
     private function notifyApiResponse(string $sentAt): NotifyApiResponse
