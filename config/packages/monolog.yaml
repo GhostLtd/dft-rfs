@@ -1,2 +1,3 @@
 monolog:
-    channels: ['formValidation']
+    # 'deprecation': without it, Symfony logs deprecations in the "php" channel, past prod's "!deprecation" filter
+    channels: ['formValidation', 'deprecation']
