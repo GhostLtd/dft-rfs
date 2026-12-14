@@ -7,13 +7,13 @@ use App\Entity\International\Action;
 use App\Entity\International\Survey;
 use App\Entity\International\Trip;
 use App\Entity\International\Vehicle;
-use Doctrine\Common\Util\ClassUtils;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 
 class LoadingWithoutUnloadingHelper
 {
     public function hasLoadingWithoutUnloading(Survey|Vehicle|Trip $target): bool
     {
-        $class = ClassUtils::getRealClass($target::class);
+        $class = EntityClass::of($target);
         $gen = match($class) {
             Survey::class => $this->getLoadingWithoutUnloadingForSurvey($target),
             Trip::class => $this->getLoadingWithoutUnloadingForTrip($target),

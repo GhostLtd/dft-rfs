@@ -7,8 +7,8 @@ use App\Entity\Domestic\Survey as DomesticSurvey;
 use App\Entity\International\Survey as InternationalSurvey;
 use App\Entity\SurveyInterface;
 use App\Utility\Quarter\QuarterHelperProvider;
-use Doctrine\Common\Util\ClassUtils;
 use Doctrine\ORM\EntityManagerInterface;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 use Psr\Log\LoggerInterface;
 
 class PersonalDataCleanupUtility
@@ -90,7 +90,7 @@ class PersonalDataCleanupUtility
 
     protected function getAuditLogEntry(SurveyInterface $survey): AuditLog
     {
-        $class = ClassUtils::getClass($survey);
+        $class = EntityClass::of($survey);
 
         return (new AuditLog())
             ->setCategory(self::CATEGORY)

@@ -2,12 +2,12 @@
 
 namespace App\Entity\AuditLog;
 
-use Doctrine\Common\Util\ClassUtils;
 use App\Entity\IdTrait;
 use App\Repository\AuditLog\AuditLogRepository;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 
 #[ORM\Entity(repositoryClass: AuditLogRepository::class)]
 // The survey cleanup deletes, and the state queries read, a survey's entries by these
@@ -74,7 +74,7 @@ class AuditLog
 
     public function setEntityClass(string $entityClass): self
     {
-        $this->entityClass = ClassUtils::getRealClass($entityClass);
+        $this->entityClass = EntityClass::ofClassName($entityClass);
         return $this;
     }
 

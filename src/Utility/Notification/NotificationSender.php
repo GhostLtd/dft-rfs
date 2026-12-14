@@ -10,11 +10,11 @@ use App\Utility\AlphagovNotify\PersonalisationHelper;
 use App\Utility\EmailBlacklistService;
 use App\Utility\NotificationInterceptionService;
 use App\Utility\UkMobileNumber;
-use Doctrine\Common\Util\ClassUtils;
 use Ghost\GovUkCoreBundle\Messenger\AlphagovNotify\AbstractMessage;
 use Ghost\GovUkCoreBundle\Messenger\AlphagovNotify\Email;
 use Ghost\GovUkCoreBundle\Messenger\AlphagovNotify\Letter;
 use Ghost\GovUkCoreBundle\Messenger\AlphagovNotify\Sms;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -236,7 +236,7 @@ class NotificationSender
     private function getSmsRecipient(SurveyInterface $survey): array
     {
         if (!$survey instanceof SmsRecipientInterface) {
-            throw new \LogicException(ClassUtils::getRealClass($survey::class).' has an SMS template but is not an '.SmsRecipientInterface::class);
+            throw new \LogicException(EntityClass::of($survey).' has an SMS template but is not an '.SmsRecipientInterface::class);
         }
 
         $telephone = $survey->getSmsRecipientTelephone();
@@ -254,7 +254,7 @@ class NotificationSender
      */
     private function buildSurveyReference(SurveyInterface $survey, AbstractMessage $message): string
     {
-        $reference = ClassUtils::getRealClass($survey::class).'::'.$survey->getId();
+        $reference = EntityClass::of($survey).'::'.$survey->getId();
         $hash = $message->getRecipientHash();
 
         return $hash === null ? $reference : "{$reference}::{$hash}";

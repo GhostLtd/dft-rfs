@@ -2,7 +2,6 @@
 
 namespace App\Repository\AuditLog;
 
-use Doctrine\Common\Util\ClassUtils;
 use App\Entity\AuditLog\AuditLog;
 use App\Entity\Domestic\Survey as DomesticSurvey;
 use App\Entity\International\Survey as InternationalSurvey;
@@ -21,6 +20,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\UnexpectedResultException;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query\Expr;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 
 class AuditLogRepository extends ServiceEntityRepository
 {
@@ -71,7 +71,7 @@ class AuditLogRepository extends ServiceEntityRepository
 
     public function getLogs(string $entityId, string $entityClass): array
     {
-        $entityClass = ClassUtils::getRealClass($entityClass);
+        $entityClass = EntityClass::ofClassName($entityClass);
 
         // Gets called a couple of times on the survey view admin page, from disparate places, and so a little
         // memoization is used here.

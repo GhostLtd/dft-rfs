@@ -10,6 +10,7 @@ use App\Tests\DataFixtures\Domestic\SurveyFixtures as DomesticSurveyFixtures;
 use App\Tests\Support\DatabaseActivityRecorder;
 use App\Utility\AuditEntityLogger\SurveyQaLogger;
 use App\Utility\Cleanup\SurveyDeleteUtility;
+use Doctrine\Common\DataFixtures\ReferenceRepository;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -230,7 +231,7 @@ class CleanupLockingTest extends KernelTestCase
     /**
      * @param list<class-string> $fixtures
      */
-    private function loadFixtures(array $fixtures): \Doctrine\Common\DataFixtures\ReferenceRepository
+    private function loadFixtures(array $fixtures): ReferenceRepository
     {
         $tools = static::getContainer()->get(DatabaseToolCollection::class);
         $this->assertInstanceOf(DatabaseToolCollection::class, $tools);
@@ -245,14 +246,18 @@ class CleanupLockingTest extends KernelTestCase
     {
         // In this process's time zone, so the timestamp it writes reads back as it was meant
         $process = proc_open([PHP_BINARY, '-d', 'date.timezone=' . date_default_timezone_get(), '-r', <<<'PHP'
+            use App\Entity\Domestic\Survey;
+            use App\Kernel;
+            use Symfony\Component\Dotenv\Dotenv;
+
             require getenv('PROJECT_DIR') . '/vendor/autoload.php';
-            (new Symfony\Component\Dotenv\Dotenv())->bootEnv(getenv('PROJECT_DIR') . '/.env');
-            $kernel = new App\Kernel('test', false);
+            (new Dotenv())->bootEnv(getenv('PROJECT_DIR') . '/.env');
+            $kernel = new Kernel('test', false);
             $kernel->boot();
             $entityManager = $kernel->getContainer()->get('doctrine')->getManager();
             $entityManager->getConnection()->executeStatement('SET SESSION innodb_lock_wait_timeout = 2');
             try {
-                $survey = $entityManager->find(App\Entity\Domestic\Survey::class, getenv('SURVEY_ID'));
+                $survey = $entityManager->find(Survey::class, getenv('SURVEY_ID'));
                 $survey->setQualityAssured(true);
                 $entityManager->flush();
                 echo 'saved';

@@ -7,7 +7,7 @@ use App\Entity\International\Survey as InternationalSurvey;
 use App\Entity\PreEnquiry\PreEnquiry;
 use App\Entity\RoRo\Survey as RoRoSurvey;
 use App\Utility\AlphagovNotify\Reference;
-use Doctrine\Common\Util\ClassUtils;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 
 /**
  * Maps each survey class and notification type to Notify template IDs by channel.
@@ -52,7 +52,7 @@ final class NotificationTemplates
     public static function for(string $surveyClass, NotificationType $type): array
     {
         // Use the mapped survey class when the caller passes a Doctrine proxy.
-        return self::TEMPLATES[ClassUtils::getRealClass($surveyClass)][$type->value] ?? [];
+        return self::TEMPLATES[EntityClass::ofClassName($surveyClass)][$type->value] ?? [];
     }
 
     /**

@@ -177,7 +177,7 @@ class SurveyDeleteUtility
     public function deleteSurvey(object $survey, bool $flush = true): void
     {
         // N.B. match() is not a good replacement due to the possibility of proxies.
-        //      Using ClassUtils::getRealClass() leads to PHPStorm not knowing that the type of $survey is correct.
+        //      Matching on the class name (EntityClass::of()) leads to PHPStorm not knowing that the type of $survey is correct.
         if ($survey instanceof DomesticSurvey) {
             $this->domesticDeleteHelper->deleteSurvey($survey, $flush);
         } else if ($survey instanceof InternationalSurvey) {

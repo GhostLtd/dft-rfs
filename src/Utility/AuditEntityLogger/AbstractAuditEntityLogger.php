@@ -4,7 +4,7 @@ namespace App\Utility\AuditEntityLogger;
 
 use App\Entity\AuditLog\AuditLog;
 use DateTimeImmutable;
-use Doctrine\Common\Proxy\Proxy;
+use Ghost\GovUkCoreBundle\Utility\EntityClass;
 
 abstract class AbstractAuditEntityLogger implements AuditEntityLogger
 {
@@ -21,7 +21,7 @@ abstract class AbstractAuditEntityLogger implements AuditEntityLogger
             ->setCategory($this->getCategory())
             ->setUsername($username)
             ->setEntityId($this->getEntityId($entity))
-            ->setEntityClass($entity instanceof Proxy ? current(class_parents($entity)) : $entity::class)
+            ->setEntityClass(EntityClass::of($entity))
             ->setTimestamp(new DateTimeImmutable())
             ->setData($data);
     }
