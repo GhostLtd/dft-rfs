@@ -18,7 +18,12 @@ cron:
   url: "/cron/cleanup/personal-data"
   schedule: "2nd sunday of month 05:00"
   timezone: "Europe/London"
+  # On the admin service (manual scaling): its requests can run for up to 24 hours. By default, App Engine stops a
+  # cron request after 10 minutes
+  target: admin
 - description: "Survey cleanup processor"
   url: "/cron/cleanup/surveys"
   schedule: "2nd sunday of month 01:00"
   timezone: "Europe/London"
+  # On the admin service: see the personal data cleanup above
+  target: admin
